@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "outDir": "dist",
+    "rootDir": ".",
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["src/client/**"],
+  "//": "浏览器半 `src/client/` 走另一个编译面（DOM lib、无 node 类型），由 tsconfig.client.json 负责。这里必须 exclude，否则 node 面会拿 ES2022 lib 去编译它，Document/HTMLElement 全都不存在。`src/room-spec.ts` 刻意留在 node 面：房间 id/label 是验收对象，测试要直接读。"
+}

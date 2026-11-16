@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "types": []
+  },
+  "include": ["src/client/**/*.ts", "src/room-spec.ts"],
+  "//": "`src/room-spec.ts` 同时属于两个编译面：它不 import 任何东西、模块求值期不碰 DOM，所以既能在 node 侧被测试读，也能被浏览器半引用（房间 id/label 只有一份）。"
+}
