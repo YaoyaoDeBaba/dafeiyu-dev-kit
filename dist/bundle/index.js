@@ -10291,6 +10291,7 @@ function startSprite(ctx, deps) {
       unregister = web.register({
         kind: "exact",
         path: SPRITE_PAGE_ROUTE,
+        auth: "anonymous",
         handler: spritePageHandler({ toolHtmlPath, log: deps.log })
       });
       probe.routes = "registered";

@@ -12,6 +12,8 @@
 
 包形态照 `dsh-avatar-dafeiyu` 0.2.0：bundle 插件、`dist/bundle` 入库、三处 name 一致。
 
+> **路由准入（2026-12，DSH 0.3.0）**：`webServer.register` 的 `auth` 缺省是 `required`，工具页路由 `/plugins/dafeiyu-sprite/` 显式写 `auth:'anonymous'`（用户是在浏览器里直接打开它的，不声明就是打不开）。准入不是防线：handler 自带 `hostIsLoopback` + origin 检查 + CORS。判据见 `tests/routes-auth.test.ts`。
+
 ---
 
 ## 1. 仓库结构（每行标来源）

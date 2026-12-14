@@ -26,6 +26,12 @@ interface Registerable {
   register(route: {
     kind: 'exact'
     path: string
+    /**
+     * DSH 0.3.0 起路由准入默认 `required`（没有准入 peer 就 401/503）：工具页是
+     * 用户在浏览器里直接打开的，必须显式 `anonymous`。防线在 handler 里
+     * （sprite/routes.ts：hostIsLoopback + originIsLoopbackOrAbsent + CORS）。
+     */
+    auth?: 'anonymous' | 'required' | 'deny'
     handler: (request: IncomingMessage, response: ServerResponse) => unknown
   }): () => void
 }
@@ -164,6 +170,7 @@ export function startSprite(ctx: LooseContext, deps: SpriteStartDeps): SpriteHan
       unregister = web.register({
         kind: 'exact',
         path: SPRITE_PAGE_ROUTE,
+        auth: 'anonymous',
         handler: spritePageHandler({ toolHtmlPath, log: deps.log }),
       })
       probe.routes = 'registered'
