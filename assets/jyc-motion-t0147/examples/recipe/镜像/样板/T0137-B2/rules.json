@@ -1,0 +1,90 @@
+{
+  "fps": 24,
+  "size": [
+    1112,
+    834
+  ],
+  "maxKeys": 10,
+  "maxManual": 0.2,
+  "substeps": 32,
+  "screen": {
+    "floor": 748,
+    "contact": 743,
+    "alpha": 150,
+    "airCeiling": 741,
+    "travelCap": 16
+  },
+  "limbs": [
+    {
+      "name": "A",
+      "hip": "hip",
+      "mouth": "mouth",
+      "ankle": "ankle",
+      "toe": "toe",
+      "boot": "boot",
+      "shoe": "sole",
+      "thigh": "thigh",
+      "rim": "rimA",
+      "lip": "lipA",
+      "guide": "guideA"
+    },
+    {
+      "name": "B",
+      "hip": "hipB",
+      "mouth": "mouthB",
+      "ankle": "ankleB",
+      "toe": "toeB",
+      "boot": "rearBoot",
+      "shoe": "rearSole",
+      "thigh": "rearThigh",
+      "rim": "rimB",
+      "lip": "lipB",
+      "guide": "guideB"
+    }
+  ],
+  "timing": {
+    "tangentLimit": 0.65,
+    "projectionRatio": [
+      0.72,
+      1.29
+    ],
+    "swingMargin": 6,
+    "maxBendPx": 7
+  },
+  "cover": {
+    "swap": [
+      0.28,
+      0.72
+    ],
+    "jointRadius": 8,
+    "removeIslandsBelow": 60,
+    "contactBleed": 3,
+    "ownership": [
+      "train",
+      "waistA",
+      "waistB",
+      "rearThigh",
+      "rearBoot",
+      "rearSole",
+      "flap",
+      "thigh",
+      "boot",
+      "sole",
+      "skirt"
+    ]
+  },
+  "thresholds": {
+    "body": 0.9,
+    "head": 0.85,
+    "joint": 8,
+    "neck": 5,
+    "extra": 4,
+    "contactDelta": 1,
+    "anchor": 0.1,
+    "seam": 1,
+    "straight": 0.000001,
+    "coreLost": 0,
+    "probes": 0,
+    "manualVeto": true
+  }
+}

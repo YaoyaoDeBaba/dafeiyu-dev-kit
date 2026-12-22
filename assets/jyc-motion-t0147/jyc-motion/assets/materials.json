@@ -1,0 +1,76 @@
+{
+  "crop": null,
+  "screen": {
+    "mode": "green",
+    "bands": [],
+    "redDrop": 53,
+    "blueDrop": 70
+  },
+  "key": {
+    "greenLow": 1,
+    "greenHigh": 18,
+    "darkOffset": 11,
+    "darkBase": 65,
+    "shadowBelow": 741,
+    "shadowLow": 8,
+    "shadowHigh": 29,
+    "fullSupport": 3.99,
+    "minSupport": 0.65,
+    "centerWeight": 0.36,
+    "minAlpha": 0.046,
+    "solidAlpha": 0.997,
+    "inkGreenMax": 15
+  },
+  "spill": {
+    "maxAlphaLoss": 0.16,
+    "greenBase": 15,
+    "strength": 0.42,
+    "maxMix": 0.93,
+    "chromaLimit": 48,
+    "chromaFloor": 5,
+    "chromaGain": 39,
+    "greenMargin": 1
+  },
+  "fire": null,
+  "solidCoverage": {
+    "head": 96
+  },
+  "warmByTag": {},
+  "colors": {
+    "skin": {
+      "h": [
+        350,
+        34
+      ],
+      "s": [
+        0.1,
+        1
+      ],
+      "l": [
+        0.28,
+        0.96
+      ]
+    },
+    "gold": {
+      "h": [
+        25,
+        65
+      ],
+      "s": [
+        0.25,
+        1
+      ],
+      "l": [
+        0.17,
+        0.94
+      ]
+    },
+    "ink": {
+      "l": [
+        0,
+        0.32
+      ]
+    }
+  },
+  "protected": {}
+}

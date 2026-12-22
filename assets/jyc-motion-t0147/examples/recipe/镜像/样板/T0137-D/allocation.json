@@ -1,0 +1,2541 @@
+{
+  "date": "2026-12-21T13:37:35.630Z",
+  "film": "640c76d861bd887a3ae8663507e3f1e153a5f73dffa2243a4f61165bf6d7412b",
+  "source": "f714f84ee99ce15bab9ab38962afa2af847ef34e6edcffd09f45151f8356a040",
+  "plan": {
+    "segments": [
+      {
+        "keys": [
+          0,
+          2,
+          5,
+          6,
+          8,
+          10,
+          13,
+          14,
+          17,
+          18
+        ],
+        "holdout": [
+          1,
+          3,
+          4,
+          7,
+          9,
+          11,
+          12,
+          15,
+          16
+        ],
+        "runs": [
+          {
+            "first": 0,
+            "last": 0,
+            "rep": 0
+          },
+          {
+            "first": 1,
+            "last": 1,
+            "rep": 1
+          },
+          {
+            "first": 2,
+            "last": 3,
+            "rep": 2
+          },
+          {
+            "first": 4,
+            "last": 4,
+            "rep": 4
+          },
+          {
+            "first": 5,
+            "last": 5,
+            "rep": 5
+          },
+          {
+            "first": 6,
+            "last": 6,
+            "rep": 6
+          },
+          {
+            "first": 7,
+            "last": 7,
+            "rep": 7
+          },
+          {
+            "first": 8,
+            "last": 8,
+            "rep": 8
+          },
+          {
+            "first": 9,
+            "last": 9,
+            "rep": 9
+          },
+          {
+            "first": 10,
+            "last": 11,
+            "rep": 10
+          },
+          {
+            "first": 12,
+            "last": 12,
+            "rep": 12
+          },
+          {
+            "first": 13,
+            "last": 13,
+            "rep": 13
+          },
+          {
+            "first": 14,
+            "last": 15,
+            "rep": 14
+          },
+          {
+            "first": 16,
+            "last": 16,
+            "rep": 16
+          },
+          {
+            "first": 17,
+            "last": 17,
+            "rep": 17
+          },
+          {
+            "first": 18,
+            "last": 18,
+            "rep": 18
+          }
+        ],
+        "phase16": {
+          "1": 4
+        },
+        "events": [
+          {
+            "f": 0,
+            "contact": false,
+            "reasons": [
+              "start"
+            ]
+          },
+          {
+            "f": 1,
+            "contact": false,
+            "reasons": []
+          },
+          {
+            "f": 2,
+            "contact": true,
+            "reasons": [
+              "held-from",
+              "touchdown"
+            ]
+          },
+          {
+            "f": 3,
+            "contact": true,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 4,
+            "contact": true,
+            "reasons": [
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 5,
+            "contact": true,
+            "reasons": [
+              "hand-turn"
+            ]
+          },
+          {
+            "f": 6,
+            "contact": true,
+            "reasons": [
+              "crossing",
+              "extreme"
+            ]
+          },
+          {
+            "f": 7,
+            "contact": true,
+            "reasons": [
+              "crossing-exit",
+              "last-support"
+            ]
+          },
+          {
+            "f": 8,
+            "contact": false,
+            "reasons": [
+              "liftoff"
+            ]
+          },
+          {
+            "f": 9,
+            "contact": false,
+            "reasons": [
+              "extreme",
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 10,
+            "contact": true,
+            "reasons": [
+              "held-from",
+              "touchdown"
+            ]
+          },
+          {
+            "f": 11,
+            "contact": true,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 12,
+            "contact": true,
+            "reasons": []
+          },
+          {
+            "f": 13,
+            "contact": true,
+            "reasons": [
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 14,
+            "contact": true,
+            "reasons": [
+              "held-from",
+              "crossing",
+              "hand-turn",
+              "extreme"
+            ]
+          },
+          {
+            "f": 15,
+            "contact": true,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 16,
+            "contact": true,
+            "reasons": [
+              "crossing-exit",
+              "last-support"
+            ]
+          },
+          {
+            "f": 17,
+            "contact": false,
+            "reasons": [
+              "liftoff"
+            ]
+          },
+          {
+            "f": 18,
+            "contact": false,
+            "reasons": [
+              "end"
+            ]
+          }
+        ],
+        "repeats": [
+          3,
+          11,
+          15
+        ],
+        "novel": [
+          1,
+          4,
+          7,
+          9,
+          12,
+          16
+        ]
+      },
+      {
+        "keys": [
+          19,
+          20,
+          22,
+          24,
+          26,
+          29,
+          31,
+          33,
+          34,
+          37
+        ],
+        "holdout": [
+          21,
+          23,
+          25,
+          27,
+          28,
+          30,
+          32,
+          35,
+          36
+        ],
+        "runs": [
+          {
+            "first": 19,
+            "last": 19,
+            "rep": 19
+          },
+          {
+            "first": 20,
+            "last": 20,
+            "rep": 20
+          },
+          {
+            "first": 21,
+            "last": 21,
+            "rep": 21
+          },
+          {
+            "first": 22,
+            "last": 23,
+            "rep": 22
+          },
+          {
+            "first": 24,
+            "last": 24,
+            "rep": 24
+          },
+          {
+            "first": 25,
+            "last": 25,
+            "rep": 25
+          },
+          {
+            "first": 26,
+            "last": 27,
+            "rep": 26
+          },
+          {
+            "first": 28,
+            "last": 28,
+            "rep": 28
+          },
+          {
+            "first": 29,
+            "last": 29,
+            "rep": 29
+          },
+          {
+            "first": 30,
+            "last": 30,
+            "rep": 30
+          },
+          {
+            "first": 31,
+            "last": 31,
+            "rep": 31
+          },
+          {
+            "first": 32,
+            "last": 32,
+            "rep": 32
+          },
+          {
+            "first": 33,
+            "last": 33,
+            "rep": 33
+          },
+          {
+            "first": 34,
+            "last": 35,
+            "rep": 34
+          },
+          {
+            "first": 36,
+            "last": 36,
+            "rep": 36
+          },
+          {
+            "first": 37,
+            "last": 37,
+            "rep": 37
+          }
+        ],
+        "phase16": {
+          "21": 5
+        },
+        "events": [
+          {
+            "f": 19,
+            "contact": false,
+            "reasons": [
+              "start"
+            ]
+          },
+          {
+            "f": 20,
+            "contact": true,
+            "reasons": [
+              "touchdown"
+            ]
+          },
+          {
+            "f": 21,
+            "contact": true,
+            "reasons": []
+          },
+          {
+            "f": 22,
+            "contact": true,
+            "reasons": [
+              "held-from",
+              "hand-turn",
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 23,
+            "contact": true,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 24,
+            "contact": true,
+            "reasons": [
+              "crossing",
+              "extreme"
+            ]
+          },
+          {
+            "f": 25,
+            "contact": true,
+            "reasons": [
+              "crossing-exit",
+              "last-support"
+            ]
+          },
+          {
+            "f": 26,
+            "contact": false,
+            "reasons": [
+              "held-from",
+              "liftoff",
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 27,
+            "contact": false,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 28,
+            "contact": true,
+            "reasons": [
+              "touchdown"
+            ]
+          },
+          {
+            "f": 29,
+            "contact": true,
+            "reasons": []
+          },
+          {
+            "f": 30,
+            "contact": true,
+            "reasons": []
+          },
+          {
+            "f": 31,
+            "contact": true,
+            "reasons": [
+              "crossing",
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 32,
+            "contact": true,
+            "reasons": []
+          },
+          {
+            "f": 33,
+            "contact": true,
+            "reasons": [
+              "crossing-exit",
+              "extreme",
+              "hand-extreme",
+              "before-switch"
+            ]
+          },
+          {
+            "f": 34,
+            "contact": true,
+            "reasons": [
+              "held-from",
+              "support-switch",
+              "hand-turn",
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 35,
+            "contact": true,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 36,
+            "contact": true,
+            "reasons": [
+              "crossing",
+              "extreme",
+              "last-support"
+            ]
+          },
+          {
+            "f": 37,
+            "contact": false,
+            "reasons": [
+              "end",
+              "liftoff",
+              "crossing-exit"
+            ]
+          }
+        ],
+        "repeats": [
+          23,
+          27,
+          35
+        ],
+        "novel": [
+          21,
+          25,
+          28,
+          30,
+          32,
+          36
+        ]
+      },
+      {
+        "keys": [
+          38,
+          41,
+          43,
+          45,
+          46,
+          49,
+          50,
+          53,
+          54,
+          56
+        ],
+        "holdout": [
+          39,
+          40,
+          42,
+          44,
+          47,
+          48,
+          51,
+          52,
+          55
+        ],
+        "runs": [
+          {
+            "first": 38,
+            "last": 39,
+            "rep": 38
+          },
+          {
+            "first": 40,
+            "last": 40,
+            "rep": 40
+          },
+          {
+            "first": 41,
+            "last": 41,
+            "rep": 41
+          },
+          {
+            "first": 42,
+            "last": 42,
+            "rep": 42
+          },
+          {
+            "first": 43,
+            "last": 43,
+            "rep": 43
+          },
+          {
+            "first": 44,
+            "last": 44,
+            "rep": 44
+          },
+          {
+            "first": 45,
+            "last": 45,
+            "rep": 45
+          },
+          {
+            "first": 46,
+            "last": 47,
+            "rep": 46
+          },
+          {
+            "first": 48,
+            "last": 48,
+            "rep": 48
+          },
+          {
+            "first": 49,
+            "last": 49,
+            "rep": 49
+          },
+          {
+            "first": 50,
+            "last": 51,
+            "rep": 50
+          },
+          {
+            "first": 52,
+            "last": 52,
+            "rep": 52
+          },
+          {
+            "first": 53,
+            "last": 53,
+            "rep": 53
+          },
+          {
+            "first": 54,
+            "last": 54,
+            "rep": 54
+          },
+          {
+            "first": 55,
+            "last": 55,
+            "rep": 55
+          },
+          {
+            "first": 56,
+            "last": 56,
+            "rep": 56
+          }
+        ],
+        "phase16": {},
+        "events": [
+          {
+            "f": 38,
+            "contact": false,
+            "reasons": [
+              "start",
+              "held-from"
+            ]
+          },
+          {
+            "f": 39,
+            "contact": false,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 40,
+            "contact": true,
+            "reasons": [
+              "touchdown"
+            ]
+          },
+          {
+            "f": 41,
+            "contact": true,
+            "reasons": []
+          },
+          {
+            "f": 42,
+            "contact": true,
+            "reasons": [
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 43,
+            "contact": true,
+            "reasons": [
+              "crossing"
+            ]
+          },
+          {
+            "f": 44,
+            "contact": true,
+            "reasons": [
+              "hand-turn"
+            ]
+          },
+          {
+            "f": 45,
+            "contact": true,
+            "reasons": [
+              "crossing-exit",
+              "last-support"
+            ]
+          },
+          {
+            "f": 46,
+            "contact": false,
+            "reasons": [
+              "held-from",
+              "liftoff",
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 47,
+            "contact": false,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 48,
+            "contact": false,
+            "reasons": [
+              "extreme"
+            ]
+          },
+          {
+            "f": 49,
+            "contact": true,
+            "reasons": [
+              "touchdown"
+            ]
+          },
+          {
+            "f": 50,
+            "contact": true,
+            "reasons": [
+              "held-from"
+            ]
+          },
+          {
+            "f": 51,
+            "contact": true,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 52,
+            "contact": true,
+            "reasons": [
+              "hand-turn",
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 53,
+            "contact": true,
+            "reasons": [
+              "crossing",
+              "extreme"
+            ]
+          },
+          {
+            "f": 54,
+            "contact": true,
+            "reasons": [
+              "crossing-exit",
+              "last-support"
+            ]
+          },
+          {
+            "f": 55,
+            "contact": false,
+            "reasons": [
+              "liftoff"
+            ]
+          },
+          {
+            "f": 56,
+            "contact": false,
+            "reasons": [
+              "end"
+            ]
+          }
+        ],
+        "repeats": [
+          39,
+          47,
+          51
+        ],
+        "novel": [
+          40,
+          42,
+          44,
+          48,
+          52,
+          55
+        ]
+      },
+      {
+        "keys": [
+          57,
+          58,
+          61,
+          62,
+          65,
+          67,
+          69,
+          70,
+          73,
+          75
+        ],
+        "holdout": [
+          59,
+          60,
+          63,
+          64,
+          66,
+          68,
+          71,
+          72,
+          74
+        ],
+        "runs": [
+          {
+            "first": 57,
+            "last": 57,
+            "rep": 57
+          },
+          {
+            "first": 58,
+            "last": 59,
+            "rep": 58
+          },
+          {
+            "first": 60,
+            "last": 60,
+            "rep": 60
+          },
+          {
+            "first": 61,
+            "last": 61,
+            "rep": 61
+          },
+          {
+            "first": 62,
+            "last": 63,
+            "rep": 62
+          },
+          {
+            "first": 64,
+            "last": 64,
+            "rep": 64
+          },
+          {
+            "first": 65,
+            "last": 65,
+            "rep": 65
+          },
+          {
+            "first": 66,
+            "last": 66,
+            "rep": 66
+          },
+          {
+            "first": 67,
+            "last": 67,
+            "rep": 67
+          },
+          {
+            "first": 68,
+            "last": 68,
+            "rep": 68
+          },
+          {
+            "first": 69,
+            "last": 69,
+            "rep": 69
+          },
+          {
+            "first": 70,
+            "last": 71,
+            "rep": 70
+          },
+          {
+            "first": 72,
+            "last": 72,
+            "rep": 72
+          },
+          {
+            "first": 73,
+            "last": 73,
+            "rep": 73
+          },
+          {
+            "first": 74,
+            "last": 75,
+            "rep": 75
+          }
+        ],
+        "phase16": {},
+        "events": [
+          {
+            "f": 57,
+            "contact": false,
+            "reasons": [
+              "start"
+            ]
+          },
+          {
+            "f": 58,
+            "contact": true,
+            "reasons": [
+              "held-from",
+              "touchdown"
+            ]
+          },
+          {
+            "f": 59,
+            "contact": true,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 60,
+            "contact": true,
+            "reasons": [
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 61,
+            "contact": true,
+            "reasons": [
+              "crossing",
+              "extreme"
+            ]
+          },
+          {
+            "f": 62,
+            "contact": true,
+            "reasons": [
+              "held-from",
+              "crossing-exit",
+              "hand-turn",
+              "last-support"
+            ]
+          },
+          {
+            "f": 63,
+            "contact": true,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 64,
+            "contact": false,
+            "reasons": [
+              "liftoff"
+            ]
+          },
+          {
+            "f": 65,
+            "contact": false,
+            "reasons": []
+          },
+          {
+            "f": 66,
+            "contact": false,
+            "reasons": [
+              "extreme"
+            ]
+          },
+          {
+            "f": 67,
+            "contact": true,
+            "reasons": [
+              "touchdown"
+            ]
+          },
+          {
+            "f": 68,
+            "contact": true,
+            "reasons": []
+          },
+          {
+            "f": 69,
+            "contact": true,
+            "reasons": [
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 70,
+            "contact": true,
+            "reasons": [
+              "held-from",
+              "crossing",
+              "hand-turn",
+              "extreme"
+            ]
+          },
+          {
+            "f": 71,
+            "contact": true,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 72,
+            "contact": true,
+            "reasons": [
+              "crossing-exit",
+              "last-support"
+            ]
+          },
+          {
+            "f": 73,
+            "contact": false,
+            "reasons": [
+              "liftoff",
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 74,
+            "contact": false,
+            "reasons": [
+              "held-from"
+            ]
+          },
+          {
+            "f": 75,
+            "contact": false,
+            "reasons": [
+              "end",
+              "held-to"
+            ]
+          }
+        ],
+        "repeats": [
+          59,
+          63,
+          71,
+          74
+        ],
+        "novel": [
+          60,
+          64,
+          66,
+          68,
+          72
+        ]
+      },
+      {
+        "keys": [
+          76,
+          78,
+          80,
+          82,
+          84,
+          86,
+          88,
+          90,
+          92,
+          95
+        ],
+        "holdout": [
+          77,
+          79,
+          81,
+          83,
+          85,
+          87,
+          89,
+          91,
+          93,
+          94
+        ],
+        "runs": [
+          {
+            "first": 76,
+            "last": 76,
+            "rep": 76
+          },
+          {
+            "first": 77,
+            "last": 77,
+            "rep": 77
+          },
+          {
+            "first": 78,
+            "last": 78,
+            "rep": 78
+          },
+          {
+            "first": 79,
+            "last": 79,
+            "rep": 79
+          },
+          {
+            "first": 80,
+            "last": 80,
+            "rep": 80
+          },
+          {
+            "first": 81,
+            "last": 81,
+            "rep": 81
+          },
+          {
+            "first": 82,
+            "last": 83,
+            "rep": 82
+          },
+          {
+            "first": 84,
+            "last": 84,
+            "rep": 84
+          },
+          {
+            "first": 85,
+            "last": 85,
+            "rep": 85
+          },
+          {
+            "first": 86,
+            "last": 87,
+            "rep": 86
+          },
+          {
+            "first": 88,
+            "last": 88,
+            "rep": 88
+          },
+          {
+            "first": 89,
+            "last": 89,
+            "rep": 89
+          },
+          {
+            "first": 90,
+            "last": 90,
+            "rep": 90
+          },
+          {
+            "first": 91,
+            "last": 91,
+            "rep": 91
+          },
+          {
+            "first": 92,
+            "last": 92,
+            "rep": 92
+          },
+          {
+            "first": 93,
+            "last": 93,
+            "rep": 93
+          },
+          {
+            "first": 94,
+            "last": 95,
+            "rep": 95
+          }
+        ],
+        "phase16": {
+          "85": 5,
+          "93": 5
+        },
+        "events": [
+          {
+            "f": 76,
+            "contact": true,
+            "reasons": [
+              "start"
+            ]
+          },
+          {
+            "f": 77,
+            "contact": true,
+            "reasons": []
+          },
+          {
+            "f": 78,
+            "contact": true,
+            "reasons": [
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 79,
+            "contact": true,
+            "reasons": [
+              "crossing",
+              "extreme"
+            ]
+          },
+          {
+            "f": 80,
+            "contact": true,
+            "reasons": [
+              "crossing-exit"
+            ]
+          },
+          {
+            "f": 81,
+            "contact": true,
+            "reasons": [
+              "last-support"
+            ]
+          },
+          {
+            "f": 82,
+            "contact": false,
+            "reasons": [
+              "held-from",
+              "liftoff",
+              "extreme",
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 83,
+            "contact": false,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 84,
+            "contact": true,
+            "reasons": [
+              "touchdown"
+            ]
+          },
+          {
+            "f": 85,
+            "contact": true,
+            "reasons": []
+          },
+          {
+            "f": 86,
+            "contact": true,
+            "reasons": [
+              "held-from",
+              "hand-turn",
+              "hand-extreme"
+            ]
+          },
+          {
+            "f": 87,
+            "contact": true,
+            "reasons": [
+              "held-to"
+            ]
+          },
+          {
+            "f": 88,
+            "contact": true,
+            "reasons": [
+              "crossing",
+              "extreme"
+            ]
+          },
+          {
+            "f": 89,
+            "contact": true,
+            "reasons": [
+              "crossing-exit",
+              "last-support"
+            ]
+          },
+          {
+            "f": 90,
+            "contact": false,
+            "reasons": [
+              "liftoff"
+            ]
+          },
+          {
+            "f": 91,
+            "contact": false,
+            "reasons": []
+          },
+          {
+            "f": 92,
+            "contact": true,
+            "reasons": [
+              "touchdown"
+            ]
+          },
+          {
+            "f": 93,
+            "contact": true,
+            "reasons": []
+          },
+          {
+            "f": 94,
+            "contact": true,
+            "reasons": [
+              "held-from"
+            ]
+          },
+          {
+            "f": 95,
+            "contact": true,
+            "reasons": [
+              "end",
+              "held-to"
+            ]
+          }
+        ],
+        "repeats": [
+          83,
+          87,
+          94
+        ],
+        "novel": [
+          77,
+          79,
+          81,
+          85,
+          89,
+          91,
+          93
+        ]
+      }
+    ],
+    "keys": [
+      0,
+      2,
+      5,
+      6,
+      8,
+      10,
+      13,
+      14,
+      17,
+      18,
+      19,
+      20,
+      22,
+      24,
+      26,
+      29,
+      31,
+      33,
+      34,
+      37,
+      38,
+      41,
+      43,
+      45,
+      46,
+      49,
+      50,
+      53,
+      54,
+      56,
+      57,
+      58,
+      61,
+      62,
+      65,
+      67,
+      69,
+      70,
+      73,
+      75,
+      76,
+      78,
+      80,
+      82,
+      84,
+      86,
+      88,
+      90,
+      92,
+      95
+    ],
+    "events": [
+      {
+        "f": 0,
+        "contact": false,
+        "reasons": [
+          "start"
+        ]
+      },
+      {
+        "f": 1,
+        "contact": false,
+        "reasons": []
+      },
+      {
+        "f": 2,
+        "contact": true,
+        "reasons": [
+          "held-from",
+          "touchdown"
+        ]
+      },
+      {
+        "f": 3,
+        "contact": true,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 4,
+        "contact": true,
+        "reasons": [
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 5,
+        "contact": true,
+        "reasons": [
+          "hand-turn"
+        ]
+      },
+      {
+        "f": 6,
+        "contact": true,
+        "reasons": [
+          "crossing",
+          "extreme"
+        ]
+      },
+      {
+        "f": 7,
+        "contact": true,
+        "reasons": [
+          "crossing-exit",
+          "last-support"
+        ]
+      },
+      {
+        "f": 8,
+        "contact": false,
+        "reasons": [
+          "liftoff"
+        ]
+      },
+      {
+        "f": 9,
+        "contact": false,
+        "reasons": [
+          "extreme",
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 10,
+        "contact": true,
+        "reasons": [
+          "held-from",
+          "touchdown"
+        ]
+      },
+      {
+        "f": 11,
+        "contact": true,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 12,
+        "contact": true,
+        "reasons": []
+      },
+      {
+        "f": 13,
+        "contact": true,
+        "reasons": [
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 14,
+        "contact": true,
+        "reasons": [
+          "held-from",
+          "crossing",
+          "hand-turn",
+          "extreme"
+        ]
+      },
+      {
+        "f": 15,
+        "contact": true,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 16,
+        "contact": true,
+        "reasons": [
+          "crossing-exit",
+          "last-support"
+        ]
+      },
+      {
+        "f": 17,
+        "contact": false,
+        "reasons": [
+          "liftoff"
+        ]
+      },
+      {
+        "f": 18,
+        "contact": false,
+        "reasons": [
+          "end"
+        ]
+      },
+      {
+        "f": 19,
+        "contact": false,
+        "reasons": [
+          "start"
+        ]
+      },
+      {
+        "f": 20,
+        "contact": true,
+        "reasons": [
+          "touchdown"
+        ]
+      },
+      {
+        "f": 21,
+        "contact": true,
+        "reasons": []
+      },
+      {
+        "f": 22,
+        "contact": true,
+        "reasons": [
+          "held-from",
+          "hand-turn",
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 23,
+        "contact": true,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 24,
+        "contact": true,
+        "reasons": [
+          "crossing",
+          "extreme"
+        ]
+      },
+      {
+        "f": 25,
+        "contact": true,
+        "reasons": [
+          "crossing-exit",
+          "last-support"
+        ]
+      },
+      {
+        "f": 26,
+        "contact": false,
+        "reasons": [
+          "held-from",
+          "liftoff",
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 27,
+        "contact": false,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 28,
+        "contact": true,
+        "reasons": [
+          "touchdown"
+        ]
+      },
+      {
+        "f": 29,
+        "contact": true,
+        "reasons": []
+      },
+      {
+        "f": 30,
+        "contact": true,
+        "reasons": []
+      },
+      {
+        "f": 31,
+        "contact": true,
+        "reasons": [
+          "crossing",
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 32,
+        "contact": true,
+        "reasons": []
+      },
+      {
+        "f": 33,
+        "contact": true,
+        "reasons": [
+          "crossing-exit",
+          "extreme",
+          "hand-extreme",
+          "before-switch"
+        ]
+      },
+      {
+        "f": 34,
+        "contact": true,
+        "reasons": [
+          "held-from",
+          "support-switch",
+          "hand-turn",
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 35,
+        "contact": true,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 36,
+        "contact": true,
+        "reasons": [
+          "crossing",
+          "extreme",
+          "last-support"
+        ]
+      },
+      {
+        "f": 37,
+        "contact": false,
+        "reasons": [
+          "end",
+          "liftoff",
+          "crossing-exit"
+        ]
+      },
+      {
+        "f": 38,
+        "contact": false,
+        "reasons": [
+          "start",
+          "held-from"
+        ]
+      },
+      {
+        "f": 39,
+        "contact": false,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 40,
+        "contact": true,
+        "reasons": [
+          "touchdown"
+        ]
+      },
+      {
+        "f": 41,
+        "contact": true,
+        "reasons": []
+      },
+      {
+        "f": 42,
+        "contact": true,
+        "reasons": [
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 43,
+        "contact": true,
+        "reasons": [
+          "crossing"
+        ]
+      },
+      {
+        "f": 44,
+        "contact": true,
+        "reasons": [
+          "hand-turn"
+        ]
+      },
+      {
+        "f": 45,
+        "contact": true,
+        "reasons": [
+          "crossing-exit",
+          "last-support"
+        ]
+      },
+      {
+        "f": 46,
+        "contact": false,
+        "reasons": [
+          "held-from",
+          "liftoff",
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 47,
+        "contact": false,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 48,
+        "contact": false,
+        "reasons": [
+          "extreme"
+        ]
+      },
+      {
+        "f": 49,
+        "contact": true,
+        "reasons": [
+          "touchdown"
+        ]
+      },
+      {
+        "f": 50,
+        "contact": true,
+        "reasons": [
+          "held-from"
+        ]
+      },
+      {
+        "f": 51,
+        "contact": true,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 52,
+        "contact": true,
+        "reasons": [
+          "hand-turn",
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 53,
+        "contact": true,
+        "reasons": [
+          "crossing",
+          "extreme"
+        ]
+      },
+      {
+        "f": 54,
+        "contact": true,
+        "reasons": [
+          "crossing-exit",
+          "last-support"
+        ]
+      },
+      {
+        "f": 55,
+        "contact": false,
+        "reasons": [
+          "liftoff"
+        ]
+      },
+      {
+        "f": 56,
+        "contact": false,
+        "reasons": [
+          "end"
+        ]
+      },
+      {
+        "f": 57,
+        "contact": false,
+        "reasons": [
+          "start"
+        ]
+      },
+      {
+        "f": 58,
+        "contact": true,
+        "reasons": [
+          "held-from",
+          "touchdown"
+        ]
+      },
+      {
+        "f": 59,
+        "contact": true,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 60,
+        "contact": true,
+        "reasons": [
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 61,
+        "contact": true,
+        "reasons": [
+          "crossing",
+          "extreme"
+        ]
+      },
+      {
+        "f": 62,
+        "contact": true,
+        "reasons": [
+          "held-from",
+          "crossing-exit",
+          "hand-turn",
+          "last-support"
+        ]
+      },
+      {
+        "f": 63,
+        "contact": true,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 64,
+        "contact": false,
+        "reasons": [
+          "liftoff"
+        ]
+      },
+      {
+        "f": 65,
+        "contact": false,
+        "reasons": []
+      },
+      {
+        "f": 66,
+        "contact": false,
+        "reasons": [
+          "extreme"
+        ]
+      },
+      {
+        "f": 67,
+        "contact": true,
+        "reasons": [
+          "touchdown"
+        ]
+      },
+      {
+        "f": 68,
+        "contact": true,
+        "reasons": []
+      },
+      {
+        "f": 69,
+        "contact": true,
+        "reasons": [
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 70,
+        "contact": true,
+        "reasons": [
+          "held-from",
+          "crossing",
+          "hand-turn",
+          "extreme"
+        ]
+      },
+      {
+        "f": 71,
+        "contact": true,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 72,
+        "contact": true,
+        "reasons": [
+          "crossing-exit",
+          "last-support"
+        ]
+      },
+      {
+        "f": 73,
+        "contact": false,
+        "reasons": [
+          "liftoff",
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 74,
+        "contact": false,
+        "reasons": [
+          "held-from"
+        ]
+      },
+      {
+        "f": 75,
+        "contact": false,
+        "reasons": [
+          "end",
+          "held-to"
+        ]
+      },
+      {
+        "f": 76,
+        "contact": true,
+        "reasons": [
+          "start"
+        ]
+      },
+      {
+        "f": 77,
+        "contact": true,
+        "reasons": []
+      },
+      {
+        "f": 78,
+        "contact": true,
+        "reasons": [
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 79,
+        "contact": true,
+        "reasons": [
+          "crossing",
+          "extreme"
+        ]
+      },
+      {
+        "f": 80,
+        "contact": true,
+        "reasons": [
+          "crossing-exit"
+        ]
+      },
+      {
+        "f": 81,
+        "contact": true,
+        "reasons": [
+          "last-support"
+        ]
+      },
+      {
+        "f": 82,
+        "contact": false,
+        "reasons": [
+          "held-from",
+          "liftoff",
+          "extreme",
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 83,
+        "contact": false,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 84,
+        "contact": true,
+        "reasons": [
+          "touchdown"
+        ]
+      },
+      {
+        "f": 85,
+        "contact": true,
+        "reasons": []
+      },
+      {
+        "f": 86,
+        "contact": true,
+        "reasons": [
+          "held-from",
+          "hand-turn",
+          "hand-extreme"
+        ]
+      },
+      {
+        "f": 87,
+        "contact": true,
+        "reasons": [
+          "held-to"
+        ]
+      },
+      {
+        "f": 88,
+        "contact": true,
+        "reasons": [
+          "crossing",
+          "extreme"
+        ]
+      },
+      {
+        "f": 89,
+        "contact": true,
+        "reasons": [
+          "crossing-exit",
+          "last-support"
+        ]
+      },
+      {
+        "f": 90,
+        "contact": false,
+        "reasons": [
+          "liftoff"
+        ]
+      },
+      {
+        "f": 91,
+        "contact": false,
+        "reasons": []
+      },
+      {
+        "f": 92,
+        "contact": true,
+        "reasons": [
+          "touchdown"
+        ]
+      },
+      {
+        "f": 93,
+        "contact": true,
+        "reasons": []
+      },
+      {
+        "f": 94,
+        "contact": true,
+        "reasons": [
+          "held-from"
+        ]
+      },
+      {
+        "f": 95,
+        "contact": true,
+        "reasons": [
+          "end",
+          "held-to"
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "first": 0,
+        "last": 0,
+        "rep": 0
+      },
+      {
+        "first": 1,
+        "last": 1,
+        "rep": 1
+      },
+      {
+        "first": 2,
+        "last": 3,
+        "rep": 2
+      },
+      {
+        "first": 4,
+        "last": 4,
+        "rep": 4
+      },
+      {
+        "first": 5,
+        "last": 5,
+        "rep": 5
+      },
+      {
+        "first": 6,
+        "last": 6,
+        "rep": 6
+      },
+      {
+        "first": 7,
+        "last": 7,
+        "rep": 7
+      },
+      {
+        "first": 8,
+        "last": 8,
+        "rep": 8
+      },
+      {
+        "first": 9,
+        "last": 9,
+        "rep": 9
+      },
+      {
+        "first": 10,
+        "last": 11,
+        "rep": 10
+      },
+      {
+        "first": 12,
+        "last": 12,
+        "rep": 12
+      },
+      {
+        "first": 13,
+        "last": 13,
+        "rep": 13
+      },
+      {
+        "first": 14,
+        "last": 15,
+        "rep": 14
+      },
+      {
+        "first": 16,
+        "last": 16,
+        "rep": 16
+      },
+      {
+        "first": 17,
+        "last": 17,
+        "rep": 17
+      },
+      {
+        "first": 18,
+        "last": 18,
+        "rep": 18
+      },
+      {
+        "first": 19,
+        "last": 19,
+        "rep": 19
+      },
+      {
+        "first": 20,
+        "last": 20,
+        "rep": 20
+      },
+      {
+        "first": 21,
+        "last": 21,
+        "rep": 21
+      },
+      {
+        "first": 22,
+        "last": 23,
+        "rep": 22
+      },
+      {
+        "first": 24,
+        "last": 24,
+        "rep": 24
+      },
+      {
+        "first": 25,
+        "last": 25,
+        "rep": 25
+      },
+      {
+        "first": 26,
+        "last": 27,
+        "rep": 26
+      },
+      {
+        "first": 28,
+        "last": 28,
+        "rep": 28
+      },
+      {
+        "first": 29,
+        "last": 29,
+        "rep": 29
+      },
+      {
+        "first": 30,
+        "last": 30,
+        "rep": 30
+      },
+      {
+        "first": 31,
+        "last": 31,
+        "rep": 31
+      },
+      {
+        "first": 32,
+        "last": 32,
+        "rep": 32
+      },
+      {
+        "first": 33,
+        "last": 33,
+        "rep": 33
+      },
+      {
+        "first": 34,
+        "last": 35,
+        "rep": 34
+      },
+      {
+        "first": 36,
+        "last": 36,
+        "rep": 36
+      },
+      {
+        "first": 37,
+        "last": 37,
+        "rep": 37
+      },
+      {
+        "first": 38,
+        "last": 39,
+        "rep": 38
+      },
+      {
+        "first": 40,
+        "last": 40,
+        "rep": 40
+      },
+      {
+        "first": 41,
+        "last": 41,
+        "rep": 41
+      },
+      {
+        "first": 42,
+        "last": 42,
+        "rep": 42
+      },
+      {
+        "first": 43,
+        "last": 43,
+        "rep": 43
+      },
+      {
+        "first": 44,
+        "last": 44,
+        "rep": 44
+      },
+      {
+        "first": 45,
+        "last": 45,
+        "rep": 45
+      },
+      {
+        "first": 46,
+        "last": 47,
+        "rep": 46
+      },
+      {
+        "first": 48,
+        "last": 48,
+        "rep": 48
+      },
+      {
+        "first": 49,
+        "last": 49,
+        "rep": 49
+      },
+      {
+        "first": 50,
+        "last": 51,
+        "rep": 50
+      },
+      {
+        "first": 52,
+        "last": 52,
+        "rep": 52
+      },
+      {
+        "first": 53,
+        "last": 53,
+        "rep": 53
+      },
+      {
+        "first": 54,
+        "last": 54,
+        "rep": 54
+      },
+      {
+        "first": 55,
+        "last": 55,
+        "rep": 55
+      },
+      {
+        "first": 56,
+        "last": 56,
+        "rep": 56
+      },
+      {
+        "first": 57,
+        "last": 57,
+        "rep": 57
+      },
+      {
+        "first": 58,
+        "last": 59,
+        "rep": 58
+      },
+      {
+        "first": 60,
+        "last": 60,
+        "rep": 60
+      },
+      {
+        "first": 61,
+        "last": 61,
+        "rep": 61
+      },
+      {
+        "first": 62,
+        "last": 63,
+        "rep": 62
+      },
+      {
+        "first": 64,
+        "last": 64,
+        "rep": 64
+      },
+      {
+        "first": 65,
+        "last": 65,
+        "rep": 65
+      },
+      {
+        "first": 66,
+        "last": 66,
+        "rep": 66
+      },
+      {
+        "first": 67,
+        "last": 67,
+        "rep": 67
+      },
+      {
+        "first": 68,
+        "last": 68,
+        "rep": 68
+      },
+      {
+        "first": 69,
+        "last": 69,
+        "rep": 69
+      },
+      {
+        "first": 70,
+        "last": 71,
+        "rep": 70
+      },
+      {
+        "first": 72,
+        "last": 72,
+        "rep": 72
+      },
+      {
+        "first": 73,
+        "last": 73,
+        "rep": 73
+      },
+      {
+        "first": 74,
+        "last": 75,
+        "rep": 75
+      },
+      {
+        "first": 76,
+        "last": 76,
+        "rep": 76
+      },
+      {
+        "first": 77,
+        "last": 77,
+        "rep": 77
+      },
+      {
+        "first": 78,
+        "last": 78,
+        "rep": 78
+      },
+      {
+        "first": 79,
+        "last": 79,
+        "rep": 79
+      },
+      {
+        "first": 80,
+        "last": 80,
+        "rep": 80
+      },
+      {
+        "first": 81,
+        "last": 81,
+        "rep": 81
+      },
+      {
+        "first": 82,
+        "last": 83,
+        "rep": 82
+      },
+      {
+        "first": 84,
+        "last": 84,
+        "rep": 84
+      },
+      {
+        "first": 85,
+        "last": 85,
+        "rep": 85
+      },
+      {
+        "first": 86,
+        "last": 87,
+        "rep": 86
+      },
+      {
+        "first": 88,
+        "last": 88,
+        "rep": 88
+      },
+      {
+        "first": 89,
+        "last": 89,
+        "rep": 89
+      },
+      {
+        "first": 90,
+        "last": 90,
+        "rep": 90
+      },
+      {
+        "first": 91,
+        "last": 91,
+        "rep": 91
+      },
+      {
+        "first": 92,
+        "last": 92,
+        "rep": 92
+      },
+      {
+        "first": 93,
+        "last": 93,
+        "rep": 93
+      },
+      {
+        "first": 94,
+        "last": 95,
+        "rep": 95
+      }
+    ],
+    "holdout": [
+      1,
+      3,
+      4,
+      7,
+      9,
+      11,
+      12,
+      15,
+      16,
+      21,
+      23,
+      25,
+      27,
+      28,
+      30,
+      32,
+      35,
+      36,
+      39,
+      40,
+      42,
+      44,
+      47,
+      48,
+      51,
+      52,
+      55,
+      59,
+      60,
+      63,
+      64,
+      66,
+      68,
+      71,
+      72,
+      74,
+      77,
+      79,
+      81,
+      83,
+      85,
+      87,
+      89,
+      91,
+      93,
+      94
+    ],
+    "phase16": {
+      "1": 4,
+      "21": 5,
+      "85": 5,
+      "93": 5
+    }
+  }
+}

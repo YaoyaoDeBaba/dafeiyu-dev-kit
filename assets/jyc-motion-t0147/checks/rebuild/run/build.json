@@ -1,0 +1,56 @@
+{
+  "a": "run",
+  "b": "r2",
+  "steps": [
+    {
+      "label": "select",
+      "ms": 1752,
+      "log": "logs/select.log"
+    },
+    {
+      "label": "build",
+      "ms": 3312,
+      "log": "logs/build.log"
+    },
+    {
+      "label": "split",
+      "ms": 4980,
+      "log": "logs/split.log"
+    },
+    {
+      "label": "render",
+      "ms": 42699,
+      "log": "logs/render.log"
+    },
+    {
+      "label": "export",
+      "ms": 10372,
+      "log": "logs/export.log"
+    },
+    {
+      "label": "pack",
+      "ms": 300,
+      "log": "logs/pack.log"
+    },
+    {
+      "label": "test",
+      "ms": 12327,
+      "log": "logs/test.log"
+    },
+    {
+      "label": "media",
+      "ms": 19022,
+      "log": "logs/media.log"
+    },
+    {
+      "label": "seam",
+      "ms": 2816,
+      "log": "logs/seam.log"
+    },
+    {
+      "label": "verify",
+      "ms": 2569,
+      "log": "logs/verify.log"
+    }
+  ]
+}

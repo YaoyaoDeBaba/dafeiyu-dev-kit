@@ -1,0 +1,161 @@
+{
+  "started": "2026-12-22T10:17:20.165Z",
+  "version": "1.1.0",
+  "commands": {
+    "node": "v24.14.1",
+    "python": "C:\\Users\\htsd\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe 3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)] 13.0.0 2.4.4",
+    "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+    "edge": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+  },
+  "inputs": {
+    "checked": 271,
+    "errors": []
+  },
+  "skill": {
+    "external": "Skill is valid!",
+    "links": [
+      [
+        "SKILL.md",
+        "references/commands.md"
+      ],
+      [
+        "SKILL.md",
+        "references/cases.md"
+      ],
+      [
+        "SKILL.md",
+        "references/production.md"
+      ],
+      [
+        "SKILL.md",
+        "references/measurement.md"
+      ],
+      [
+        "SKILL.md",
+        "references/idle.md"
+      ],
+      [
+        "references/cases.md",
+        "../SKILL.md"
+      ],
+      [
+        "references/commands.md",
+        "production.md"
+      ],
+      [
+        "references/commands.md",
+        "idle.md"
+      ],
+      [
+        "references/idle.md",
+        "commands.md"
+      ],
+      [
+        "references/production.md",
+        "measurement.md"
+      ],
+      [
+        "references/production.md",
+        "idle.md"
+      ]
+    ]
+  },
+  "negative": {
+    "io": [
+      "missing source",
+      "overwriting existing work",
+      "outside output",
+      "parent directory",
+      "invalid label",
+      "different bytes, same size",
+      "corrupt WebP",
+      "duplicate production writes refused"
+    ],
+    "gates": [
+      "joint",
+      "connection",
+      "connection",
+      "connection",
+      "hand",
+      "probe",
+      "neck",
+      "core",
+      "color",
+      "foot"
+    ]
+  },
+  "tests": [
+    {
+      "label": "codec",
+      "ms": 584,
+      "log": "logs/codec.log"
+    },
+    {
+      "label": "measure",
+      "ms": 565,
+      "log": "logs/measure.log"
+    },
+    {
+      "label": "sample",
+      "ms": 623,
+      "log": "logs/sample.log"
+    },
+    {
+      "label": "preflight",
+      "ms": 226,
+      "log": "logs/preflight.log"
+    },
+    {
+      "label": "build",
+      "ms": 17323,
+      "log": "logs/build.log"
+    },
+    {
+      "label": "inspect",
+      "ms": 894,
+      "log": "logs/inspect.log"
+    },
+    {
+      "label": "optimize",
+      "ms": 16703,
+      "log": "logs/optimize.log"
+    },
+    {
+      "label": "restore",
+      "ms": 1526,
+      "log": "logs/restore.log"
+    },
+    {
+      "label": "verify",
+      "ms": 243,
+      "log": "logs/verify.log"
+    }
+  ],
+  "fixture": {
+    "batch": "probe-idle-v11",
+    "artGate": true,
+    "edit": {
+      "root": "grip",
+      "end": "tip",
+      "degrees": -8,
+      "distal": [
+        "tip"
+      ],
+      "samples": 7,
+      "failed": 0,
+      "maxResidual": 0,
+      "maxBodyDiff": 0,
+      "minTipTravel": 6.557108531947774,
+      "minPixelChange": 941
+    },
+    "samples": 193,
+    "exact": 7,
+    "near": 1,
+    "play": 7,
+    "network": [],
+    "errors": []
+  },
+  "completed": "2026-12-22T10:18:02.722Z",
+  "pass": true
+}

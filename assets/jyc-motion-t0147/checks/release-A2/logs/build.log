@@ -1,0 +1,14 @@
+capture 11497 ms
+measure 498 ms
+{"geometry":{"samples":193,"pairs":386,"maxAnchor":0,"maxBoundary":0,"straight":2.842170943040401e-14,"minDet":0.8871285156250001,"faultCount":0,"playbackDelta":0,"edit":{"root":"grip","end":"tip","degrees":-8,"distal":["tip"],"samples":7,"failed":0,"maxResidual":0,"maxBodyDiff":0,"minTipTravel":6.557108531947774,"minPixelChange":941}},"image":{"bodyMin":1,"bodyMean":1,"headMin":1,"fullMin":1,"headMean":1,"neckMax":0,"visibleJointMax":0,"independent":true,"skinOutside":null,"darkMaterial":0,"possibleGreen":0,"isolatedPixels":0,"maxHole":0,"zones":18,"regionsWithLoss":0,"coreWithOverlap":0,"wholeLoss":0,"wholeExtra":0,"solid":18,"open":12,"missingProbes":0,"invalidProbes":0},"feet":[{"foot":0,"ref":6,"actual":6,"missed":[],"maxError":0,"sourceEvents":[],"actualEvents":[]},{"foot":1,"ref":6,"actual":6,"missed":[],"maxError":0,"sourceEvents":[],"actualEvents":[]}],"fail":0,"operational":true,"artGate":true}
+fixture package and dependencies OK. See independent art gates.
+E:\2-3本地服\_镜像\骨骼动画-T0147\work\probe-release-A2\fixture\output
+index.html  4FBEB7E6  66336
+cycle.mp4  20FBC948  15609
+fixture.mp4  2257CCF3  30355
+compare.mp4  0386943D  95433
+compare.png  968C17EC  1245594
+detail.png  8BBFB81C  265369
+seam.png  D52297FF  1246300
+report.json  7DC6EDD2  11680
+rig/jyc-fixture.json  EB27EABC  3224

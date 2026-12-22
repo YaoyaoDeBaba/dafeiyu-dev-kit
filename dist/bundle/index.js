@@ -3763,7 +3763,7 @@ var require_websocket_server = __commonJS({
 });
 
 // src/index.ts
-import path8 from "node:path";
+import path10 from "node:path";
 
 // src/sprite/start.ts
 import path5 from "node:path";
@@ -4665,21 +4665,21 @@ function composeBaseline(inputs, options = {}) {
     return { input, cellWidth, cellHeight, anchorYPx, anchorXPx, cols, cellIndex, rect };
   });
   const warnings = [];
-  const lumaSamples = anchors.map((one2) => contentLumaOf(one2.input.image, one2.rect, alphaThreshold)).filter((one2) => one2 !== null);
-  const meanLuma = lumaSamples.length === 0 ? null : lumaSamples.reduce((sum, one2) => sum + one2, 0) / lumaSamples.length;
+  const lumaSamples = anchors.map((one3) => contentLumaOf(one3.input.image, one3.rect, alphaThreshold)).filter((one3) => one3 !== null);
+  const meanLuma = lumaSamples.length === 0 ? null : lumaSamples.reduce((sum, one3) => sum + one3, 0) / lumaSamples.length;
   const background = typeof options.background === "string" ? { hex: options.background, meanLuma: meanLuma === null ? null : Math.round(meanLuma), adaptive: false } : adaptiveBaselineBackground(meanLuma);
   if (background.adaptive) warnings.push(`\u5E95\u8272\u81EA\u9002\u5E94\uFF1A${background.reason}\uFF08\u8981\u56FA\u5B9A\u7684\u5E95\u8272\u5C31\u663E\u5F0F\u4F20 background\uFF09`);
   const fill = parseColorHex(background.hex, "background");
-  const topSpace = Math.max(...anchors.map((one2) => one2.anchorYPx));
-  const bottomSpace = Math.max(...anchors.map((one2) => one2.cellHeight - one2.anchorYPx));
-  const width = 2 * padding + anchors.reduce((sum, one2) => sum + one2.cellWidth, 0) + gap * (anchors.length - 1);
+  const topSpace = Math.max(...anchors.map((one3) => one3.anchorYPx));
+  const bottomSpace = Math.max(...anchors.map((one3) => one3.cellHeight - one3.anchorYPx));
+  const width = 2 * padding + anchors.reduce((sum, one3) => sum + one3.cellWidth, 0) + gap * (anchors.length - 1);
   const height = 2 * padding + topSpace + bottomSpace;
   const image = createImage(width, height, fill);
   const baselineY = padding + topSpace;
   const items = [];
   let cursorX = padding;
-  for (const one2 of anchors) {
-    const { input, cellWidth, cellHeight, anchorYPx, anchorXPx, cellIndex, rect } = one2;
+  for (const one3 of anchors) {
+    const { input, cellWidth, cellHeight, anchorYPx, anchorXPx, cellIndex, rect } = one3;
     const drawX = cursorX;
     const drawY = baselineY - anchorYPx;
     blit(image, input.image, drawX, drawY, rect);
@@ -5425,7 +5425,7 @@ function nccSearchTopK(image, template, options = {}) {
   const picked = [];
   for (const hit of hits) {
     if (picked.length >= k) break;
-    if (picked.some((one2) => Math.abs(one2.x - hit.x) < minSep && Math.abs(one2.y - hit.y) < minSep)) continue;
+    if (picked.some((one3) => Math.abs(one3.x - hit.x) < minSep && Math.abs(one3.y - hit.y) < minSep)) continue;
     picked.push(hit);
   }
   return picked;
@@ -5585,7 +5585,7 @@ function scaleGrid(range = {}, defaults = { min: 0.85, max: 1.15, step: 0.01 }, 
 function choosePeak(curve) {
   if (curve.length === 0) return void 0;
   let top = -Infinity;
-  for (const one2 of curve) if (one2.score > top) top = one2.score;
+  for (const one3 of curve) if (one3.score > top) top = one3.score;
   let first = -1;
   let last = -1;
   for (let i = 0; i < curve.length; i++) {
@@ -5636,7 +5636,7 @@ function fitFeatureFrame(reference, frame, options) {
       weight: Math.max(1e-4, Number(spec.weight ?? 1))
     };
   });
-  const minDim = Math.min(...templates.map((one2) => Math.min(one2.gray.width, one2.gray.height)));
+  const minDim = Math.min(...templates.map((one3) => Math.min(one3.gray.width, one3.gray.height)));
   const grid = scaleGrid(options.scale);
   const span = grid[grid.length - 1] - grid[0];
   const userStep = grid.length > 1 ? grid[1] - grid[0] : 0.01;
@@ -5651,8 +5651,8 @@ function fitFeatureFrame(reference, frame, options) {
       const scores = [];
       let usable = true;
       for (let i = 0; i < templates.length; i++) {
-        const one2 = templates[i];
-        const tpl = resampleGray(one2.gray, scale / factor);
+        const one3 = templates[i];
+        const tpl = resampleGray(one3.gray, scale / factor);
         if (tpl.width < 2 || tpl.height < 2 || tpl.width > image.width || tpl.height > image.height) {
           usable = false;
           break;
@@ -5663,9 +5663,9 @@ function fitFeatureFrame(reference, frame, options) {
         }
         let rect;
         if (seeds) {
-          const seed = seeds[i];
-          const centerX = Math.round(seed.x / factor);
-          const centerY = Math.round(seed.y / factor);
+          const seed2 = seeds[i];
+          const centerX = Math.round(seed2.x / factor);
+          const centerY = Math.round(seed2.y / factor);
           rect = {
             x: centerX - radius,
             y: centerY - radius,
@@ -5687,8 +5687,8 @@ function fitFeatureFrame(reference, frame, options) {
           usable = false;
           break;
         }
-        weighted += hit.score * one2.weight;
-        weightSum += one2.weight;
+        weighted += hit.score * one3.weight;
+        weightSum += one3.weight;
         positions.push({ x: hit.x * factor, y: hit.y * factor });
         scores.push(hit.score);
       }
@@ -5696,9 +5696,9 @@ function fitFeatureFrame(reference, frame, options) {
       results.push({ scale, score: weighted / weightSum, positions, scores, curve: [] });
     }
     if (results.length === 0) return void 0;
-    const curve = results.map((one2) => ({ scale: one2.scale, score: one2.score }));
+    const curve = results.map((one3) => ({ scale: one3.scale, score: one3.score }));
     const chosen = choosePeak(curve);
-    const winner = results.find((one2) => one2.scale === chosen) ?? results[0];
+    const winner = results.find((one3) => one3.scale === chosen) ?? results[0];
     winner.curve = curve;
     return winner;
   };
@@ -5708,10 +5708,10 @@ function fitFeatureFrame(reference, frame, options) {
   const coarseScales = grid.filter((_value, index) => index % skip === 0);
   let current;
   if (options.seed) {
-    const seed = options.seed;
-    const wanted = grid.filter((value) => Math.abs(value - seed.scale) <= coarseStep + 1e-9);
-    const seeds = templates.map((_one, index) => seed.positions[index] ?? { x: 0, y: 0 });
-    current = evaluate(wanted.length > 0 ? wanted : [seed.scale], midFactor, 10, seeds);
+    const seed2 = options.seed;
+    const wanted = grid.filter((value) => Math.abs(value - seed2.scale) <= coarseStep + 1e-9);
+    const seeds = templates.map((_one, index) => seed2.positions[index] ?? { x: 0, y: 0 });
+    current = evaluate(wanted.length > 0 ? wanted : [seed2.scale], midFactor, 10, seeds);
     if (current && current.score < 0.6) current = void 0;
   }
   if (!current) {
@@ -6080,7 +6080,7 @@ function fitSilhouetteFrame(reference, frame, options = {}) {
   }
   sweep.sort((a, b) => b.iou - a.iou);
   let winner = sweep[0];
-  const peak = refineScaleParabola(sweep.map((one2) => ({ scale: one2.scale, score: one2.iou })));
+  const peak = refineScaleParabola(sweep.map((one3) => ({ scale: one3.scale, score: one3.iou })));
   if (peak !== void 0 && Math.abs(peak - winner.scale) > 1e-6) {
     const polished = probe(round4(peak), winner.offset, 2);
     if (polished && polished.iou >= winner.iou - 5e-3) {
@@ -7449,7 +7449,7 @@ function buildExportMeta(input) {
   };
 }
 function firstNonEmptyCell(decoded, measured) {
-  const cell = measured.perCell.find((one2) => one2.empty !== true);
+  const cell = measured.perCell.find((one3) => one3.empty !== true);
   if (!cell) return void 0;
   try {
     return cropRgba(decoded, {
@@ -7706,8 +7706,8 @@ function createSpriteService(options) {
     let border;
     for (const frame of [...picks].slice(0, sampleLimit + 1)) {
       try {
-        const one2 = await bridge("keyedDataURL", frame);
-        const buffer = dataUrlToBuffer(one2.dataURL);
+        const one3 = await bridge("keyedDataURL", frame);
+        const buffer = dataUrlToBuffer(one3.dataURL);
         if (!buffer) continue;
         const stats = analyzeSpritePng(buffer);
         if (!firstStats) firstStats = stats;
@@ -8262,7 +8262,7 @@ function createSpriteService(options) {
     },
     async baseline(args) {
       const raw = Array.isArray(args?.paths) ? args.paths : [];
-      const wanted = raw.map((one2) => String(one2 ?? "").trim()).filter((one2) => one2 !== "");
+      const wanted = raw.map((one3) => String(one3 ?? "").trim()).filter((one3) => one3 !== "");
       if (wanted.length === 0) throw new Error("\u9700\u8981 paths\uFF1A\u81F3\u5C11\u4E00\u5F20\u56FE\u96C6\u8DEF\u5F84\uFF08\u540C\u76EE\u5F55\u8FD8\u8981\u6709\u914D\u5957\u7684 meta.json\uFF09");
       const rawCellIndex = args.cellIndex ?? 0;
       let selector;
@@ -8398,9 +8398,9 @@ function createSpriteService(options) {
       if (specs.length === 0) {
         throw new Error("\u9700\u8981 templates\uFF1A\u81F3\u5C11 1 \u4E2A\u7279\u5F81\u6A21\u677F {rect:{x,y,w,h}}\uFF08\u5EFA\u8BAE 2 \u4E2A\u2014\u2014\u5355\u6A21\u677F\u53EA\u80FD\u5B9A\u5E73\u79FB\uFF09");
       }
-      const templateSpecs = specs.map((one2, index) => {
-        if (!one2 || typeof one2 !== "object" || !one2.rect) throw new Error(`templates[${index}] \u7F3A rect`);
-        return { rect: one2.rect, ...typeof one2.weight === "number" ? { weight: one2.weight } : {} };
+      const templateSpecs = specs.map((one3, index) => {
+        if (!one3 || typeof one3 !== "object" || !one3.rect) throw new Error(`templates[${index}] \u7F3A rect`);
+        return { rect: one3.rect, ...typeof one3.weight === "number" ? { weight: one3.weight } : {} };
       });
       const source = args.source === "raw" ? "raw" : "keyed";
       const cache = /* @__PURE__ */ new Map();
@@ -8408,7 +8408,7 @@ function createSpriteService(options) {
       const picked = framesOf(args.search?.frames ?? "all", frameLimitFor(ref.image.width, ref.image.height));
       const warnings = [...picked.warnings];
       let best;
-      let seed;
+      let seed2;
       const failed = [];
       for (const frame of picked.frames) {
         let pixels;
@@ -8423,14 +8423,14 @@ function createSpriteService(options) {
           fit = fitFeatureFrame(ref.image, pixels, {
             templates: templateSpecs,
             ...args.search?.scale ? { scale: args.search.scale } : {},
-            ...seed ? { seed } : {}
+            ...seed2 ? { seed: seed2 } : {}
           });
         } catch (error) {
           failed.push(`\u7B2C ${frame} \u5E27\u7B97\u4E0D\u51FA\uFF1A${String(error?.message ?? error).slice(0, 100)}`);
           cache.clear();
           continue;
         }
-        seed = { scale: fit.scale, positions: fit.perTemplate.map((one2) => ({ x: one2.x, y: one2.y })) };
+        seed2 = { scale: fit.scale, positions: fit.perTemplate.map((one3) => ({ x: one3.x, y: one3.y })) };
         if (!best || fit.score > best.fit.score) best = { frame, fit, width: pixels.width, height: pixels.height };
         cache.clear();
       }
@@ -8840,8 +8840,8 @@ function createSpriteService(options) {
               (pool, index) => pool.batch({ outRoot: args.outRoot, items: buckets[index], ...args.overwrite === void 0 ? {} : { overwrite: args.overwrite } })
             )
           );
-          const results2 = settled.flatMap((one2) => one2.results);
-          const failures2 = settled.flatMap((one2) => one2.failures);
+          const results2 = settled.flatMap((one3) => one3.results);
+          const failures2 = settled.flatMap((one3) => one3.failures);
           return { ok: failures2.length === 0, results: results2, failures: failures2 };
         } finally {
           await Promise.all(pools.map((pool) => pool.stop().catch(() => void 0)));
@@ -8984,9 +8984,9 @@ function metaPathCandidates(imagePath) {
   return [`${stem}.meta.json`, `${stem}.json`];
 }
 function commonParentDir(paths) {
-  const dirs = paths.map((one2) => path3.dirname(path3.resolve(one2)));
+  const dirs = paths.map((one3) => path3.dirname(path3.resolve(one3)));
   if (dirs.length === 0) return process.cwd();
-  const parts = dirs.map((one2) => one2.split(path3.sep));
+  const parts = dirs.map((one3) => one3.split(path3.sep));
   let common = parts[0].slice();
   for (const other of parts.slice(1)) {
     let i = 0;
@@ -9130,7 +9130,7 @@ function prepareLoopOf(value) {
   if (typeof raw.targetFrames === "number" && Number.isFinite(raw.targetFrames)) loop.targetFrames = raw.targetFrames;
   if (typeof raw.minPeriodSec === "number" && Number.isFinite(raw.minPeriodSec)) loop.minPeriodSec = raw.minPeriodSec;
   if (Array.isArray(raw.targetMultiples)) {
-    const multiples = raw.targetMultiples.filter((one2) => typeof one2 === "number" && Number.isFinite(one2));
+    const multiples = raw.targetMultiples.filter((one3) => typeof one3 === "number" && Number.isFinite(one3));
     if (multiples.length > 0) loop.targetMultiples = multiples;
   }
   if (raw.mask === "body-core" || raw.mask === "none") loop.mask = raw.mask;
@@ -9276,7 +9276,7 @@ function buildTools(service, options) {
             await service.loopScan({
               ...typeof args.preFps === "number" ? { preFps: args.preFps } : {},
               ...typeof args.minPeriodSec === "number" ? { minPeriodSec: args.minPeriodSec } : {},
-              ...Array.isArray(args.targetMultiples) ? { targetMultiples: args.targetMultiples.filter((one2) => typeof one2 === "number") } : {},
+              ...Array.isArray(args.targetMultiples) ? { targetMultiples: args.targetMultiples.filter((one3) => typeof one3 === "number") } : {},
               ...args.mask === "body-core" || args.mask === "none" ? { mask: args.mask } : {}
             })
           );
@@ -9902,13 +9902,13 @@ function buildTools(service, options) {
             const rect = rectOf(item.rect);
             if (!rect) return void 0;
             return { rect, ...typeof item.weight === "number" ? { weight: item.weight } : {} };
-          }).filter((one2) => one2 !== void 0) : [];
+          }).filter((one3) => one3 !== void 0) : [];
           if (templates.length === 0) return fail("\u9700\u8981 templates\uFF1A[{rect:{x,y,w,h}},\u2026]\uFF08\u5EFA\u8BAE 2 \u4E2A\uFF0Crect \u662F\u53C2\u8003\u5E27\u7684\u6E90\u5E27\u50CF\u7D20\uFF09");
           const search = {};
           const rawSearch = args.search && typeof args.search === "object" ? args.search : {};
           if (rawSearch.frames === "all") search.frames = "all";
           else if (Array.isArray(rawSearch.frames)) {
-            search.frames = rawSearch.frames.filter((one2) => typeof one2 === "number");
+            search.frames = rawSearch.frames.filter((one3) => typeof one3 === "number");
           }
           const scale = scaleRangeOf(rawSearch.scale);
           if (scale) search.scale = scale;
@@ -9970,7 +9970,7 @@ function buildTools(service, options) {
           const target = {};
           if (rawTarget.frames === "all") target.frames = "all";
           else if (Array.isArray(rawTarget.frames)) {
-            target.frames = rawTarget.frames.filter((one2) => typeof one2 === "number");
+            target.frames = rawTarget.frames.filter((one3) => typeof one3 === "number");
           }
           const rawSearch = args.search && typeof args.search === "object" ? args.search : {};
           const scale = scaleRangeOf(rawSearch.scale);
@@ -10018,8 +10018,8 @@ function buildTools(service, options) {
         try {
           return json(
             await service.verify({
-              ...Array.isArray(args.paths) ? { paths: args.paths.filter((one2) => typeof one2 === "string") } : {},
-              ...Array.isArray(args.metas) ? { metas: args.metas.filter((one2) => one2 && typeof one2 === "object") } : {},
+              ...Array.isArray(args.paths) ? { paths: args.paths.filter((one3) => typeof one3 === "string") } : {},
+              ...Array.isArray(args.metas) ? { metas: args.metas.filter((one3) => one3 && typeof one3 === "object") } : {},
               ...typeof args.referenceCharHeight === "number" ? { referenceCharHeight: args.referenceCharHeight } : {},
               ...typeof args.heightPct === "number" ? { heightPct: args.heightPct } : {},
               ...typeof args.anchorPx === "number" ? { anchorPx: args.anchorPx } : {}
@@ -10062,7 +10062,7 @@ function buildTools(service, options) {
           const cellIndex = args.cellIndex;
           return json(
             await service.baseline({
-              paths: (Array.isArray(args.paths) ? args.paths : []).filter((one2) => typeof one2 === "string"),
+              paths: (Array.isArray(args.paths) ? args.paths : []).filter((one3) => typeof one3 === "string"),
               ...typeof cellIndex === "number" && Number.isFinite(cellIndex) ? { cellIndex } : cellIndex === "tallest" || cellIndex === "median" ? { cellIndex } : {},
               ...typeof args.gap === "number" ? { gap: args.gap } : {},
               ...typeof args.background === "string" ? { background: args.background } : {},
@@ -10695,17 +10695,330 @@ function startT0143(ctx, deps) {
   } };
 }
 
+// src/jyc-motion/start.ts
+import path9 from "node:path";
+import { fileURLToPath as fileURLToPath3 } from "node:url";
+
+// src/jyc-motion/service.ts
+import { execFile as execFile2 } from "node:child_process";
+import { copyFileSync, existsSync as existsSync6, linkSync, mkdirSync as mkdirSync3, readFileSync as readFileSync5, readdirSync as readdirSync3, statSync as statSync3 } from "node:fs";
+import path8 from "node:path";
+
+// src/jyc-motion/types.ts
+var TOPICS2 = ["skill", "commands", "production", "measurement", "viewer", "cases", "idle"];
+var COMMANDS = [
+  "help",
+  "doctor",
+  "inventory",
+  "baseline",
+  "manifest",
+  "check",
+  "survey",
+  "sample",
+  "preflight",
+  "build",
+  "export",
+  "measure",
+  "inspect",
+  "regions",
+  "review",
+  "viewer",
+  "viewer-check",
+  "optimize",
+  "restore",
+  "replay",
+  "bench",
+  "verify",
+  "deliver",
+  "audit"
+];
+var TOPIC_FILES = {
+  skill: "SKILL.md",
+  commands: "references/commands.md",
+  production: "references/production.md",
+  measurement: "references/measurement.md",
+  viewer: "references/viewer.md",
+  cases: "references/cases.md",
+  idle: "references/idle.md"
+};
+var fields2 = {
+  guide: {
+    topic: { type: "string", enum: TOPICS2, description: "skill=\u603B\u64CD\u4F5C\u5361\uFF08\u9ED8\u8BA4\uFF09\uFF1B\u5176\u4F59\u4E3A jyc-motion/references \u5BF9\u5E94\u53C2\u8003" }
+  },
+  run: {
+    command: { type: "string", enum: COMMANDS, description: "motion.cjs \u5B50\u547D\u4EE4\uFF0C\u5982 help / doctor / check / sample / build / verify / viewer" },
+    args: { type: "array", items: { type: "string" }, description: "\u6309\u547D\u4EE4\u53C2\u8003\u9010\u4E2A\u4F20\u5165\u7684\u53C2\u6570\uFF08\u4E0D\u7ECF\u8FC7 shell\uFF09" },
+    project: { type: "string", description: "JYC_PROJECT \u5DE5\u4F5C\u6839\u7EDD\u5BF9\u8DEF\u5F84\uFF1B\u4E0D\u4F20\u5219\u7528 DSH_HOME \u4E0B\u81EA\u52A8\u4ECE\u63D2\u4EF6\u8D44\u4EA7\u51C6\u5907\u7684\u53EF\u5199\u5DE5\u4F5C\u526F\u672C" },
+    rawRoot: { type: "string", description: "\u53EF\u9009\uFF1AJYC_RAW\uFF0C\u89D2\u8272\u539F\u59CB\u8D44\u4EA7\u6839\u7EDD\u5BF9\u8DEF\u5F84" }
+  }
+};
+var limits2 = { guide: 15e3, run: 9e5 };
+
+// src/jyc-motion/service.ts
+function one2(list, key, fallback) {
+  if (key === void 0) return fallback;
+  if (typeof key === "string" && list.includes(key)) return key;
+  throw new Error("\u53EF\u7528\u503C\u4E3A " + list.join(" / "));
+}
+function inputFile2(key, value) {
+  if (typeof value !== "string" || !path8.isAbsolute(value) || value.includes("\0") || process.platform === "win32" && !/^[A-Za-z]:[\\/]/.test(value)) {
+    throw new Error(key + " \u9700\u8981\u672C\u5730\u7EDD\u5BF9\u8DEF\u5F84");
+  }
+  return path8.normalize(value);
+}
+function nodePath2() {
+  for (const key of ["DSH_JYC_NODE", "DSH_SPRITE_NODE"]) {
+    const v = process.env[key]?.trim();
+    if (v) return inputFile2(key, v);
+  }
+  const [major = 0] = process.versions.node.split(".").map(Number);
+  if (/^node(?:\.exe)?$/i.test(path8.basename(process.execPath)) && !process.versions.electron && major >= 24) {
+    return process.execPath;
+  }
+  const candidates = [
+    path8.join(process.env.USERPROFILE || "", ".dsh", "dsh-runtimes", "dsh-primary-runtime", "dependencies", "node", "bin", "node.exe"),
+    path8.join(process.env.ProgramFiles || "C:\\Program Files", "nodejs", "node.exe")
+  ];
+  for (const c of candidates) {
+    try {
+      if (c !== "" && existsSync6(c)) return c;
+    } catch {
+    }
+  }
+  return "node";
+}
+var SKIP_TOP = /* @__PURE__ */ new Set(["work", "deliveries", "releases"]);
+var SKIP_ANY = /* @__PURE__ */ new Set(["__pycache__", ".git", "node_modules"]);
+function seed(src, dst, top = false) {
+  mkdirSync3(dst, { recursive: true });
+  for (const entry of readdirSync3(src, { withFileTypes: true })) {
+    if (entry.isDirectory() && (SKIP_ANY.has(entry.name) || top && SKIP_TOP.has(entry.name))) continue;
+    const s = path8.join(src, entry.name);
+    const d = path8.join(dst, entry.name);
+    if (entry.isDirectory()) seed(s, d, false);
+    else if (entry.isFile()) {
+      if (existsSync6(d)) continue;
+      try {
+        linkSync(s, d);
+      } catch {
+        copyFileSync(s, d);
+      }
+    }
+  }
+}
+function ensureProject(assetRoot, dshHome) {
+  const dest = path8.join(path8.resolve(dshHome), "storages", "dsh-dev-kit-dafeiyu", "jyc-motion", "project");
+  const ready = existsSync6(path8.join(dest, "manifest.json")) && existsSync6(path8.join(dest, "examples")) && existsSync6(path8.join(dest, "projects")) && existsSync6(path8.join(dest, "checks")) && existsSync6(path8.join(dest, "jyc-motion"));
+  if (!ready) seed(assetRoot, dest, true);
+  return dest;
+}
+function createMotionRunner(assetRoot, dshHome) {
+  let stopped = false;
+  let cancel;
+  const cli = path8.join(assetRoot, "jyc-motion", "scripts", "motion.cjs");
+  return {
+    async execute(op, args = {}, exec) {
+      if (stopped) throw new Error("\u63D2\u4EF6\u5DF2\u505C\u6B62");
+      if (exec?.signal?.aborted) throw new Error("\u4EFB\u52A1\u5DF2\u53D6\u6D88");
+      const extra = Object.keys(args).filter((k) => !Object.hasOwn(fields2[op], k));
+      if (extra.length) throw new Error("\u672A\u77E5\u53C2\u6570 " + extra.join(", "));
+      if (op === "guide") {
+        const topic = one2(TOPICS2, args.topic, "skill");
+        return readFileSync5(path8.join(assetRoot, "jyc-motion", TOPIC_FILES[topic]), "utf8");
+      }
+      if (typeof args.command !== "string" || !COMMANDS.includes(args.command)) {
+        throw new Error("command \u5FC5\u987B\u662F " + COMMANDS.join(" / "));
+      }
+      const command2 = args.command;
+      const rawArgs = args.args === void 0 ? [] : args.args;
+      if (!Array.isArray(rawArgs) || rawArgs.some((x) => typeof x !== "string" || x.includes("\0"))) {
+        throw new Error("args \u5FC5\u987B\u662F\u5B57\u7B26\u4E32\u6570\u7EC4");
+      }
+      let project;
+      if (args.project !== void 0) {
+        project = inputFile2("project", args.project);
+        if (!existsSync6(project) || !statSync3(project).isDirectory()) throw new Error("project \u76EE\u5F55\u4E0D\u5B58\u5728: " + project);
+      } else {
+        project = ensureProject(assetRoot, dshHome);
+      }
+      if (!existsSync6(cli)) throw new Error("\u7F3A\u5C11\u9AA8\u9ABC\u52A8\u753B\u5165\u53E3: " + cli);
+      if (cancel) throw new Error("\u5DF2\u6709\u9AA8\u9ABC\u52A8\u753B\u4EFB\u52A1\u8FD0\u884C\u4E2D\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002");
+      const env = {
+        ...process.env,
+        JYC_PROJECT: project,
+        PYTHONDONTWRITEBYTECODE: "1",
+        PYTHONUTF8: "1"
+      };
+      if (args.rawRoot !== void 0) env.JYC_RAW = inputFile2("rawRoot", args.rawRoot);
+      const node = nodePath2();
+      return new Promise((resolve, reject) => {
+        let interrupted = "";
+        let child;
+        const stop = (why) => {
+          if (interrupted) return;
+          interrupted = why;
+          if (child?.pid && child.exitCode === null && !child.signalCode) killProcessTree(child.pid);
+        };
+        const abort = () => stop("\u4EFB\u52A1\u5DF2\u53D6\u6D88");
+        const signal = exec?.signal;
+        const timer = setTimeout(() => stop("\u9AA8\u9ABC\u52A8\u753B\u4EFB\u52A1\u8D85\u65F6\uFF0C\u5DF2\u4FDD\u7559\u8F93\u51FA\u76EE\u5F55"), limits2.run - 1500);
+        child = execFile2(node, [cli, command2, ...rawArgs], {
+          cwd: project,
+          env,
+          encoding: "utf8",
+          windowsHide: true,
+          shell: false,
+          maxBuffer: 64 * 1024 * 1024
+        }, (error, stdout, stderr) => {
+          clearTimeout(timer);
+          signal?.removeEventListener("abort", abort);
+          cancel = void 0;
+          if (interrupted) return reject(new Error(interrupted));
+          if (error) {
+            const out = String(stdout ?? "").trim();
+            const errOut = String(stderr ?? "").trim();
+            const msg = [errOut, out].filter(Boolean).join("\n") || String(error.message);
+            return reject(new Error("\u9AA8\u9ABC\u52A8\u753B\u547D\u4EE4\u5931\u8D25 (" + String(error.code ?? "exit") + ")\uFF1A" + msg.slice(-1800)));
+          }
+          const trim = (s, n) => s.length > n ? s.slice(0, n) + "\u2026[\u622A\u65AD\uFF0C\u5171 " + s.length + " \u5B57\u7B26]" : s;
+          resolve(JSON.stringify({
+            ok: true,
+            command: command2,
+            args: rawArgs,
+            projectRoot: project,
+            stdout: trim(String(stdout ?? ""), 12e3),
+            stderr: trim(String(stderr ?? ""), 4e3)
+          }));
+        });
+        cancel = () => stop("\u63D2\u4EF6\u5DF2\u505C\u6B62");
+        signal?.addEventListener("abort", abort, { once: true });
+      });
+    },
+    stop() {
+      if (stopped) return;
+      stopped = true;
+      cancel?.();
+    }
+  };
+}
+
+// src/jyc-motion/tools.ts
+function buildJycMotionTools(service) {
+  const tool = (op, description, required = []) => ({
+    name: "jyc_motion_" + op,
+    description,
+    parameters: { type: "object", properties: fields2[op], required, additionalProperties: false },
+    output: {
+      schema: { type: "string" },
+      render: (_args, value) => [{ type: "text", text: String(value) }]
+    },
+    timeoutMs: limits2[op],
+    execute: (args = {}, exec) => service.execute(op, args, exec)
+  });
+  return [
+    tool("guide", "\u6309\u9700\u8BFB\u9AA8\u9ABC\u52A8\u753B jyc-motion \u6280\u80FD\u4E0E\u53C2\u8003\uFF08agent \u901A\u9053\uFF09\uFF1Atopic=skill(\u9ED8\u8BA4)|commands|production|measurement|viewer|cases|idle\u3002"),
+    tool("run", "\u8FD0\u884C jyc-motion \u9AA8\u9ABC\u52A8\u753B CLI\uFF08agent \u901A\u9053\uFF0C\u65E0\u4EBA\u7C7B\u754C\u9762\uFF09\u3002command \u53D6 help/doctor/check/sample/build/verify/viewer \u7B49\uFF1Bargs \u6309 guide \u53C2\u8003\u4F20\u3002\u4E0D\u5E26 project \u65F6\u81EA\u52A8\u5728 DSH_HOME \u4E0B\u51C6\u5907\u53EF\u5199\u5DE5\u4F5C\u526F\u672C\u3002", ["command"])
+  ];
+}
+
+// src/jyc-motion/start.ts
+function startJycMotion(ctx, deps) {
+  const here = path9.dirname(fileURLToPath3(import.meta.url));
+  const root = path9.resolve(here, path9.basename(here) === "bundle" ? "../.." : "../../..");
+  const service = createMotionRunner(deps.assetDir ?? path9.join(root, "assets", "jyc-motion-t0147"), deps.dshHome);
+  const probe = {};
+  const releases = [];
+  let stopped = false;
+  let toolsRegistered = false;
+  let toolTimer;
+  const table = buildJycMotionTools(service);
+  const tryToolsOnce = () => {
+    if (toolsRegistered || stopped) return toolsRegistered;
+    try {
+      const tools = ctx.get?.("tools", true);
+      if (typeof tools?.register === "function") {
+        const failed = [];
+        for (const tool of table) {
+          try {
+            const release = tools.register(tool);
+            if (typeof release === "function") releases.push(release);
+          } catch (e) {
+            failed.push(tool.name + " " + String(e).slice(0, 100));
+          }
+        }
+        toolsRegistered = true;
+        probe.tools = failed.length ? "failed: " + failed.join(", ") : "registered(" + table.length + ")";
+        return true;
+      }
+      if (probe.tools === void 0) probe.tools = "no-tools";
+      return false;
+    } catch (e) {
+      probe.tools = "threw: " + String(e).slice(0, 140);
+      return false;
+    }
+  };
+  tryToolsOnce();
+  if (!toolsRegistered) {
+    let attempts = 0;
+    try {
+      toolTimer = setInterval(() => {
+        attempts += 1;
+        if (stopped || toolsRegistered) {
+          if (toolTimer !== void 0) clearInterval(toolTimer);
+          return;
+        }
+        if (tryToolsOnce()) {
+          if (toolTimer !== void 0) clearInterval(toolTimer);
+          return;
+        }
+        if (attempts >= 60) {
+          if (toolTimer !== void 0) clearInterval(toolTimer);
+          probe.tools = (probe.tools ?? "none") + " (poll gave up after " + attempts + ")";
+          try {
+            deps.log("\u9AA8\u9ABC\u52A8\u753B\u5DE5\u5177\u6302\u8F7D\u5F02\u5E38", probe);
+          } catch {
+          }
+        }
+      }, 500);
+      toolTimer.unref?.();
+    } catch (e) {
+      probe["pollThrew:tools"] = String(e).slice(0, 160);
+    }
+  }
+  return {
+    probe,
+    stop() {
+      if (stopped) return;
+      stopped = true;
+      if (toolTimer !== void 0) {
+        clearInterval(toolTimer);
+        toolTimer = void 0;
+      }
+      try {
+        service.stop();
+      } catch {
+      }
+      for (const release of releases.reverse()) {
+        try {
+          void Promise.resolve(release()).catch(() => void 0);
+        } catch {
+        }
+      }
+    }
+  };
+}
+
 // src/index.ts
 function resolveDshHome(env = process.env) {
   const explicit = (env.DSH_HOME ?? "").trim();
   if (explicit !== "") return explicit;
   const home = (env.USERPROFILE ?? env.HOME ?? "").trim();
-  return home === "" ? path8.join(".") : path8.join(home, ".dsh");
+  return home === "" ? path10.join(".") : path10.join(home, ".dsh");
 }
 function apply(ctx) {
-  const log = (message, fields2) => {
+  const log = (message, fields3) => {
     try {
-      console.log(`[dev-kit] ${message}`, fields2 ?? "");
+      console.log(`[dev-kit] ${message}`, fields3 ?? "");
     } catch {
     }
   };
@@ -10726,9 +11039,20 @@ function apply(ctx) {
   } catch (error) {
     log("\u81EA\u52A8\u5E8F\u5217\u5E27\u5DE5\u5177\u672A\u6302\u8F7D", { message: String(error).slice(0, 200) });
   }
+  let motion;
+  try {
+    motion = startJycMotion(ctx, { dshHome: resolveDshHome(), log });
+    log("\u9AA8\u9ABC\u52A8\u753B\u5DE5\u5177\u63A5\u7EBF", motion.probe);
+  } catch (error) {
+    log("\u9AA8\u9ABC\u52A8\u753B\u5DE5\u5177\u672A\u6302\u8F7D", { message: String(error).slice(0, 200) });
+  }
   const stop = () => {
     try {
       pipeline?.stop();
+    } catch {
+    }
+    try {
+      motion?.stop();
     } catch {
     }
     try {

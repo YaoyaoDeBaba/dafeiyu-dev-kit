@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-22T11:19:27.166Z",
+  "scope": "local, default options, no --include-86",
+  "rows": [
+    {
+      "name": "uniqueSourceCheck",
+      "exit": 4,
+      "concerningUs": 0,
+      "highlights": [
+        "   ✗ _work/anim-tile src/lab/LabScene.ts 分支=90ECCEB8 主干=2E0E51D6",
+        "   ✗ _work/anim-tile src/lab/vfx/VfxStage.ts 分支=8078BE28 主干=DC547DFB",
+        "   ✗ _work/anim-tile src/lab/vfx/fx/ProjectileFx.ts 分支=AA2E8097 主干=DE9D9AA4",
+        "   ✗ _work/anim-tile src/lab/core/skill/SkillActions.ts 分支=C7DEA461 主干=A218CA49",
+        "   ✗ _work/anim-tile src/lab/vfx/VfxRegistry.ts 分支=767092A0 主干=FD3FB7A6",
+        "   ✗ _work/dissolve-orange src/lab/LabScene.ts 分支=90ECCEB8 主干=2E0E51D6",
+        "   ✗ _work/dissolve-orange src/lab/vfx/VfxStage.ts 分支=8078BE28 主干=DC547DFB",
+        "   ✗ _work/dissolve-orange src/lab/vfx/fx/F2_FireBeamArcFx.ts 分支=8FDF08C7 主干=CE0F454D",
+        "   ✗ _work/dissolve-orange src/lab/vfx/fx/ProjectileFx.ts 分支=AA2E8097 主干=DE9D9AA4"
+      ]
+    },
+    {
+      "name": "checksAll",
+      "exit": 2,
+      "concerningUs": 0,
+      "highlights": [
+        "| 唯一源判据（uniqueSourceCheck，exit 0 才算过） | FAIL(exit=4,期望0) | [unique] EXIT=4 · 按位: 1=主干缺文件 2=A配置副本 4=B基建漂移 8=C数值权威 |",
+        "| 交付包孤儿检查（在线核本机主干 :8920） | FAIL(exit=2,期望0) | 结论：FAIL —— 真漂移/孤儿 2 件（进退出码，exit 2） · 另有已被取代 96 件（无需处理，不进退出码） |",
+        "必检 35/37 通过 · SKIP 2（不计入通过数）：merge86 basedOn 形状回归（对象形/畸形） ⇒ 结论：SKIP —— 86 已冻结（规范/冻结状态.json），该检查只在解冻后才有效（exit 4） / 预制体漂移闸（86 真源 ↔ 8034 缓存；0 一致 / 2 漂移 / 9 跳过） ⇒ [prefab-drift] S"
+      ]
+    }
+  ]
+}

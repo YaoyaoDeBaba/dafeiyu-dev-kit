@@ -1,0 +1,318 @@
+{
+  "mode": "One authored B2 cycle. Shared registration points. No blind or new-action generalization claim.",
+  "active": {
+    "range": [
+      57,
+      74
+    ],
+    "fps": 24,
+    "duration": 0.75,
+    "frames": 18,
+    "poses": [
+      57,
+      58,
+      60,
+      61,
+      62,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      72,
+      73,
+      74
+    ],
+    "holds": [
+      [
+        58,
+        59,
+        0
+      ],
+      [
+        62,
+        63,
+        0
+      ],
+      [
+        70,
+        71,
+        0
+      ]
+    ],
+    "slots": 26,
+    "layers": 390,
+    "bindPoints": 33,
+    "textureBytes": 8662423,
+    "rgbaPagesMiB": 40.81,
+    "minBody": 0.9609,
+    "minHead": 0.9774,
+    "maxNeck": 4,
+    "maxInternalJoint": 0,
+    "maxExtra": 0,
+    "fixedRegions": 144,
+    "fixedLost": [],
+    "lowerLost": 0,
+    "probes": 264,
+    "failedProbes": [],
+    "wholeMaskLossPx": [
+      1347,
+      1959
+    ],
+    "wholeMaskExcessPx": [
+      4002,
+      4786
+    ]
+  },
+  "geom": {
+    "samples": 577,
+    "anchorsMax": 8.198074455012806e-13,
+    "boundaryMax": 0.6511733845084109,
+    "minDet": 0.8060077613660354,
+    "straight": 2.5421149729252077e-13,
+    "failures": [],
+    "contacts": {
+      "pass": true,
+      "maxDelta": 0,
+      "matches": [
+        {
+          "side": "A",
+          "f": 58,
+          "event": "down",
+          "actual": 58,
+          "delta": 0
+        },
+        {
+          "side": "A",
+          "f": 64,
+          "event": "up",
+          "actual": 64,
+          "delta": 0
+        },
+        {
+          "side": "B",
+          "f": 67,
+          "event": "down",
+          "actual": 67,
+          "delta": 0
+        },
+        {
+          "side": "B",
+          "f": 73,
+          "event": "up",
+          "actual": 73,
+          "delta": 0
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "mismatches": [],
+      "unmeasurable": [],
+      "unlabelled": [],
+      "events": [
+        {
+          "f": 57,
+          "contact": "-"
+        },
+        {
+          "f": 57.75,
+          "contact": "A"
+        },
+        {
+          "f": 63.75,
+          "contact": "-"
+        },
+        {
+          "f": 66.75,
+          "contact": "B"
+        },
+        {
+          "f": 72.75,
+          "contact": "-"
+        }
+      ],
+      "unexplained": [],
+      "flicker": []
+    }
+  },
+  "seam": {
+    "actual75MatchesStart": true,
+    "from74to57maxTravel": 3.6055512754639896,
+    "reference75": {
+      "f": 75,
+      "control": true,
+      "body": 0.939,
+      "head": 0.9638,
+      "joint": 3.6056,
+      "neck": 2,
+      "extra": 3.6056,
+      "pass": true
+    },
+    "lower": {
+      "f": 75,
+      "total": 402,
+      "maxLost": 175,
+      "box": [
+        366,
+        470,
+        404,
+        503
+      ],
+      "enclosed": 0,
+      "exterior": 402
+    },
+    "failedFixedRegions": [
+      {
+        "zone": "soleA",
+        "pixels": 3
+      },
+      {
+        "zone": "bootA",
+        "pixels": 62
+      },
+      {
+        "zone": "bootB",
+        "pixels": 15
+      },
+      {
+        "zone": "rear",
+        "pixels": 3
+      },
+      {
+        "zone": "front",
+        "pixels": 130
+      },
+      {
+        "zone": "cross",
+        "pixels": 53
+      }
+    ],
+    "probes": []
+  },
+  "offline": {
+    "test": true,
+    "majorChanges": 0,
+    "different": 0,
+    "changedHalfAlpha": 0,
+    "network": [],
+    "errors": [],
+    "desktopFps": 23.818975783790794,
+    "layouts": [
+      "mobile",
+      "paired",
+      "bones",
+      "landscape",
+      "desktop"
+    ],
+    "maxVideoMeanAbsError": 0.6134682080924856
+  },
+  "video": [
+    {
+      "codec_name": "h264",
+      "width": 800,
+      "height": 692,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "0.750000",
+      "nb_read_frames": "18"
+    },
+    {
+      "codec_name": "h264",
+      "width": 800,
+      "height": 692,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "6.000000",
+      "nb_read_frames": "144"
+    },
+    {
+      "codec_name": "h264",
+      "width": 864,
+      "height": 1536,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "9.000000",
+      "nb_read_frames": "216"
+    }
+  ],
+  "playbackChecks": true,
+  "fullComparisonIncludingSource75": false,
+  "rawWarnings": {
+    "inspection": {
+      "hole": 36,
+      "fragment": 40,
+      "swap": 2,
+      "lower": 1
+    },
+    "tracked": {
+      "regionOver": 155,
+      "regionLoss": 30,
+      "sourceLoss": 19,
+      "sourceOver": 19,
+      "centroid": 40,
+      "materialLoss": 64,
+      "gap": 38,
+      "acceleration": 122,
+      "areaChange": 14
+    }
+  },
+  "items": {
+    "index.html": {
+      "file": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\r2\\run\\isolated\\镜像\\样板\\T0137-D\\Loop\\index.html",
+      "size": 14901016,
+      "sha256": "a2a3ef7c8b0ed6fb0055bbd46b6622047db714306ed6c75f442d8f905a4d1bcb"
+    },
+    "compare.png": {
+      "file": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\r2\\run\\isolated\\镜像\\样板\\T0137-D\\Loop\\compare.png",
+      "size": 2779085,
+      "sha256": "33df27153b0cc32b7c6099dd6e97090e9d88e602273ac01ed1383470654376c8"
+    },
+    "detail.png": {
+      "file": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\r2\\run\\isolated\\镜像\\样板\\T0137-D\\Loop\\detail.png",
+      "size": 1632959,
+      "sha256": "4f2a27e484fe67b436be7a6835cec19640e96ff4ea335f6fd2ece819db0a0159"
+    },
+    "seam.png": {
+      "file": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\r2\\run\\isolated\\镜像\\样板\\T0137-D\\Loop\\seam.png",
+      "size": 1118970,
+      "sha256": "7d304755ccbf20efb5f1af1e4c608f12606493d4a63a0f7bab9d81849864038f"
+    },
+    "run.mp4": {
+      "file": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\r2\\run\\isolated\\镜像\\样板\\T0137-D\\Loop\\run.mp4",
+      "size": 3092132,
+      "sha256": "c8def16bc04be26c78c4ed411e07c87e2624f060123ad2262c85bc1a6939f480"
+    },
+    "compare.mp4": {
+      "file": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\r2\\run\\isolated\\镜像\\样板\\T0137-D\\Loop\\compare.mp4",
+      "size": 6094120,
+      "sha256": "b845bd6d221143309bcff680ad6e0352ea5cbb24d5b27a0e403daa00242cdee7"
+    },
+    "cycle.mp4": {
+      "file": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\r2\\run\\isolated\\镜像\\样板\\T0137-D\\Loop\\cycle.mp4",
+      "size": 451818,
+      "sha256": "ab11e2348e0ce127d0bd99d39a71134454fa197661bef05a6ea01af38b5b0c06"
+    },
+    "rig/jyc-run.json": {
+      "file": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\r2\\run\\isolated\\镜像\\样板\\T0137-D\\Loop\\rig\\jyc-run.json",
+      "size": 179658,
+      "sha256": "51c281bc0ba6d5ae467cec49eb322fa4ce54f3603f57a31655d6bd049af77fc0"
+    },
+    "rig/player.js": {
+      "file": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\r2\\run\\isolated\\镜像\\样板\\T0137-D\\Loop\\rig\\player.js",
+      "size": 26903,
+      "sha256": "d4247ebd3ddb8c79d8882f8c699ac27a481d3050202629f4b4bb483a3df4d0f6"
+    },
+    "review.json": {
+      "file": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\r2\\run\\isolated\\镜像\\样板\\T0137-D\\Loop\\review.json",
+      "size": 241360,
+      "sha256": "6c671040240d87b436144ae349d42e16196cf4caf82898f2343428171273bb8c"
+    },
+    "offline.json": {
+      "file": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\r2\\run\\isolated\\镜像\\样板\\T0137-D\\Loop\\offline.json",
+      "size": 6897,
+      "sha256": "183e0dd3fd4ad3e80e28ceb9eb457eecd03fc987efd741cb6132a16038e405ae"
+    }
+  }
+}

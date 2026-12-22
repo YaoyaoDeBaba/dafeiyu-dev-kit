@@ -1,0 +1,15 @@
+{
+  "character":"T0137-A/character.json",
+  "take":"T0137-A/take.json",
+  "materials":"T0137-A/materials.json",
+  "tracking":"T0137-A/tracking.json",
+  "mode":"seen-regression",
+  "manualInbetweens":[],
+  "references":{"11":"validation/F11.png","12":"validation/F12.png","13":"validation/F13.png","14":"stage0/F14.png"},
+  "calibration":"T0137-A/calibration.json",
+  "marks":"validation/combined-marks.json",
+  "face":{"id":"head","box":[531,221,716,356]},
+  "holdout":[],
+  "keyBudget":10,
+  "maxManualShare":0.2
+}

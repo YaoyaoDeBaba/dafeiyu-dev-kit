@@ -1,0 +1,582 @@
+{
+  "id": "fixture",
+  "version": "jyc/desk-1",
+  "source": "6536B8D8",
+  "checks": [
+    "png: autoplay",
+    "png: step through previous wrap",
+    "png: step through next wrap",
+    "png: local seek / film offset",
+    "png: speed 0.25",
+    "png: speed 0.5",
+    "png: speed 1",
+    "png: complete production key list",
+    "png: jump production key",
+    "png: previous pose",
+    "png: next pose",
+    "png: highlight 0",
+    "png: highlight 1",
+    "png: highlight 2",
+    "png: highlight 3",
+    "png: reference on",
+    "png: reference pixels match requested frame",
+    "png: alpha",
+    "png: bones visible",
+    "png: bones removed",
+    "png: detail enters paired view",
+    "png: same detail region 0",
+    "png: same detail region 1",
+    "png: same detail region 2",
+    "png: pinned crop while stepping",
+    "png: reset crop and auto-compare",
+    "png: seam starts on last frame",
+    "png: seam next is first",
+    "png: seam previous is last",
+    "png: seam marker 0",
+    "png: seam marker 1",
+    "png: seam marker 2",
+    "png: seam marker 3",
+    "png: loop seam with last-to-first crossing",
+    "png: restore full loop, speed and manual pair",
+    "png: latest scrub owns paint",
+    "plain: autoplay",
+    "plain: step through previous wrap",
+    "plain: step through next wrap",
+    "plain: local seek / film offset",
+    "plain: speed 0.25",
+    "plain: speed 0.5",
+    "plain: speed 1",
+    "plain: complete production key list",
+    "plain: jump production key",
+    "plain: previous pose",
+    "plain: next pose",
+    "plain: highlight 0",
+    "plain: highlight 1",
+    "plain: highlight 2",
+    "plain: highlight 3",
+    "plain: reference on",
+    "plain: reference pixels match requested frame",
+    "plain: alpha",
+    "plain: bones visible",
+    "plain: bones removed",
+    "plain: detail enters paired view",
+    "plain: same detail region 0",
+    "plain: same detail region 1",
+    "plain: same detail region 2",
+    "plain: pinned crop while stepping",
+    "plain: reset crop and auto-compare",
+    "plain: seam starts on last frame",
+    "plain: seam next is first",
+    "plain: seam previous is last",
+    "plain: seam marker 0",
+    "plain: seam marker 1",
+    "plain: seam marker 2",
+    "plain: seam marker 3",
+    "plain: loop seam with last-to-first crossing",
+    "plain: restore full loop, speed and manual pair",
+    "plain: latest scrub owns paint",
+    "shared: autoplay",
+    "shared: step through previous wrap",
+    "shared: step through next wrap",
+    "shared: local seek / film offset",
+    "shared: speed 0.25",
+    "shared: speed 0.5",
+    "shared: speed 1",
+    "shared: complete production key list",
+    "shared: jump production key",
+    "shared: previous pose",
+    "shared: next pose",
+    "shared: highlight 0",
+    "shared: highlight 1",
+    "shared: highlight 2",
+    "shared: highlight 3",
+    "shared: reference on",
+    "shared: reference pixels match requested frame",
+    "shared: alpha",
+    "shared: bones visible",
+    "shared: bones removed",
+    "shared: detail enters paired view",
+    "shared: same detail region 0",
+    "shared: same detail region 1",
+    "shared: same detail region 2",
+    "shared: pinned crop while stepping",
+    "shared: reset crop and auto-compare",
+    "shared: seam starts on last frame",
+    "shared: seam next is first",
+    "shared: seam previous is last",
+    "shared: seam marker 0",
+    "shared: seam marker 1",
+    "shared: seam marker 2",
+    "shared: seam marker 3",
+    "shared: loop seam with last-to-first crossing",
+    "shared: restore full loop, speed and manual pair",
+    "shared: latest scrub owns paint"
+  ],
+  "pages": [
+    {
+      "name": "index.html",
+      "sha8": "6536B8D8",
+      "count": 7,
+      "loop": true,
+      "seamObserved": [
+        1,
+        4,
+        5,
+        0,
+        1,
+        4,
+        5,
+        0,
+        1
+      ],
+      "differences": [],
+      "hashes": [
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c",
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c",
+        "fd44981c0df5ccf7245e30b5da7aa9a72c5238c842ebb098df6ee84624a4309e",
+        "fd44981c0df5ccf7245e30b5da7aa9a72c5238c842ebb098df6ee84624a4309e",
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c",
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c",
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c"
+      ]
+    },
+    {
+      "name": "plain.html",
+      "sha8": "C16EA8FC",
+      "count": 7,
+      "loop": true,
+      "seamObserved": [
+        1,
+        4,
+        5,
+        0,
+        1,
+        4,
+        5,
+        0,
+        1
+      ],
+      "differences": [],
+      "hashes": [
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c",
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c",
+        "fd44981c0df5ccf7245e30b5da7aa9a72c5238c842ebb098df6ee84624a4309e",
+        "fd44981c0df5ccf7245e30b5da7aa9a72c5238c842ebb098df6ee84624a4309e",
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c",
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c",
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c"
+      ]
+    },
+    {
+      "name": "shared.html",
+      "sha8": "5C6D1451",
+      "count": 7,
+      "loop": true,
+      "seamObserved": [
+        1,
+        4,
+        5,
+        0,
+        1,
+        4,
+        5,
+        0,
+        1
+      ],
+      "differences": [],
+      "hashes": [
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c",
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c",
+        "fd44981c0df5ccf7245e30b5da7aa9a72c5238c842ebb098df6ee84624a4309e",
+        "fd44981c0df5ccf7245e30b5da7aa9a72c5238c842ebb098df6ee84624a4309e",
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c",
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c",
+        "3dc28b0737d8135ee97853211ba30dcb73d95a67c85ee2cc54493166ee9b1d6c"
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "name": "portrait",
+      "size": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "stage": [
+        11,
+        130.63,
+        368,
+        429
+      ],
+      "panes": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          130.63,
+          368,
+          429
+        ]
+      ],
+      "cues": [
+        23,
+        725.63,
+        344,
+        47
+      ],
+      "mode": "show",
+      "local": 0,
+      "mark": "F0",
+      "paired": false,
+      "sha8": "2796A5B0"
+    },
+    {
+      "name": "paired",
+      "size": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "stage": [
+        11,
+        118.13,
+        368,
+        454
+      ],
+      "panes": [
+        [
+          11,
+          118.13,
+          368,
+          226.5
+        ],
+        [
+          11,
+          345.63,
+          368,
+          226.5
+        ]
+      ],
+      "cues": [
+        23,
+        738.13,
+        344,
+        47
+      ],
+      "mode": "show",
+      "local": 2,
+      "mark": "F2",
+      "paired": true,
+      "sha8": "88AE5E5F"
+    },
+    {
+      "name": "detail",
+      "size": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "stage": [
+        11,
+        118.13,
+        368,
+        454
+      ],
+      "panes": [
+        [
+          11,
+          118.13,
+          368,
+          226.5
+        ],
+        [
+          11,
+          345.63,
+          368,
+          226.5
+        ]
+      ],
+      "cues": [
+        23,
+        738.13,
+        344,
+        47
+      ],
+      "mode": "detail",
+      "local": 4,
+      "mark": "F4",
+      "paired": true,
+      "sha8": "66F0A3ED"
+    },
+    {
+      "name": "wide",
+      "size": [
+        1366,
+        860
+      ],
+      "document": [
+        1366,
+        860
+      ],
+      "stage": [
+        154,
+        82.75,
+        1058,
+        480
+      ],
+      "panes": [
+        [
+          154,
+          82.75,
+          528.5,
+          480
+        ],
+        [
+          683.5,
+          82.75,
+          528.5,
+          480
+        ]
+      ],
+      "cues": [
+        178,
+        743.75,
+        1010,
+        42
+      ],
+      "mode": "detail",
+      "local": 0,
+      "mark": "F0",
+      "paired": true,
+      "sha8": "5933FBFD"
+    },
+    {
+      "name": "seam",
+      "size": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "stage": [
+        11,
+        118.13,
+        368,
+        454
+      ],
+      "panes": [
+        [
+          11,
+          118.13,
+          368,
+          226.5
+        ],
+        [
+          11,
+          345.63,
+          368,
+          226.5
+        ]
+      ],
+      "cues": [
+        23,
+        738.13,
+        344,
+        47
+      ],
+      "mode": "seam",
+      "local": 5,
+      "mark": "F5",
+      "paired": true,
+      "sha8": "FD72381B"
+    },
+    {
+      "name": "landscape",
+      "size": [
+        844,
+        390
+      ],
+      "document": [
+        844,
+        390
+      ],
+      "stage": [
+        10,
+        7,
+        531.05,
+        376
+      ],
+      "panes": [
+        [
+          10,
+          7,
+          265.02,
+          376
+        ],
+        [
+          276.02,
+          7,
+          265.03,
+          376
+        ]
+      ],
+      "cues": [
+        550.05,
+        301.66,
+        280.95,
+        44
+      ],
+      "mode": "seam",
+      "local": 0,
+      "mark": "F0",
+      "paired": true,
+      "sha8": "834DF4EC"
+    },
+    {
+      "name": "small-wide",
+      "size": [
+        568,
+        320
+      ],
+      "document": [
+        568,
+        320
+      ],
+      "stage": [
+        10,
+        7,
+        303,
+        306
+      ],
+      "panes": [
+        [
+          10,
+          7,
+          151,
+          306
+        ],
+        [
+          162,
+          7,
+          151,
+          306
+        ]
+      ],
+      "cues": [
+        319,
+        252.13,
+        236,
+        41.69
+      ],
+      "mode": "seam",
+      "local": 0,
+      "mark": "F0",
+      "paired": true,
+      "sha8": "15AAC239"
+    },
+    {
+      "name": "tablet",
+      "size": [
+        768,
+        1024
+      ],
+      "document": [
+        768,
+        1024
+      ],
+      "stage": [
+        25,
+        82.75,
+        718,
+        644
+      ],
+      "panes": [
+        [
+          25,
+          82.75,
+          358.5,
+          644
+        ],
+        [
+          384.5,
+          82.75,
+          358.5,
+          644
+        ]
+      ],
+      "cues": [
+        49,
+        907.75,
+        670,
+        42
+      ],
+      "mode": "show",
+      "local": 0,
+      "mark": "F0",
+      "paired": true,
+      "sha8": "CDA8ADC0"
+    },
+    {
+      "name": "compact",
+      "size": [
+        320,
+        568
+      ],
+      "document": [
+        320,
+        568
+      ],
+      "stage": [
+        10,
+        99.64,
+        300,
+        227
+      ],
+      "panes": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          99.64,
+          300,
+          227
+        ]
+      ],
+      "cues": [
+        19,
+        476.64,
+        282,
+        44.72
+      ],
+      "mode": "show",
+      "local": 0,
+      "mark": "F0",
+      "paired": false,
+      "sha8": "716C371F"
+    }
+  ],
+  "network": [],
+  "errors": [],
+  "comparison": "previous render hashes",
+  "ok": true
+}

@@ -7,3 +7,7 @@
 
 node_modules/
 *.log
+
+# A3 骨骼动画与 T-0143 序列帧资产里的 logs/ 是清单校验证据，不能被 *.log 规则忽略
+!assets/jyc-motion-t0147/**
+!assets/sprite-t0143/**

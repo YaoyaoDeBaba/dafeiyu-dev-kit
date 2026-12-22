@@ -1,0 +1,358 @@
+{
+  "geom": {
+    "samples": 16,
+    "math": 0,
+    "seam": 1.1368683772161603e-13,
+    "straight": 0,
+    "det": 1,
+    "failed": 0,
+    "issues": [],
+    "holds": [
+      [
+        58,
+        59,
+        0
+      ],
+      [
+        62,
+        63,
+        0
+      ],
+      [
+        70,
+        71,
+        0
+      ]
+    ],
+    "pass": true,
+    "supports": {
+      "57": "-",
+      "58": "A",
+      "59": "A",
+      "60": "A",
+      "61": "A",
+      "62": "A",
+      "63": "A",
+      "64": "-",
+      "65": "-",
+      "66": "-",
+      "67": "B",
+      "68": "B",
+      "69": "B",
+      "70": "B",
+      "71": "B",
+      "72": "B",
+      "73": "-",
+      "74": "-",
+      "75": "-"
+    }
+  },
+  "checks": [
+    {
+      "f": 57,
+      "seam": 0,
+      "problems": [],
+      "body": 0.9684,
+      "head": 0.9809,
+      "neck": 0,
+      "full": 0.9223,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 57.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 58,
+      "seam": 0,
+      "problems": [],
+      "body": 0.9656,
+      "head": 0.978,
+      "neck": 0,
+      "full": 0.9188,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 58.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 59,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 59.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 60,
+      "seam": 0,
+      "problems": [],
+      "body": 0.9609,
+      "head": 0.9782,
+      "neck": 0,
+      "full": 0.9138,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 60.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 61,
+      "seam": 0,
+      "problems": [],
+      "body": 0.9656,
+      "head": 0.9802,
+      "neck": 1,
+      "full": 0.9184,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 61.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 62,
+      "seam": 0,
+      "problems": [],
+      "body": 0.9672,
+      "head": 0.9802,
+      "neck": 2,
+      "full": 0.9209,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 62.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 63,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 63.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 64,
+      "seam": 1.1368683772161603e-13,
+      "problems": [],
+      "body": 0.97,
+      "head": 0.9796,
+      "neck": 0,
+      "full": 0.9219,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 64.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 65,
+      "seam": 0,
+      "problems": [],
+      "body": 0.9712,
+      "head": 0.979,
+      "neck": 2,
+      "full": 0.9236,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 65.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 66,
+      "seam": 0,
+      "problems": [],
+      "body": 0.9721,
+      "head": 0.979,
+      "neck": 2,
+      "full": 0.923,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 66.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 67,
+      "seam": 0,
+      "problems": [],
+      "body": 0.9712,
+      "head": 0.979,
+      "neck": 4,
+      "full": 0.9241,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 67.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 68,
+      "seam": 0,
+      "problems": [],
+      "body": 0.9693,
+      "head": 0.979,
+      "neck": 2,
+      "full": 0.9232,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 68.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 69,
+      "seam": 0,
+      "problems": [],
+      "body": 0.9678,
+      "head": 0.9788,
+      "neck": 1,
+      "full": 0.9256,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 69.5,
+      "seam": 0.29425234349798757,
+      "problems": []
+    },
+    {
+      "f": 70,
+      "seam": 0,
+      "problems": [],
+      "body": 0.965,
+      "head": 0.9776,
+      "neck": 1,
+      "full": 0.9205,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 70.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 71,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 71.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 72,
+      "seam": 0,
+      "problems": [],
+      "body": 0.9648,
+      "head": 0.9793,
+      "neck": 0,
+      "full": 0.9196,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 72.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 73,
+      "seam": 0,
+      "problems": [],
+      "body": 0.9681,
+      "head": 0.9796,
+      "neck": 0,
+      "full": 0.9227,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 73.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 74,
+      "seam": 0,
+      "problems": [],
+      "body": 0.968,
+      "head": 0.9785,
+      "neck": 0,
+      "full": 0.9209,
+      "joint": 0,
+      "missing": [],
+      "bad": [],
+      "failures": []
+    },
+    {
+      "f": 74.5,
+      "seam": 0,
+      "problems": []
+    },
+    {
+      "f": 75,
+      "seam": 0,
+      "problems": []
+    }
+  ],
+  "identical": true
+}

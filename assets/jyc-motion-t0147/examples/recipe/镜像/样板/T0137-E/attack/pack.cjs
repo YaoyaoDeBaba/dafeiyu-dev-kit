@@ -1,0 +1,10 @@
+const {fs,json,pad,sha}=require('./source.cjs');
+const src=(n,type)=>'data:image/'+type+';base64,'+fs.readFileSync(n).toString('base64');
+const model=json('rig/jyc-attack.json'),source=json('rig/attack-source.json');
+const light=Object.fromEntries([...new Set(Object.values(source.attachments).map(a=>a.path))].map(k=>[k,src('rig/light/'+k+'.png','png')]));
+const images=Object.fromEntries(Object.entries(model.views).map(([k,v])=>[k,src('rig/'+v.file,'webp')]));
+const originals=Object.fromEntries(model.production.map(({f})=>[f,src('work/src/'+pad(f)+'.jpg','jpeg')]));
+const read=n=>fs.readFileSync(n,'utf8'),data={model,source,light,images,originals};
+const out=read('viewer.html').replace('__DATA__',()=>JSON.stringify(data).replaceAll('<','\\u003c')).replace('__STAGE__',()=>read('stage.js')).replace('__ENGINE__',()=>read('rig/player.js')).replace('__CONTROLLER__',()=>read('controls.js'));
+fs.writeFileSync('index.html',out);
+console.log(sha('index.html'),Buffer.byteLength(out));

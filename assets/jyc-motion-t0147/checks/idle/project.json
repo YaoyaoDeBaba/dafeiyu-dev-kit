@@ -1,0 +1,44 @@
+{
+  "checked": "2026-12-22T10:15:18.060Z",
+  "scope": "local read-only, no --include-86",
+  "items": [
+    {
+      "name": "uniqueSourceCheck",
+      "status": 4,
+      "highlights": [
+        "   ✗ _镜像/scene-etu src/lab/vfx/fx/CL_ChainLightningFx.ts 分支=661277F9 主干=22140239",
+        "   ✗ _镜像/scene-etu src/lab/vfx/VfxRegistry.ts 分支=767092A0 主干=FD3FB7A6",
+        "   ✗ _镜像/scene-etu src/lab/vfx/fx/GhostSmokeBombFxV2.ts 分支=08ACEC7D 主干=F696EEBF",
+        "   ✗ _镜像/vendor2-sa src/lab/vfx/VfxStage.ts 分支=8078BE28 主干=DC547DFB",
+        "   ✗ _镜像/判定封装-Astra src/lab/LabScene.ts 分支=C795C2F5 主干=2E0E51D6",
+        "   ✗ _镜像/判定封装-Astra src/lab/vfx/fx/F2_FireBeamArcFx.ts 分支=8FDF08C7 主干=CE0F454D",
+        "   ✗ _镜像/判定封装-Astra src/lab/vfx/fx/ProjectileFx.ts 分支=AA2E8097 主干=DE9D9AA4",
+        "   ✗ _镜像/判定封装-Astra src/lab/core/skill/SkillActions.ts 分支=C7DEA461 主干=A218CA49",
+        "   ✗ _镜像/判定封装-Astra src/lab/vfx/fx/CL_ChainLightningFx.ts 分支=661277F9 主干=22140239",
+        "   ✗ _镜像/判定封装-Astra src/lab/vfx/VfxRegistry.ts 分支=767092A0 主干=FD3FB7A6",
+        "   ✗ _镜像/判定封装-Astra src/lab/vfx/fx/GhostSmokeBombFxV2.ts 分支=08ACEC7D 主干=F696EEBF",
+        "[INFO 编译副本] 64 份 .js 与主干不同（本地无编译器，属常态；不进退出码）",
+        "[INFO 盲区旧副本] 92 组合 / 并集 17 文件（B 白名单外·主干有而分支旧·未豁免；动态枚举，不进退出码）· 血统三分 A纯旧拷贝=41 B交付未合并=25 C需diff=26（A 可整批拉；B/C diff 终判，C≠本地改动不自动豁免）",
+        "[INFO 豁免件] 0 处命中豁免表（branch×rel，lead 核；不进 B）",
+        "[unique] EXIT=4 · 按位: 1=主干缺文件 2=A配置副本 4=B基建漂移 8=C数值权威"
+      ]
+    },
+    {
+      "name": "checksAll",
+      "status": 2,
+      "highlights": [
+        "## 必检（决定退出码；任一失败 ⇒ exit 2；未测成同样算失败）",
+        "| 关卡 CLI（battle-level：dry-run/备份/校验/退出码） | PASS | battle-level cli selftest: PASS |",
+        "| 属性闸门 wrapper 与权威实现一致（退出码） | PASS | 结论：3 个场景两份退出码全部一致（输出格式可不同） |",
+        "| 交付包孤儿检查（在线核本机主干 :8920） | FAIL(exit=2,期望0) | 结论：FAIL —— 真漂移/孤儿 2 件（进退出码，exit 2） · 另有已被取代 96 件（无需处理，不进退出码） |",
+        "| 预制体漂移闸（86 真源 ↔ 8034 缓存；0 一致 / 2 漂移 / 9 跳过） | SKIP(exit=9) | [prefab-drift] SKIP DSH_8034_HMAC_SECRET 未配置（不计入退出码） |",
+        "## 已知豁免（已登记欠账；不进退出码，只有**新红**阻塞合入）",
+        "## 挂账（已知未修项现状，单独列账；不进退出码，也不混进必检通过条件）",
+        "退出码语义：0 = 必检全过（诊断 SKIP / 挂账不影响）｜ 2 = 有红（必检失败 或 诊断非环境失败）｜ 1 = 用法错误",
+        "必检 35/37 通过 · SKIP 2（不计入通过数）：merge86 basedOn 形状回归（对象形/畸形） ⇒ 结论：SKIP —— 86 已冻结（规范/冻结状态.json），该检查只在解冻后才有效（exit 4） / 预制体漂移闸（86 真源 ↔ 8034 缓存；0 一致 / 2 漂移 / 9 跳过） ⇒ [prefab-dri",
+        "挂账（不进退出码）：属性名片闸门 prefabGate=exit 4 · 画布 UI 合成对照=exit 2 · HUD 内容对账=exit 2 · HUD 内容对账·legacy 回滚档=exit 2 · 技能编辑器叶子级联=exit 0 · lab-map 一致性=exit 0 · 源码孤儿=exit 2 · 镜像同步自检 _镜像/b",
+        "已知豁免（不进退出码）：无"
+      ]
+    }
+  ]
+}

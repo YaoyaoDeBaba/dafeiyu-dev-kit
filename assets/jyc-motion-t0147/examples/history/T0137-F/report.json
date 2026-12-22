@@ -1,0 +1,189 @@
+{
+  "stats": {
+    "run": {
+      "candidates": 15,
+      "range": [
+        0.9683818517090631,
+        0.9802742978687856
+      ],
+      "merged": 10,
+      "predicted": 207981,
+      "assets": {
+        "base": {
+          "pages": 15,
+          "bases": 390,
+          "atlas": 8662423,
+          "json": 179658,
+          "player": 26903,
+          "subtotal": 8868984,
+          "aux": 0,
+          "total": 8868984
+        },
+        "rig": {
+          "pages": 15,
+          "bases": 380,
+          "atlas": 4103060,
+          "json": 71682,
+          "player": 28905,
+          "subtotal": 4203647,
+          "aux": 0,
+          "total": 4203647
+        },
+        "plain": {
+          "pages": 15,
+          "bases": 390,
+          "atlas": 4055566,
+          "json": 71211,
+          "player": 27721,
+          "subtotal": 4154498,
+          "aux": 0,
+          "total": 4154498
+        }
+      },
+      "media": {
+        "run/frames": [
+          6950257,
+          3489510,
+          18,
+          [
+            [
+              0,
+              255
+            ]
+          ]
+        ]
+      },
+      "web": {
+        "base": [
+          "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\index.html",
+          "A2A3EF7C",
+          19
+        ],
+        "rig": [
+          "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-F\\run\\rig.html",
+          "E193F424",
+          19
+        ],
+        "plain": [
+          "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-F\\run\\plain.html",
+          "38BCFADC",
+          19
+        ]
+      }
+    },
+    "attack": {
+      "candidates": 153,
+      "range": [
+        0.9558269201834091,
+        0.9977507786567404
+      ],
+      "merged": 81,
+      "predicted": 383261,
+      "assets": {
+        "base": {
+          "pages": 70,
+          "bases": 2509,
+          "atlas": 15443722,
+          "json": 628140,
+          "player": 10960,
+          "subtotal": 16082822,
+          "aux": 839298,
+          "total": 16922120
+        },
+        "rig": {
+          "pages": 70,
+          "bases": 2428,
+          "atlas": 15245050,
+          "json": 632753,
+          "player": 12116,
+          "subtotal": 15889919,
+          "aux": 839297,
+          "total": 16729216
+        },
+        "plain": {
+          "pages": 70,
+          "bases": 2509,
+          "atlas": 15286658,
+          "json": 628127,
+          "player": 10960,
+          "subtotal": 15925745,
+          "aux": 839297,
+          "total": 16765042
+        }
+      },
+      "media": {
+        "attack/frames": [
+          39000635,
+          19545176,
+          96,
+          [
+            [
+              0,
+              255
+            ]
+          ]
+        ],
+        "attack/stage": [
+          189821539,
+          90143078,
+          96,
+          [
+            [
+              255,
+              255
+            ]
+          ]
+        ]
+      },
+      "web": {
+        "base": [
+          "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-E\\attack\\index.html",
+          "D88AF06E",
+          97
+        ],
+        "rig": [
+          "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-F\\attack\\rig.html",
+          "5D527425",
+          97
+        ],
+        "plain": [
+          "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-F\\attack\\plain.html",
+          "A9BD4F2D",
+          97
+        ]
+      }
+    }
+  },
+  "webgl": {
+    "run/frames/F57.webp": {
+      "available": true,
+      "width": 800,
+      "height": 692,
+      "error": 0
+    },
+    "attack/frames/F70.webp": {
+      "available": true,
+      "width": 1240,
+      "height": 952,
+      "error": 0
+    },
+    "attack/stage/F70.webp": {
+      "available": true,
+      "width": 1240,
+      "height": 952,
+      "error": 0
+    },
+    "run/rig/atlas/F65.webp": {
+      "available": true,
+      "width": 688,
+      "height": 1027,
+      "error": 0
+    },
+    "attack/rig/atlas/F64.webp": {
+      "available": true,
+      "width": 1024,
+      "height": 506,
+      "error": 0
+    }
+  }
+}

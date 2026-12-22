@@ -1,0 +1,637 @@
+{
+  "html": "6536b8d8ca7b14868cf7a9e8215cf2307b2e3537da8a6e943ed86008cebbfa96",
+  "layouts": {
+    "portrait": {
+      "size": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "views": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          368,
+          429,
+          11,
+          130.625
+        ]
+      ]
+    },
+    "paired": {
+      "size": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "views": [
+        [
+          368,
+          226.5,
+          11,
+          118.125
+        ],
+        [
+          368,
+          226.5,
+          11,
+          345.625
+        ]
+      ]
+    },
+    "landscape": {
+      "size": [
+        844,
+        390
+      ],
+      "document": [
+        844,
+        390
+      ],
+      "views": [
+        [
+          265.015625,
+          376,
+          10,
+          7
+        ],
+        [
+          265.03125,
+          376,
+          276.015625,
+          7
+        ]
+      ]
+    },
+    "desktop": {
+      "size": [
+        1366,
+        860
+      ],
+      "document": [
+        1366,
+        860
+      ],
+      "views": [
+        [
+          528.5,
+          480,
+          154,
+          82.75
+        ],
+        [
+          528.5,
+          480,
+          683.5,
+          82.75
+        ]
+      ]
+    },
+    "bones": {
+      "size": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "views": [
+        [
+          368,
+          226.5,
+          11,
+          118.125
+        ],
+        [
+          368,
+          226.5,
+          11,
+          345.625
+        ]
+      ]
+    }
+  },
+  "checks": [
+    {
+      "label": "autoplay",
+      "ok": true
+    },
+    {
+      "label": "wrap back",
+      "ok": true
+    },
+    {
+      "label": "wrap forward",
+      "ok": true
+    },
+    {
+      "label": "slider + pause",
+      "ok": true
+    },
+    {
+      "label": "speed 0.25",
+      "ok": true
+    },
+    {
+      "label": "speed 0.5",
+      "ok": true
+    },
+    {
+      "label": "speed 1",
+      "ok": true
+    },
+    {
+      "label": "comparison",
+      "ok": true
+    },
+    {
+      "label": "skeleton",
+      "ok": true
+    },
+    {
+      "label": "alpha",
+      "ok": true
+    },
+    {
+      "label": "reset",
+      "ok": true
+    },
+    {
+      "label": "capture surface",
+      "ok": true
+    },
+    {
+      "label": "editable articulated equipment, isolated from the body",
+      "ok": true
+    }
+  ],
+  "perf": {
+    "ms": 2103.2000000476837,
+    "draws": 50,
+    "hz": 23.77329783133625,
+    "seen": 6
+  },
+  "network": [],
+  "errors": [],
+  "rows": [
+    {
+      "f": 0,
+      "key": "0",
+      "hand": "B",
+      "points": {
+        "top": [
+          160,
+          35
+        ],
+        "middle": [
+          160,
+          90
+        ],
+        "low": [
+          160,
+          135
+        ],
+        "base": [
+          160,
+          205
+        ],
+        "heel": [
+          130,
+          205
+        ],
+        "toe": [
+          190,
+          205
+        ],
+        "grip": [
+          190,
+          115
+        ],
+        "tip": [
+          237,
+          115
+        ]
+      },
+      "hidden": [],
+      "layers": [
+        "head",
+        "middle",
+        "leg",
+        "bar"
+      ],
+      "samples": 32,
+      "pairs": 64,
+      "math": 0,
+      "boundary": 0,
+      "straight": 0,
+      "det": 1,
+      "fail": [],
+      "mismatch": 0,
+      "withoutWeaponDelta": 826,
+      "remaining": 10200,
+      "edit": {
+        "residual": 0,
+        "bodyDelta": 0,
+        "delta": 941,
+        "tipTravel": 6.557108531947774,
+        "boundary": 0,
+        "ok": true
+      }
+    },
+    {
+      "f": 1,
+      "key": "0",
+      "hand": "B",
+      "points": {
+        "top": [
+          160,
+          35
+        ],
+        "middle": [
+          160,
+          90
+        ],
+        "low": [
+          160,
+          135
+        ],
+        "base": [
+          160,
+          205
+        ],
+        "heel": [
+          130,
+          205
+        ],
+        "toe": [
+          190,
+          205
+        ],
+        "grip": [
+          190,
+          115
+        ],
+        "tip": [
+          237,
+          115
+        ]
+      },
+      "hidden": [],
+      "layers": [
+        "head",
+        "middle",
+        "leg",
+        "bar"
+      ],
+      "samples": 32,
+      "pairs": 64,
+      "math": 0,
+      "boundary": 0,
+      "straight": 2.842170943040401e-14,
+      "det": 1,
+      "fail": [],
+      "mismatch": 0,
+      "withoutWeaponDelta": 826,
+      "remaining": 10200,
+      "edit": {
+        "residual": 0,
+        "bodyDelta": 0,
+        "delta": 941,
+        "tipTravel": 6.557108531947774,
+        "boundary": 0,
+        "ok": true
+      }
+    },
+    {
+      "f": 2,
+      "key": "2",
+      "hand": "B",
+      "points": {
+        "top": [
+          160,
+          35
+        ],
+        "middle": [
+          160,
+          90
+        ],
+        "low": [
+          160,
+          135
+        ],
+        "base": [
+          160,
+          205
+        ],
+        "heel": [
+          130,
+          205
+        ],
+        "toe": [
+          190,
+          205
+        ],
+        "grip": [
+          190,
+          115
+        ],
+        "tip": [
+          240,
+          115
+        ]
+      },
+      "hidden": [],
+      "layers": [
+        "head",
+        "middle",
+        "leg",
+        "bar"
+      ],
+      "samples": 32,
+      "pairs": 64,
+      "math": 0,
+      "boundary": 0,
+      "straight": 0,
+      "det": 1,
+      "fail": [],
+      "mismatch": 0,
+      "withoutWeaponDelta": 868,
+      "remaining": 10200,
+      "edit": {
+        "residual": 0,
+        "bodyDelta": 0,
+        "delta": 991,
+        "tipTravel": 6.975647374412523,
+        "boundary": 0,
+        "ok": true
+      }
+    },
+    {
+      "f": 3,
+      "key": "2",
+      "hand": "B",
+      "points": {
+        "top": [
+          160,
+          35
+        ],
+        "middle": [
+          160,
+          90
+        ],
+        "low": [
+          160,
+          135
+        ],
+        "base": [
+          160,
+          205
+        ],
+        "heel": [
+          130,
+          205
+        ],
+        "toe": [
+          190,
+          205
+        ],
+        "grip": [
+          190,
+          115
+        ],
+        "tip": [
+          240,
+          115
+        ]
+      },
+      "hidden": [],
+      "layers": [
+        "head",
+        "middle",
+        "leg",
+        "bar"
+      ],
+      "samples": 32,
+      "pairs": 64,
+      "math": 0,
+      "boundary": 0,
+      "straight": 0,
+      "det": 0.8871285156250001,
+      "fail": [],
+      "mismatch": 0,
+      "withoutWeaponDelta": 868,
+      "remaining": 10200,
+      "edit": {
+        "residual": 0,
+        "bodyDelta": 0,
+        "delta": 991,
+        "tipTravel": 6.975647374412523,
+        "boundary": 0,
+        "ok": true
+      }
+    },
+    {
+      "f": 4,
+      "key": "4",
+      "hand": "B",
+      "points": {
+        "top": [
+          160,
+          35
+        ],
+        "middle": [
+          160,
+          90
+        ],
+        "low": [
+          160,
+          135
+        ],
+        "base": [
+          160,
+          205
+        ],
+        "heel": [
+          130,
+          205
+        ],
+        "toe": [
+          190,
+          205
+        ],
+        "grip": [
+          190,
+          115
+        ],
+        "tip": [
+          237,
+          115
+        ]
+      },
+      "hidden": [],
+      "layers": [
+        "head",
+        "middle",
+        "leg",
+        "bar"
+      ],
+      "samples": 32,
+      "pairs": 64,
+      "math": 0,
+      "boundary": 0,
+      "straight": 0,
+      "det": 1,
+      "fail": [],
+      "mismatch": 0,
+      "withoutWeaponDelta": 826,
+      "remaining": 10200,
+      "edit": {
+        "residual": 0,
+        "bodyDelta": 0,
+        "delta": 941,
+        "tipTravel": 6.557108531947774,
+        "boundary": 0,
+        "ok": true
+      }
+    },
+    {
+      "f": 5,
+      "key": "4",
+      "hand": "B",
+      "points": {
+        "top": [
+          160,
+          35
+        ],
+        "middle": [
+          160,
+          90
+        ],
+        "low": [
+          160,
+          135
+        ],
+        "base": [
+          160,
+          205
+        ],
+        "heel": [
+          130,
+          205
+        ],
+        "toe": [
+          190,
+          205
+        ],
+        "grip": [
+          190,
+          115
+        ],
+        "tip": [
+          237,
+          115
+        ]
+      },
+      "hidden": [],
+      "layers": [
+        "head",
+        "middle",
+        "leg",
+        "bar"
+      ],
+      "samples": 32,
+      "pairs": 64,
+      "math": 0,
+      "boundary": 0,
+      "straight": 0,
+      "det": 1,
+      "fail": [],
+      "mismatch": 0,
+      "withoutWeaponDelta": 826,
+      "remaining": 10200,
+      "edit": {
+        "residual": 0,
+        "bodyDelta": 0,
+        "delta": 941,
+        "tipTravel": 6.557108531947774,
+        "boundary": 0,
+        "ok": true
+      }
+    },
+    {
+      "f": 6,
+      "key": "0",
+      "hand": "B",
+      "points": {
+        "top": [
+          160,
+          35
+        ],
+        "middle": [
+          160,
+          90
+        ],
+        "low": [
+          160,
+          135
+        ],
+        "base": [
+          160,
+          205
+        ],
+        "heel": [
+          130,
+          205
+        ],
+        "toe": [
+          190,
+          205
+        ],
+        "grip": [
+          190,
+          115
+        ],
+        "tip": [
+          237,
+          115
+        ]
+      },
+      "hidden": [],
+      "layers": [
+        "head",
+        "middle",
+        "leg",
+        "bar"
+      ],
+      "samples": 1,
+      "pairs": 2,
+      "math": 0,
+      "boundary": 0,
+      "straight": 0,
+      "det": 1,
+      "fail": [],
+      "mismatch": 0,
+      "withoutWeaponDelta": 826,
+      "remaining": 10200,
+      "edit": {
+        "residual": 0,
+        "bodyDelta": 0,
+        "delta": 941,
+        "tipTravel": 6.557108531947774,
+        "boundary": 0,
+        "ok": true
+      }
+    }
+  ]
+}

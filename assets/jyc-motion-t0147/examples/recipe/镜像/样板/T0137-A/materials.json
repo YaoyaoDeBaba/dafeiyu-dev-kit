@@ -1,0 +1,76 @@
+{
+  "crop": [175, 70, 971, 770],
+  "screen": {
+    "mode": "green",
+    "bands": [[165, 185], [995, 1015]],
+    "redDrop": 53,
+    "blueDrop": 70
+  },
+  "key": {
+    "greenLow": 1,
+    "greenHigh": 18,
+    "darkOffset": 11,
+    "darkBase": 65,
+    "shadowBelow": 741,
+    "shadowLow": 8,
+    "shadowHigh": 29,
+    "fullSupport": 3.99,
+    "minSupport": 0.65,
+    "centerWeight": 0.36,
+    "minAlpha": 0.046,
+    "solidAlpha": 0.997,
+    "inkGreenMax": 15
+  },
+  "spill": {
+    "maxAlphaLoss": 0.16,
+    "greenBase": 15,
+    "strength": 0.42,
+    "maxMix": 0.93,
+    "chromaLimit": 48,
+    "chromaFloor": 5,
+    "chromaGain": 39,
+    "greenMargin": 1
+  },
+  "fire": {
+    "part": "blade",
+    "afterX": 708,
+    "redMin": 98,
+    "greenMin": 87,
+    "greenExcessMin": -18,
+    "redBias": 5,
+    "redRange": 26,
+    "greenBias": 13,
+    "greenRange": 12
+  },
+  "solidCoverage": {"head": 96},
+  "warmByTag": {
+    "13:rearThigh": {
+      "origin": [631, 587],
+      "fade": [2, 7],
+      "alphaBelow": 250,
+      "greenAbove": 110,
+      "redBias": 39,
+      "redRange": 84,
+      "minAlpha": 0.035,
+      "sampleLeft": 6,
+      "sampleMinX": 625,
+      "redCeiling": 225,
+      "redGain": 61,
+      "greenGain": 32,
+      "blueGain": 33
+    }
+  },
+  "colors": {
+    "skin": {"h": [350, 34], "s": [0.1, 1], "l": [0.28, 0.96]},
+    "gold": {"h": [25, 65], "s": [0.25, 1], "l": [0.17, 0.94]},
+    "ink": {"l": [0, 0.32]}
+  },
+  "protected": {
+    "head": [{}],
+    "11:guard": [{"rect": [540, 331, 555, 339], "materials": ["ink"]}],
+    "13:guard": [{"rect": [540, 347, 555, 355], "materials": ["ink"]}],
+    "11:rearBoot": [{"rect": [548, 581, 587, 637], "materials": ["gold", "skin"]}],
+    "11:rearThigh": [{"rect": [551, 585, 576, 611], "materials": ["skin"]}],
+    "11:boot": [{"rect": [590, 575, 606, 582], "materials": ["gold"]}]
+  }
+}

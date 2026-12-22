@@ -1,0 +1,125 @@
+{
+  "sha256": "d88af06ec92146bb0a13cf23aae18b0276ebb99607b09f9b00a2dbc565a420b5",
+  "layouts": {
+    "portrait": {
+      "page": [
+        390,
+        844
+      ],
+      "size": [
+        390,
+        844
+      ],
+      "area": [
+        [
+          0,
+          0
+        ],
+        [
+          364,
+          386
+        ]
+      ]
+    },
+    "portraitDual": {
+      "page": [
+        390,
+        844
+      ],
+      "size": [
+        390,
+        844
+      ],
+      "area": [
+        [
+          364,
+          244
+        ],
+        [
+          364,
+          244
+        ]
+      ]
+    },
+    "landscape": {
+      "page": [
+        844,
+        390
+      ],
+      "size": [
+        844,
+        390
+      ],
+      "area": [
+        [
+          285,
+          368
+        ],
+        [
+          285,
+          368
+        ]
+      ]
+    },
+    "desktop": {
+      "page": [
+        1366,
+        860
+      ],
+      "size": [
+        1366,
+        860
+      ],
+      "area": [
+        [
+          529,
+          525
+        ],
+        [
+          529,
+          525
+        ]
+      ]
+    }
+  },
+  "controls": [
+    "document.getElementById(\"prev\").click()",
+    "document.getElementById(\"next\").click()",
+    "document.querySelector(\"[data-beat=\\\"10\\\"]\").click()",
+    "document.querySelector(\"[data-beat=\\\"24\\\"]\").click()",
+    "document.querySelector(\"[data-beat=\\\"46\\\"]\").click()",
+    "document.querySelector(\"[data-beat=\\\"58\\\"]\").click()",
+    "document.querySelector(\"[data-beat=\\\"70\\\"]\").click()",
+    "document.querySelector(\"[data-beat=\\\"82\\\"]\").click()",
+    "document.querySelector(\"[data-beat=\\\"24\\\"]\").click()",
+    "document.getElementById(\"compare\").click()",
+    "document.getElementById(\"bone\").click()",
+    "document.getElementById(\"alpha\").click()",
+    "document.getElementById(\"lights\").click()",
+    "(()=>{const s=document.getElementById(\"seek\");s.value=70;s.dispatchEvent(new Event(\"input\"))})()",
+    "document.getElementById(\"alpha\").click()",
+    "document.getElementById(\"bone\").click()",
+    "document.getElementById(\"lights\").click()",
+    "Promise.all([12,51,45,0,92,66,22,50,91,20].map(k=>motion.seek(k)))",
+    "document.querySelector(\"[data-rate=\\\"0.25\\\"]\").click()",
+    "document.querySelector(\"[data-rate=\\\"0.5\\\"]\").click()",
+    "document.querySelector(\"[data-rate=\\\"1\\\"]\").click()",
+    "document.dispatchEvent(new KeyboardEvent(\"keydown\",{key:\"ArrowRight\"}))",
+    "document.dispatchEvent(new KeyboardEvent(\"keydown\",{key:\"3\"}))",
+    "document.getElementById(\"compare\").click()"
+  ],
+  "errors": [],
+  "network": [],
+  "playback": {
+    "ms": 4562.799999952316,
+    "draws": 109,
+    "hz": 23.888840186100445,
+    "uniqueFrames": 96,
+    "maxFrameMs": 51.300000071525574,
+    "loaded": 8,
+    "paused": true,
+    "last": 13,
+    "notice": null
+  },
+  "ok": true
+}

@@ -1,0 +1,1207 @@
+{
+  "id": "idle",
+  "source": {
+    "path": "动作视频/idle_loop_v3.mp4",
+    "absolute": "C:\\Users\\htsd\\Downloads\\原始资产\\角色-姜月初\\动作视频\\idle_loop_v3.mp4",
+    "bytes": 2089607,
+    "sha256": "be7e13765a315d0a11f867d0da57962a865e09fb2a66bbd005bdda0245d5fd4b",
+    "sha8": "BE7E1376",
+    "probe": {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "1000000/41667",
+      "avg_frame_rate": "1000000/41667",
+      "duration": "4.041699",
+      "nb_frames": "97"
+    }
+  },
+  "frames": 52,
+  "fps": 24,
+  "start": 7,
+  "endCheck": 59,
+  "keys": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "poses": 52,
+  "parts": 1716,
+  "atlasBytes": 21924696,
+  "geometry": {
+    "samples": 1665,
+    "pairs": 53280,
+    "maxAnchor": 2.5421149729252077e-13,
+    "maxBoundary": 0,
+    "straight": 1.6077746776921858e-13,
+    "minDet": 0.7208686440677966,
+    "faultCount": 0,
+    "playbackDelta": 0
+  },
+  "image": {
+    "bodyMin": 0.9682752755590388,
+    "bodyMean": 0.9694442621126385,
+    "headMin": 0.9770026210908046,
+    "fullMin": 0.9029193016366578,
+    "headMean": 0.9802320759777235,
+    "neckMax": 2,
+    "visibleJointMax": 4.051997670422238,
+    "independent": false,
+    "skinOutside": 0,
+    "darkMaterial": 0,
+    "possibleGreen": 0,
+    "isolatedPixels": 1495,
+    "maxHole": 4026,
+    "zones": 1144,
+    "regionsWithLoss": 251,
+    "coreWithOverlap": 9968,
+    "wholeLoss": 293053,
+    "wholeExtra": 49460,
+    "solid": 1768,
+    "open": 728,
+    "missingProbes": 0,
+    "invalidProbes": 0
+  },
+  "feet": [
+    {
+      "foot": 0,
+      "ref": 52,
+      "actual": 52,
+      "missed": [],
+      "maxError": 1,
+      "sourceEvents": [],
+      "actualEvents": []
+    },
+    {
+      "foot": 1,
+      "ref": 52,
+      "actual": 52,
+      "missed": [],
+      "maxError": 0,
+      "sourceEvents": [],
+      "actualEvents": []
+    }
+  ],
+  "seam": {
+    "endReference": {
+      "body": 0.9637930030851621,
+      "head": 0.9758371658522564,
+      "core": 194,
+      "neck": 2,
+      "flags": [
+        "collar-inspect",
+        "core",
+        "color"
+      ]
+    },
+    "matched": {
+      "render": true,
+      "matte": true
+    },
+    "travel": {
+      "tie": 0,
+      "scalp": 0,
+      "eye": 0,
+      "ear": 0,
+      "chin": 0,
+      "jaw": 0,
+      "neck": 0,
+      "shoulderA": 0,
+      "shoulderB": 0,
+      "crestA": 0,
+      "crestB": 0,
+      "elbowA": 0,
+      "elbowB": 0,
+      "wristA": 0,
+      "wristB": 0,
+      "palmA": 0,
+      "grip": 0,
+      "guard": 0,
+      "blade": 0,
+      "tip": 0,
+      "waist": 0,
+      "buckle": 0,
+      "pelvis": 0,
+      "lap": 0,
+      "tab": 0,
+      "apron": 1,
+      "hipA": 0,
+      "kneeA": 0,
+      "ankleA": 0,
+      "heelA": 0,
+      "toeA": 0,
+      "hipB": 0,
+      "kneeB": 0,
+      "ankleB": 0,
+      "heelB": 0,
+      "toeB": 0,
+      "rearB": 1,
+      "fold": 0,
+      "flap": 0,
+      "tailTop": 0,
+      "tailMiddle": 2,
+      "tailFork": 0,
+      "curl": 6.0827625302982185,
+      "sweep": 1,
+      "trail": 1,
+      "tabB": 0,
+      "spark": 0
+    }
+  },
+  "maxTravel": [
+    {
+      "f": 34,
+      "next": 35,
+      "max": 6.708203932499369,
+      "point": "curl"
+    },
+    {
+      "f": 22,
+      "next": 23,
+      "max": 6.324555320336759,
+      "point": "curl"
+    },
+    {
+      "f": 51,
+      "next": 0,
+      "max": 6.0827625302982185,
+      "point": "curl"
+    },
+    {
+      "f": 20,
+      "next": 21,
+      "max": 5.099019513592785,
+      "point": "curl"
+    },
+    {
+      "f": 38,
+      "next": 39,
+      "max": 5.099019513592785,
+      "point": "sweep"
+    }
+  ],
+  "offline": {
+    "controls": 12,
+    "perf": {
+      "ms": 2688.100000023842,
+      "draws": 64,
+      "hz": 23.80863807128915,
+      "seen": 52
+    },
+    "network": [],
+    "errors": [],
+    "layouts": {
+      "portrait": {
+        "size": [
+          390,
+          844
+        ],
+        "document": [
+          390,
+          844
+        ],
+        "views": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            364,
+            429,
+            13,
+            181.125
+          ]
+        ]
+      },
+      "paired": {
+        "size": [
+          390,
+          844
+        ],
+        "document": [
+          390,
+          844
+        ],
+        "views": [
+          [
+            364,
+            266.5,
+            13,
+            128.625
+          ],
+          [
+            364,
+            266.5,
+            13,
+            396.125
+          ]
+        ]
+      },
+      "landscape": {
+        "size": [
+          844,
+          390
+        ],
+        "document": [
+          844,
+          390
+        ],
+        "views": [
+          [
+            286.046875,
+            366,
+            14.4375,
+            12
+          ],
+          [
+            286.0625,
+            366,
+            301.484375,
+            12
+          ]
+        ]
+      },
+      "desktop": {
+        "size": [
+          1366,
+          860
+        ],
+        "document": [
+          1366,
+          860
+        ],
+        "views": [
+          [
+            528.5,
+            564,
+            154,
+            89.75
+          ],
+          [
+            528.5,
+            564,
+            683.5,
+            89.75
+          ]
+        ]
+      },
+      "bones": {
+        "size": [
+          390,
+          844
+        ],
+        "document": [
+          390,
+          844
+        ],
+        "views": [
+          [
+            364,
+            266.5,
+            13,
+            128.625
+          ],
+          [
+            364,
+            266.5,
+            13,
+            396.125
+          ]
+        ]
+      }
+    }
+  },
+  "movies": [
+    {
+      "name": "cycle",
+      "codec_name": "h264",
+      "width": 800,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "2.166667",
+      "nb_read_frames": "52"
+    },
+    {
+      "name": "idle",
+      "codec_name": "h264",
+      "width": 800,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "8.666667",
+      "nb_read_frames": "208"
+    },
+    {
+      "name": "compare",
+      "codec_name": "h264",
+      "width": 864,
+      "height": 1536,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "10.833333",
+      "nb_read_frames": "260",
+      "side_data_list": [
+        {}
+      ]
+    }
+  ],
+  "operational": true,
+  "artGate": false,
+  "fail": [
+    {
+      "f": 0,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 1,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 2,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 3,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 4,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 5,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 6,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 7,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 8,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 9,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 10,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 11,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 12,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 13,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 14,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 15,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 16,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 17,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 18,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 19,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 20,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 21,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 22,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 23,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 24,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 25,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 26,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 27,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 28,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 29,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 30,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 31,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 32,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 33,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 34,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 35,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 36,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 37,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 38,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 39,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 40,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 41,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 42,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 43,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 44,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 45,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 46,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 47,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 48,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 49,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 50,
+      "failures": [
+        "core"
+      ]
+    },
+    {
+      "f": 51,
+      "failures": [
+        "core"
+      ]
+    }
+  ],
+  "limitations": [
+    "Manual structure review required",
+    "No game / device run",
+    "Equipment toggle tests part ownership only",
+    "Shared marks are registration checks only"
+  ],
+  "files": [
+    {
+      "path": "compare.mp4",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\compare.mp4",
+      "bytes": 6570815,
+      "sha256": "c5f1401e1204b01d8c840e177d6f0b0b156e58e85f1b65b4a7cfdbbee021507f",
+      "sha8": "C5F1401E"
+    },
+    {
+      "path": "compare.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\compare.png",
+      "bytes": 3722911,
+      "sha256": "9fb183752a195277d80796fc0ddadba76265a5b1c4ec207242184b4c48eaa3d6",
+      "sha8": "9FB18375"
+    },
+    {
+      "path": "cycle.mp4",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\cycle.mp4",
+      "bytes": 1053468,
+      "sha256": "60170e276e9d3e074d3e79ab4443e99e91cab091df30aefd01a25308a2337abb",
+      "sha8": "60170E27"
+    },
+    {
+      "path": "detail.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\detail.png",
+      "bytes": 1756051,
+      "sha256": "5ed3ac52faeb3060c8b897361ee9b452eee3c2c04bdccdbfa3709cf7ca8e5c8a",
+      "sha8": "5ED3AC52"
+    },
+    {
+      "path": "idle.mp4",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\idle.mp4",
+      "bytes": 4211265,
+      "sha256": "396e2764375431dcae36c9726ec5a2a05c7d60f770aa372e9c0fee03971aa78a",
+      "sha8": "396E2764"
+    },
+    {
+      "path": "index.html",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\index.html",
+      "bytes": 37807078,
+      "sha256": "f6ca3000acf6eff3ce8aed5b75bfd8b94549274337e76e14d1df5d801d0609e5",
+      "sha8": "F6CA3000"
+    },
+    {
+      "path": "proof/bones.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\proof\\bones.png",
+      "bytes": 207071,
+      "sha256": "b785fbcfebd18ecae82d49f2f73d75227324829b0c18910b26b66f9435b6ce0d",
+      "sha8": "B785FBCF"
+    },
+    {
+      "path": "proof/capture.json",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\proof\\capture.json",
+      "bytes": 208803,
+      "sha256": "6e94c746f11883b891e4c003e04e9d0c4a0c389a55c81274532a03f22d976bc8",
+      "sha8": "6E94C746"
+    },
+    {
+      "path": "proof/coverage.json",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\proof\\coverage.json",
+      "bytes": 104755,
+      "sha256": "b1a580b5baa48a6b6b1457ad81dec32e22e1ae8a0e0e8ec0036a94812e74cba6",
+      "sha8": "B1A580B5"
+    },
+    {
+      "path": "proof/desktop.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\proof\\desktop.png",
+      "bytes": 753725,
+      "sha256": "bf62b06dacebeba6264513799586288e148137a4799c13ce846617cf406ec7cd",
+      "sha8": "BF62B06D"
+    },
+    {
+      "path": "proof/labels.json",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\proof\\labels.json",
+      "bytes": 361359,
+      "sha256": "4833dc28b4ed211bed76026ed061b72677020ccfe8eb28e78875543abc79e658",
+      "sha8": "4833DC28"
+    },
+    {
+      "path": "proof/landscape.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\proof\\landscape.png",
+      "bytes": 281354,
+      "sha256": "b84fe4c2f3b7c26f0fc65b59e17a4563806d7c4caef937665d94db7ebdefb7b0",
+      "sha8": "B84FE4C2"
+    },
+    {
+      "path": "proof/paired.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\proof\\paired.png",
+      "bytes": 283173,
+      "sha256": "68b74f7cd73264dbb3cca5a9743ccc0e5f1209554747efbe95760704da1bd1ed",
+      "sha8": "68B74F7C"
+    },
+    {
+      "path": "proof/portrait.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\proof\\portrait.png",
+      "bytes": 243523,
+      "sha256": "612f5f1d62c22aaadb900c05fc3825dcbcbb8179d7f1abd34711ce63e9ba472d",
+      "sha8": "612F5F1D"
+    },
+    {
+      "path": "rig/atlas/F00.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F00.png",
+      "bytes": 416852,
+      "sha256": "aa419854ee218856918a041a270d6fb35e3bd88d1761c0516d4a2db9ee95983b",
+      "sha8": "AA419854"
+    },
+    {
+      "path": "rig/atlas/F01.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F01.png",
+      "bytes": 418435,
+      "sha256": "a13b7396830c9009d526d889b7f91391ba6cd3d6e96bb752eec26f348573f52c",
+      "sha8": "A13B7396"
+    },
+    {
+      "path": "rig/atlas/F02.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F02.png",
+      "bytes": 419963,
+      "sha256": "3c055cf9ca4169eb5e68b4fd24789b01859ff5c9b2cba4e013a684e395744bf7",
+      "sha8": "3C055CF9"
+    },
+    {
+      "path": "rig/atlas/F03.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F03.png",
+      "bytes": 419925,
+      "sha256": "d0b2c3350b31716301f55b2c061f18cb4b7f2f73590af4ca2cf94ec8a7453f24",
+      "sha8": "D0B2C335"
+    },
+    {
+      "path": "rig/atlas/F04.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F04.png",
+      "bytes": 419278,
+      "sha256": "3806499f69fff79f2ea5e509825b009a1820bcac3204602136746da6b87049a9",
+      "sha8": "3806499F"
+    },
+    {
+      "path": "rig/atlas/F05.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F05.png",
+      "bytes": 419957,
+      "sha256": "f61623c286210721d9fcf215e19cf474a9cd6c7bbde55f16d060eee7162548de",
+      "sha8": "F61623C2"
+    },
+    {
+      "path": "rig/atlas/F06.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F06.png",
+      "bytes": 420216,
+      "sha256": "216416bc6a68bc8634ef25359c373336e23bb51bb7b56c008406fcb1de2f7a33",
+      "sha8": "216416BC"
+    },
+    {
+      "path": "rig/atlas/F07.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F07.png",
+      "bytes": 418267,
+      "sha256": "7e095f82bf03c482d7e48d0b46f2d404ea1de6d64a68643ac0e4db72e9d63fc9",
+      "sha8": "7E095F82"
+    },
+    {
+      "path": "rig/atlas/F08.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F08.png",
+      "bytes": 418498,
+      "sha256": "0e3c99ade29a1315ce4c803f730a52068e04b9022cd882939b7232460d43feff",
+      "sha8": "0E3C99AD"
+    },
+    {
+      "path": "rig/atlas/F09.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F09.png",
+      "bytes": 420377,
+      "sha256": "da2eade075bcf5e119698700927fcdfad9614c1664f5c22b9bba854d0b383fa4",
+      "sha8": "DA2EADE0"
+    },
+    {
+      "path": "rig/atlas/F10.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F10.png",
+      "bytes": 418488,
+      "sha256": "a21a180340d5ac5392b1f8c78ebad4e29fc0705d751614a7db3db5a70b1ef0f1",
+      "sha8": "A21A1803"
+    },
+    {
+      "path": "rig/atlas/F11.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F11.png",
+      "bytes": 419718,
+      "sha256": "970a051e2c0e8c8d4cd843aa61bce9c5fa63da58d27291ba720ab9b78dc97229",
+      "sha8": "970A051E"
+    },
+    {
+      "path": "rig/atlas/F12.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F12.png",
+      "bytes": 419182,
+      "sha256": "78d2515e267fc317fd8d4884363325970a8d65e740eee2dd224714c706fa4390",
+      "sha8": "78D2515E"
+    },
+    {
+      "path": "rig/atlas/F13.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F13.png",
+      "bytes": 420876,
+      "sha256": "71f3126259ab68c22c5a1f4b57f82e0c805631189239452f775419904dc8d878",
+      "sha8": "71F31262"
+    },
+    {
+      "path": "rig/atlas/F14.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F14.png",
+      "bytes": 420674,
+      "sha256": "3da5b548a3dbfe01a543938d1d009863f5d75aca230568401ac11b8a2502b504",
+      "sha8": "3DA5B548"
+    },
+    {
+      "path": "rig/atlas/F15.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F15.png",
+      "bytes": 419568,
+      "sha256": "b483a1421b52f8c0df6371a4d509d072cb51d4a4ba1377c6a01b616128c63b8b",
+      "sha8": "B483A142"
+    },
+    {
+      "path": "rig/atlas/F16.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F16.png",
+      "bytes": 421055,
+      "sha256": "701180f22bb1a4c2c05a49e697b376d74c8e76dc721686d2f8dcfdacf0008e15",
+      "sha8": "701180F2"
+    },
+    {
+      "path": "rig/atlas/F17.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F17.png",
+      "bytes": 422685,
+      "sha256": "003e106b34b429ce15329f649f458eff0e558517839d04eb73683ca6f71193ce",
+      "sha8": "003E106B"
+    },
+    {
+      "path": "rig/atlas/F18.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F18.png",
+      "bytes": 423142,
+      "sha256": "cfa55d74a75efc0ea71769de9ff4db4d840c2214181e6d88ec7ecec549bb0e4e",
+      "sha8": "CFA55D74"
+    },
+    {
+      "path": "rig/atlas/F19.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F19.png",
+      "bytes": 422476,
+      "sha256": "88d8bdd90d382322c4079b792807422e73ab3ea11a0f70d3273f28a7217e533b",
+      "sha8": "88D8BDD9"
+    },
+    {
+      "path": "rig/atlas/F20.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F20.png",
+      "bytes": 423301,
+      "sha256": "12adc82c62cebf853e033c80fac5a5297f815aabe82769da0f592a1599016784",
+      "sha8": "12ADC82C"
+    },
+    {
+      "path": "rig/atlas/F21.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F21.png",
+      "bytes": 423355,
+      "sha256": "67e8c1d4e7f5fe32f52ca084caa85246e3a67d6f03e1b2c98f551e8dd94e013b",
+      "sha8": "67E8C1D4"
+    },
+    {
+      "path": "rig/atlas/F22.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F22.png",
+      "bytes": 423159,
+      "sha256": "f76f40befae069faa956b9ed5de73b4b939e1b5cf2f75a668573c4290082803e",
+      "sha8": "F76F40BE"
+    },
+    {
+      "path": "rig/atlas/F23.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F23.png",
+      "bytes": 406217,
+      "sha256": "c87a3bcfa9c7ede66c3c70230ab91a18d017e7147b1c7fe24268bba310393f06",
+      "sha8": "C87A3BCF"
+    },
+    {
+      "path": "rig/atlas/F24.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F24.png",
+      "bytes": 410594,
+      "sha256": "9c1db043174c9e154b9caf43400bd623ede796aecc70a4f06a33ce9263b2dad0",
+      "sha8": "9C1DB043"
+    },
+    {
+      "path": "rig/atlas/F25.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F25.png",
+      "bytes": 412646,
+      "sha256": "7378202308d2dfa8150d776301f862eb0f6d0246ec849b64f133e6daa19428e9",
+      "sha8": "73782023"
+    },
+    {
+      "path": "rig/atlas/F26.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F26.png",
+      "bytes": 413712,
+      "sha256": "f9497ff24c611e84ee65f7850325d1fcc3ffa29a2f5966e0e482ad11bb62749c",
+      "sha8": "F9497FF2"
+    },
+    {
+      "path": "rig/atlas/F27.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F27.png",
+      "bytes": 415565,
+      "sha256": "8ed506e3509a9cbb542e4ecd2472de54b70c16c0ce18774dafcef7f42e0f2cad",
+      "sha8": "8ED506E3"
+    },
+    {
+      "path": "rig/atlas/F28.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F28.png",
+      "bytes": 416311,
+      "sha256": "0f38682586f717374daf0e63d9c5fc6aef1ed6563487550a7ff6f19666b171fe",
+      "sha8": "0F386825"
+    },
+    {
+      "path": "rig/atlas/F29.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F29.png",
+      "bytes": 418124,
+      "sha256": "05fb96062933cb9f87b4c22ea119d4ca7a345c6fe182947520e0eb5a60e84c75",
+      "sha8": "05FB9606"
+    },
+    {
+      "path": "rig/atlas/F30.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F30.png",
+      "bytes": 418848,
+      "sha256": "30a909b306fc5943f2189e5a0fd54b22c92c676e207934da0e269042b4d08946",
+      "sha8": "30A909B3"
+    },
+    {
+      "path": "rig/atlas/F31.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F31.png",
+      "bytes": 420297,
+      "sha256": "4c029ed4c02ab8d0452ede7bb5fcc425c83b8eea9d0b42c0cba0241cf736bed4",
+      "sha8": "4C029ED4"
+    },
+    {
+      "path": "rig/atlas/F32.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F32.png",
+      "bytes": 420954,
+      "sha256": "1611b4a67b879f23777aea3426f55449816c6440f9e82d15c029e93148b8f0cf",
+      "sha8": "1611B4A6"
+    },
+    {
+      "path": "rig/atlas/F33.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F33.png",
+      "bytes": 425826,
+      "sha256": "c5396f627301a0eaa431e4223ff717ff91846ef1d18bfe55e6d8c9d31fe37369",
+      "sha8": "C5396F62"
+    },
+    {
+      "path": "rig/atlas/F34.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F34.png",
+      "bytes": 424133,
+      "sha256": "20b026044e1661eb71962cbafc035508fa17c4ba39bcf337ac25f7002496cd08",
+      "sha8": "20B02604"
+    },
+    {
+      "path": "rig/atlas/F35.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F35.png",
+      "bytes": 424526,
+      "sha256": "86be8e79e2672797a0d502e59370a14f6c914f5de914cb72a6cd7524bdf7c9da",
+      "sha8": "86BE8E79"
+    },
+    {
+      "path": "rig/atlas/F36.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F36.png",
+      "bytes": 424404,
+      "sha256": "3841696448a6625eb15f88a85a8be261bd9aeacd2a57e1c1e2cee3491d40036a",
+      "sha8": "38416964"
+    },
+    {
+      "path": "rig/atlas/F37.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F37.png",
+      "bytes": 426453,
+      "sha256": "6628f633a3b16234c9a05cd780cd27afb28367600d122b98233eb2582f9396b1",
+      "sha8": "6628F633"
+    },
+    {
+      "path": "rig/atlas/F38.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F38.png",
+      "bytes": 428181,
+      "sha256": "11c59f18852d7e76da52d65d3988649c2e0a71a3db86239cd64e7bc7269df287",
+      "sha8": "11C59F18"
+    },
+    {
+      "path": "rig/atlas/F39.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F39.png",
+      "bytes": 428339,
+      "sha256": "13268e651236e361ef9c76757066de864d4845c2fe0044ce74824bf625403e5f",
+      "sha8": "13268E65"
+    },
+    {
+      "path": "rig/atlas/F40.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F40.png",
+      "bytes": 428418,
+      "sha256": "ff1b19fe35eeaffdb3f3993793d39476f3f29258b0a73171345fc1f372d3cbc7",
+      "sha8": "FF1B19FE"
+    },
+    {
+      "path": "rig/atlas/F41.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F41.png",
+      "bytes": 429119,
+      "sha256": "c61f81bd7a525ec58efbf1ba491b7faa4d1fbe05b1d059f0bba35a0ae890de9a",
+      "sha8": "C61F81BD"
+    },
+    {
+      "path": "rig/atlas/F42.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F42.png",
+      "bytes": 428140,
+      "sha256": "19a7d06a9daf874a6fbfd2192250a8bafa1cde1e9708201dd3dfe6e191f2e001",
+      "sha8": "19A7D06A"
+    },
+    {
+      "path": "rig/atlas/F43.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F43.png",
+      "bytes": 426291,
+      "sha256": "62aefdd83c76181c901d53e45f1f4a82a2720d8e85a47570e05b5fa6f4128326",
+      "sha8": "62AEFDD8"
+    },
+    {
+      "path": "rig/atlas/F44.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F44.png",
+      "bytes": 425788,
+      "sha256": "a09a7203d52cc470ac0472bb1c97826fc8c5384754b4e2ae2bb6aec604207023",
+      "sha8": "A09A7203"
+    },
+    {
+      "path": "rig/atlas/F45.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F45.png",
+      "bytes": 425421,
+      "sha256": "84d60f3c5977d0e24a4ded1dfd150c855da9ac58bf4cfd464c4016de1e0e5217",
+      "sha8": "84D60F3C"
+    },
+    {
+      "path": "rig/atlas/F46.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F46.png",
+      "bytes": 425753,
+      "sha256": "b13c0bc7444cf650427c2fe220122b06f5cd7ffca9107a307275d4914f2195cd",
+      "sha8": "B13C0BC7"
+    },
+    {
+      "path": "rig/atlas/F47.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F47.png",
+      "bytes": 426112,
+      "sha256": "f4aba614f71718080c0537db78d79a3ddb48f915465d7d6ce25fab17473c8f4a",
+      "sha8": "F4ABA614"
+    },
+    {
+      "path": "rig/atlas/F48.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F48.png",
+      "bytes": 425948,
+      "sha256": "af7da53e0cae3ba4fc7e20705d95dc356cece39ce55c670df50bbefa487e849b",
+      "sha8": "AF7DA53E"
+    },
+    {
+      "path": "rig/atlas/F49.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F49.png",
+      "bytes": 426531,
+      "sha256": "f80b4e89efd43a805415f1a442fddc740fb5c5cf6342f97ba69502ea8e759512",
+      "sha8": "F80B4E89"
+    },
+    {
+      "path": "rig/atlas/F50.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F50.png",
+      "bytes": 425917,
+      "sha256": "86f8ea548f85d5e138d9b27157fec27d90e85d07534e163a8b043bef6ae7f56b",
+      "sha8": "86F8EA54"
+    },
+    {
+      "path": "rig/atlas/F51.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\atlas\\F51.png",
+      "bytes": 426681,
+      "sha256": "9db6dd361f36f3539d9024a5c5a74824682ea41f429ebf94bc38576d30f29a53",
+      "sha8": "9DB6DD36"
+    },
+    {
+      "path": "rig/jyc-idle.json",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\jyc-idle.json",
+      "bytes": 287408,
+      "sha256": "dfd51f7a262d311b507270b15c04aa75ee6585c5e5c68434c787b72f345da493",
+      "sha8": "DFD51F7A"
+    },
+    {
+      "path": "rig/player.js",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\rig\\player.js",
+      "bytes": 5070,
+      "sha256": "1603808478501733d4897d41f8848d686adbf8830c29bb18e25353c155b1bdad",
+      "sha8": "16038084"
+    },
+    {
+      "path": "seam.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\work\\idle02\\idle\\output\\seam.png",
+      "bytes": 3748326,
+      "sha256": "5a1abd34b7a3b119e2c1c29c8828a1a28b312b828314466849dcbf682b7f6f8f",
+      "sha8": "5A1ABD34"
+    }
+  ]
+}

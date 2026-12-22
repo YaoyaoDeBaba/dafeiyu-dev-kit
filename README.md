@@ -3,6 +3,7 @@
 大肥鱼-**开发工具包**（独立 DSH 插件）。目前装的是**序列帧精灵图工具**整包：
 
 - **20 个原有 `sprite_*` 工具**，另有 4 个 `sprite_t0143_*` 批处理工具
+- **2 个 `jyc_motion_*` 骨骼动画 agent 工具**（`jyc_motion_guide` / `jyc_motion_run`，目前仅供 agent 通道，无人类界面；不装全局 skill、不加系统提示段）
 - **工具页** `/plugins/dafeiyu-sprite/`（路径与本体时期完全一致）
 - **`dafeiyu-sprite` skill**（插件启动时自己铺到 `~/.dsh/skills/`，按**内容指纹**判幂等）
 - **设置页「序列帧」房间**（`id: 'sprite'` / `label: '序列帧'` / `order: 60`，里面嵌工具页）
@@ -18,9 +19,13 @@
 | `sprite_t0143_doctor` | 检查制作依赖 |
 | `sprite_t0143_run` | 单条或批量分析、制作 |
 | `sprite_t0143_verify` | 校验文件、逐格重采样或另存复跑 |
+| `jyc_motion_guide` | 按需读骨骼动画 SKILL 与 commands/production/measurement/viewer/cases/idle 参考 |
+| `jyc_motion_run` | 运行 jyc-motion CLI（help/doctor/check/sample/build/verify/viewer 等），默认在 DSH_HOME 下自动准备可写工作副本 |
 
 新域 `src/sprite-t0143/` 的指南和 CLI 只放在 `assets/sprite-t0143/`，不参与全局技能安装或提示词注入。
 新域按需使用 Node ≥22.14、FFmpeg、ffprobe 和 sharp 0.34.5。安装时保留平台可选依赖。构建会从原工具源码生成 `dist/bundle/sprite-t0143.mjs`，发版需一并入库。
+序列帧新资产含 T-0150 帧数预算与离线验收工作台（`assets/sprite-t0143/budget/`），入口见内置 `SKILL.md` 与 `budget/USAGE.md`。
+骨骼动画工具在 `src/jyc-motion/` + `assets/jyc-motion-t0147/`（A3 / jyc-motion 1.2.0 完整发布包：jyc-motion、examples、projects、checks、manifest.json）；只通过 `jyc_motion_guide` / `jyc_motion_run` 暴露，无房间、工具页、提示段或全局 skill。
 
 > **路由准入（2026-12，DSH 0.3.0）**：`webServer.register` 的 `auth` 缺省是 `required`，工具页路由 `/plugins/dafeiyu-sprite/` 显式写 `auth:'anonymous'`（用户是在浏览器里直接打开它的，不声明就是打不开）。准入不是防线：handler 自带 `hostIsLoopback` + origin 检查 + CORS。判据见 `tests/routes-auth.test.ts`。
 

@@ -1,0 +1,87 @@
+{
+  "a": "attack",
+  "b": "a1",
+  "pages": 70,
+  "rawParts": 2509,
+  "exactUnique": 2509,
+  "exactCopies": 0,
+  "coarseCandidates": 153,
+  "baseParts": 2428,
+  "reused": 81,
+  "series": {
+    "frames": {
+      "before": 39000635,
+      "after": 19545176,
+      "verified": 96
+    },
+    "stage": {
+      "before": 189825248,
+      "after": 90147964,
+      "verified": 96
+    }
+  },
+  "bytes": {
+    "original": {
+      "atlas": 15443722,
+      "rig": 628140,
+      "player": 10960,
+      "extra": 839298,
+      "total": 16922120
+    },
+    "plain": {
+      "atlas": 15286658,
+      "rig": 628127,
+      "player": 10960,
+      "extra": 839297,
+      "total": 16765042
+    },
+    "shared": {
+      "atlas": 15245050,
+      "rig": 632753,
+      "player": 12262,
+      "extra": 839297,
+      "total": 16729362
+    }
+  },
+  "fullRGBA": [
+    70,
+    70
+  ],
+  "renderSamples": 97,
+  "displayDifferences": {
+    "source": [],
+    "plain": [],
+    "shared": []
+  },
+  "recommended": "shared",
+  "gpu": [
+    {
+      "file": "plain/atlas/F49.webp",
+      "supported": true,
+      "width": 1024,
+      "height": 646,
+      "error": 0
+    },
+    {
+      "file": "shared/atlas/F49.webp",
+      "supported": true,
+      "width": 1024,
+      "height": 646,
+      "error": 0
+    },
+    {
+      "file": "frames/F48.webp",
+      "supported": true,
+      "width": 1240,
+      "height": 952,
+      "error": 0
+    },
+    {
+      "file": "stage/F48.webp",
+      "supported": true,
+      "width": 1240,
+      "height": 952,
+      "error": 0
+    }
+  ]
+}

@@ -11,3 +11,7 @@ dist/bundle/** text eol=lf
 # 工具页是运行时读盘、按字节比对/按行解析的资产（测试会读它、路由会按 Content-Length 吐它）：
 # 让 checkout 出来的字节与仓库里的一致，别让 CRLF 混进来。
 *.html text eol=lf
+
+# T-0143/T-0150 与 T-0147 A3 的资产按 manifest/SHA-256 逐字节校验，禁止任何行尾转换。
+assets/jyc-motion-t0147/** -text
+assets/sprite-t0143/** -text

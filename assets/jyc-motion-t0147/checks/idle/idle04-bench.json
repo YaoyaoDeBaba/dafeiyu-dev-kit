@@ -1,0 +1,37 @@
+{
+  "conditions": "Edge offline, 390x844 CSS pixels, DPR1. RequestAnimationFrame sampled on this machine, no device claim.",
+  "variants": {
+    "png": {
+      "sha8": "F4A1D38B",
+      "startup": 1163,
+      "ms": 4336.399999976158,
+      "draws": 104,
+      "presentedChanges": 104,
+      "unique": 52,
+      "peakGapMs": 50.19999999999982,
+      "hz": 23.98302739612854
+    },
+    "plain": {
+      "sha8": "84E6AC04",
+      "startup": 519,
+      "ms": 4360.600000023842,
+      "draws": 104,
+      "presentedChanges": 104,
+      "unique": 52,
+      "peakGapMs": 50.20000000000027,
+      "hz": 23.84992890873535
+    },
+    "shared": {
+      "sha8": "6ECA471C",
+      "startup": 454,
+      "ms": 4372.399999976158,
+      "draws": 16,
+      "presentedChanges": 16,
+      "unique": 16,
+      "peakGapMs": 383.3000000000002,
+      "hz": 3.659317537299251
+    }
+  },
+  "network": [],
+  "errors": []
+}

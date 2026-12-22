@@ -1,0 +1,32 @@
+See E:\2-3本地服\_镜像\骨骼动画-T0147\work\probe-idle-tools\fixture\logs\capture.log captured 0 of 6
+board compare
+board detail
+board seam
+board slots
+offline OK, no runtime errors / HTTP(S)
+node:fs:1221
+  return binding.rmSync(getValidatedPath(path), opts.maxRetries, opts.recursive, opts.retryDelay);
+                 ^
+
+Error: EPERM, Permission denied: \\?\C:\Users\htsd\AppData\Local\Temp\jyc-test-s6VTZB '\\?\C:\Users\htsd\AppData\Local\Temp\jyc-test-s6VTZB'
+    at Object.rmSync (node:fs:1221:18)
+    at file:///E:/2-3%E6%9C%AC%E5%9C%B0%E6%9C%8D/_%E9%95%9C%E5%83%8F/%E9%AA%A8%E9%AA%BC%E5%8A%A8%E7%94%BB-T0147/jyc-motion/scripts/edge.mjs:30:125 {
+  errno: 1,
+  code: 'EPERM',
+  path: '\\\\?\\C:\\Users\\htsd\\AppData\\Local\\Temp\\jyc-test-s6VTZB',
+  syscall: 'rm'
+}
+
+Node.js v24.14.1
+
+Error: Command failed: C:\Program Files\nodejs\node.exe E:\2-3本地服\_镜像\骨骼动画-T0147\jyc-motion\scripts\edge.mjs capture fixture probe-idle-tools
+    at genericNodeError (node:internal/errors:985:15)
+    at wrappedFn (node:internal/errors:539:14)
+    at checkExecSyncError (node:child_process:925:11)
+    at Object.execFileSync (node:child_process:961:15)
+    at run (E:\2-3本地服\_镜像\骨骼动画-T0147\jyc-motion\scripts\core.cjs:42:12)
+    at trace (E:\2-3本地服\_镜像\骨骼动画-T0147\jyc-motion\scripts\core.cjs:58:6)
+    at exportAction (E:\2-3本地服\_镜像\骨骼动画-T0147\jyc-motion\scripts\action.cjs:32:2)
+    at Object.build (E:\2-3本地服\_镜像\骨骼动画-T0147\jyc-motion\scripts\action.cjs:70:15)
+    at main (E:\2-3本地服\_镜像\骨骼动画-T0147\jyc-motion\scripts\motion.cjs:18:119)
+    at Object.<anonymous> (E:\2-3本地服\_镜像\骨骼动画-T0147\jyc-motion\scripts\motion.cjs:22:1)

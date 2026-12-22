@@ -1,0 +1,734 @@
+{
+  "version": 1,
+  "size": [1112,834],
+  "rest": "13",
+  "order": ["hair","train","waistB","waistA","rearThigh","rearSole","rearBoot","farSleeve","pommel","farCuff","chest","throat","lapel","farGuard","flap","thigh","sole","boot","skirt","sleeve","guard","cuff","palm","grip","blade","head"],
+  "parts": {
+    "hair": {
+      "label": "马尾",
+      "type": "S",
+      "from": "tie",
+      "to": "curl",
+      "mode": "bend"
+    },
+    "train": {
+      "label": "后摆",
+      "type": "S",
+      "from": "hip",
+      "to": "tail",
+      "mode": "sections"
+    },
+    "waistB": {
+      "label": "远髋内衬",
+      "type": "S",
+      "from": "belt",
+      "to": "hipB",
+      "mode": "registered"
+    },
+    "waistA": {
+      "label": "近髋内衬",
+      "type": "S",
+      "from": "belt",
+      "to": "hip",
+      "mode": "registered"
+    },
+    "rearThigh": {
+      "label": "远腿",
+      "type": "L",
+      "from": "hipB",
+      "to": "mouthB",
+      "mode": "distance"
+    },
+    "rearSole": {
+      "label": "远靴足",
+      "type": "H",
+      "from": "ankleB",
+      "to": "toeB",
+      "mode": "distance"
+    },
+    "rearBoot": {
+      "label": "远胫甲",
+      "type": "H",
+      "from": "mouthB",
+      "to": "ankleB",
+      "mode": "distance"
+    },
+    "farSleeve": {
+      "label": "远袖",
+      "type": "S",
+      "from": "farMount",
+      "to": "farElbow",
+      "mode": "registered"
+    },
+    "pommel": {
+      "label": "刀柄",
+      "type": "H",
+      "from": "grip",
+      "to": "tip",
+      "mode": "registered"
+    },
+    "farCuff": {
+      "label": "远护腕",
+      "type": "H",
+      "from": "farElbow",
+      "to": "farWrist",
+      "mode": "registered"
+    },
+    "chest": {
+      "label": "躯干",
+      "type": "L",
+      "from": "mount",
+      "to": "belt",
+      "mode": "registered"
+    },
+    "throat": {
+      "label": "颈",
+      "type": "L",
+      "from": "nape",
+      "to": "jaw",
+      "mode": "registered"
+    },
+    "lapel": {
+      "label": "前领",
+      "type": "S",
+      "from": "nape",
+      "to": "chest",
+      "mode": "registered"
+    },
+    "farGuard": {
+      "label": "远肩甲",
+      "type": "H",
+      "from": "farMount",
+      "to": null,
+      "mode": "registered"
+    },
+    "flap": {
+      "label": "前摆",
+      "type": "S",
+      "from": "belt",
+      "to": "tab",
+      "mode": "sections"
+    },
+    "thigh": {
+      "label": "近腿",
+      "type": "L",
+      "from": "hip",
+      "to": "mouth",
+      "mode": "distance"
+    },
+    "sole": {
+      "label": "近靴足",
+      "type": "H",
+      "from": "ankle",
+      "to": "toe",
+      "mode": "distance"
+    },
+    "boot": {
+      "label": "近胫甲",
+      "type": "H",
+      "from": "mouth",
+      "to": "ankle",
+      "mode": "distance"
+    },
+    "skirt": {
+      "label": "腰甲",
+      "type": "H",
+      "from": "belt",
+      "to": null,
+      "mode": "registered"
+    },
+    "sleeve": {
+      "label": "近袖",
+      "type": "S",
+      "from": "mount",
+      "to": "elbow",
+      "mode": "registered"
+    },
+    "guard": {
+      "label": "近肩甲",
+      "type": "H",
+      "from": "mount",
+      "to": "horn",
+      "mode": "distance"
+    },
+    "cuff": {
+      "label": "近护腕",
+      "type": "H",
+      "from": "elbow",
+      "to": "wrist",
+      "mode": "registered"
+    },
+    "palm": {
+      "label": "右手",
+      "type": "H",
+      "from": "wrist",
+      "to": "palm",
+      "mode": "switch"
+    },
+    "grip": {
+      "label": "持械手",
+      "type": "H",
+      "from": "farWrist",
+      "to": "grip",
+      "mode": "registered"
+    },
+    "blade": {
+      "label": "刀与火",
+      "type": "H",
+      "from": "grip",
+      "to": "tip",
+      "mode": "registered"
+    },
+    "head": {
+      "label": "面部",
+      "type": "H",
+      "from": "jaw",
+      "to": null,
+      "mode": "registered"
+    }
+  },
+  "joints": [
+    ["belt","skirt","waistA"],
+    ["belt","skirt","waistB"],
+    ["hip","waistA","thigh"],
+    ["hipB","waistB","rearThigh"],
+    ["mount","chest","guard"],
+    ["mount","guard","sleeve"],
+    ["elbow","sleeve","cuff"],
+    ["wrist","cuff","palm"],
+    ["mouth","thigh","boot"],
+    ["ankle","boot","sole"],
+    ["mouthB","rearThigh","rearBoot"],
+    ["ankleB","rearBoot","rearSole"],
+    ["farMount","farSleeve","farGuard"],
+    ["farElbow","farSleeve","farCuff"],
+    ["farWrist","farCuff","grip"],
+    ["grip","grip","blade"],
+    ["nape","lapel","throat"],
+    ["jaw","throat","head"]
+  ],
+  "landmarks": {
+    "chin": [
+      "head",
+      [649,356]
+    ],
+    "eye": [
+      "head",
+      [622,298]
+    ],
+    "ear": [
+      "head",
+      [552,302]
+    ],
+    "buckle": ["skirt","belt"],
+    "shoulderA": [
+      "guard",
+      [553,381]
+    ],
+    "elbowA": [
+      "cuff",
+      [510,448]
+    ],
+    "wristA": ["palm","wrist"],
+    "fist": ["palm","palm"],
+    "wristB": [
+      "grip",
+      [673,477]
+    ],
+    "grip": [
+      "grip",
+      [682,489]
+    ],
+    "kneeA": [
+      "boot",
+      [598,625]
+    ],
+    "ankleA": ["boot","ankle"],
+    "ankleB": ["rearBoot","ankleB"]
+  },
+  "planes": [
+    {
+      "part": "boot",
+      "point": "mouth",
+      "end": "ankle",
+      "lip": "lip",
+      "tip": "rim",
+      "guide": "direction"
+    }
+  ],
+  "buffers": {
+    "sections": [370,325,229,110,80],
+    "registered": [360,360,220,140],
+    "bendPadding": 14
+  },
+  "donors": {
+    "11": {
+      "file": "validation/F11.png",
+      "points": {
+        "belt": [620,471],
+        "chest": [605,413],
+        "mount": [551,379],
+        "farMount": [650,387],
+        "elbow": [490,420],
+        "wrist": [477,466],
+        "palm": [475,484],
+        "farElbow": [665,430],
+        "farWrist": [684,468],
+        "grip": [693,483],
+        "tip": [941,664],
+        "hip": [568,531],
+        "mouth": [596,588],
+        "ankle": [636,703],
+        "toe": [680,682],
+        "hipB": [578,531],
+        "mouthB": [573,617],
+        "ankleB": [476,614],
+        "toeB": [459,672],
+        "tie": [581,146],
+        "curl": [302,506],
+        "chin": [650,346],
+        "jaw": [609,328],
+        "nape": [611,343],
+        "tail": [408,635],
+        "tab": [698,607],
+        "horn": [549,332],
+        "lip": [586,574],
+        "rim": [625,569]
+      },
+      "cuts": {
+        "skirt": {
+          "label": "腰甲",
+          "path": "M488 508L513 489L520 477L540 461L556 435Q595 445 639 449L630 474L635 495L616 532L575 508Q550 540 511 535L493 531Z"
+        },
+        "palm": {
+          "label": "手背",
+          "path": "M455 485L467 466Q482 459 492 473L497 485L492 506L453 505Z"
+        },
+        "flap": {
+          "label": "前摆侧面",
+          "path": "M570 494L618 482L631 509L634 541Q698 571 719 603L683 638Q663 600 638 583L626 568L612 547Z",
+          "paint": [
+            {
+              "under": true,
+              "colors": [
+                "#190807"
+              ],
+              "from": [0,0],
+              "to": [1,0],
+              "path": "M575 503L613 515L655 590Q641 580 626 590L608 590L585 545Z",
+              "permit": "M575 503L613 515L655 590Q641 580 626 590L608 590L585 545Z"
+            }
+          ]
+        },
+        "sleeve": {
+          "label": "近袖",
+          "path": "M448 424L514 386L556 369L558 405L533 451L466 444Z"
+        },
+        "rearThigh": {
+          "label": "后腿折回",
+          "path": "M551 516L585 522L595 554L594 615L582 623L550 618L548 595L550 560Z",
+          "paint": [
+            {
+              "under": false,
+              "colors": [
+                "#3e211c",
+                "#844334",
+                "#a05a4c"
+              ],
+              "from": [552,530],
+              "to": [570,573],
+              "path": "M553 523L582 528L590 563L583 576L566 569L555 560Z",
+              "permit": "M553 523L582 528L590 563L583 576L566 569L555 560Z"
+            }
+          ]
+        },
+        "guard": {
+          "label": "近肩尖刺侧向",
+          "path": "M482 379L502 361L525 326L559 320L578 344Q580 388 535 403L521 405L493 394Z",
+          "landmarks": {
+            "shoulderA": [544,364]
+          }
+        },
+        "rearBoot": {
+          "label": "远侧外露靴缘",
+          "path": "M448 586L494 587L532 581L552 576L555 608Q565 613 577 616L584 610L588 628L579 641L524 639L475 638Z"
+        },
+        "boot": {
+          "label": "近膝外旋",
+          "path": "M584 575Q588 566 612 577L625 568L634 580L649 677L660 696L643 713L613 717L581 629L586 608L593 604Z",
+          "landmarks": {
+            "kneeA": [604,609]
+          }
+        },
+        "thigh": {
+          "label": "近腿外旋",
+          "path": "M531 541L548 518L564 516L593 520L620 569L619 585L611 599L600 603L591 606L552 563Z",
+          "paint": [
+            {
+              "under": false,
+              "colors": [
+                "#b97e6b",
+                "#f6bfad",
+                "#f5c2b0"
+              ],
+              "from": [582,590],
+              "to": [605,575],
+              "path": "M583 573Q588 563 612 575L618 571L618 590L600 603L591 603L591 596Z",
+              "permit": "M583 573Q588 563 612 575L618 571L618 590L600 603L591 603L591 596Z"
+            }
+          ]
+        },
+        "train": {
+          "label": "提膝后摆",
+          "path": "M356 556L405 522L459 505L500 498L509 489L553 501L558 567L532 584L506 597L491 598Q469 600 451 597L414 655L347 624Z"
+        },
+        "sole": {
+          "label": "近靴滚踵",
+          "path": "M603 688L641 681L666 684L705 683L702 723L640 753L603 753Z"
+        },
+        "rearSole": {
+          "label": "远足提跟",
+          "path": "M438 621L442 605L455 592L463 591L481 600L485 615L509 639L474 683L430 683Z"
+        }
+      }
+    },
+    "13": {
+      "file": "validation/F13.png",
+      "points": {
+        "belt": [620,481],
+        "chest": [605,423],
+        "mount": [561,396],
+        "farMount": [645,397],
+        "elbow": [510,448],
+        "wrist": [511,487],
+        "palm": [516,504],
+        "farElbow": [660,443],
+        "farWrist": [673,477],
+        "grip": [682,489],
+        "tip": [939,673],
+        "hip": [560,541],
+        "mouth": [602,604],
+        "ankle": [578,706],
+        "toe": [627,706],
+        "hipB": [604,539],
+        "mouthB": [609,624],
+        "ankleB": [507,619],
+        "toeB": [496,676],
+        "tie": [580,156],
+        "curl": [305,518],
+        "chin": [649,356],
+        "jaw": [608,338],
+        "nape": [610,353],
+        "tail": [391,623],
+        "tab": [698,615],
+        "horn": [549,348],
+        "lip": [584,583],
+        "rim": [628,586]
+      },
+      "cuts": {
+        "hair": {
+          "path": "M204 170L400 76H624V146L580 161L555 162L524 204L518 267L489 365L455 442L442 513L373 531L358 586L203 582Z"
+        },
+        "train": {
+          "path": "M337 579L428 507L487 510L500 521L531 524L542 545L551 577L502 604L471 614L445 610L401 652L345 630Z"
+        },
+        "waistB": {
+          "path": "M603 467L625 477L618 536L600 544L582 513Z"
+        },
+        "waistA": {
+          "path": "M551 543L535 512L608 461L630 485L569 546Z"
+        },
+        "rearThigh": {
+          "path": "M595 516L623 534L640 605L638 647L601 647L605 614L586 553Z",
+          "paint": [
+            {
+              "under": false,
+              "colors": [
+                "#3d1912",
+                "#8d4d3c",
+                "#d68d74"
+              ],
+              "from": [587,566],
+              "to": [632,592],
+              "path": "M589 534L608 548L623 587L626 620L605 625L584 551Z",
+              "permit": "M589 534L608 548L623 587L626 620L605 625L584 551Z"
+            }
+          ]
+        },
+        "rearSole": {
+          "path": "M482 615Q485 595 496 596L502 593L516 596L520 615L541 636L517 684L473 685L474 621Z"
+        },
+        "rearBoot": {
+          "path": "M496 596Q509 590 529 592L558 588L570 599L579 609L608 614L615 628L638 634L635 649L577 646L555 641L523 637L501 632Z",
+          "paint": [
+            {
+              "under": false,
+              "colors": [
+                "#130a08",
+                "#0e0908",
+                "#181010"
+              ],
+              "from": [584,606],
+              "to": [589,637],
+              "path": "M573 606L591 610L608 615L618 634L597 638L574 633Z",
+              "permit": "M573 606L591 610L608 615L618 634L597 638L574 633Z"
+            }
+          ]
+        },
+        "farSleeve": {
+          "path": "M627 391L657 390L687 435L673 459L642 464L621 441Z"
+        },
+        "pommel": {
+          "path": "M636 454L670 465L695 483L685 512L655 498L633 482Z",
+          "paint": [
+            {
+              "under": false,
+              "colors": [
+                "#210908",
+                "#5d140d",
+                "#180907"
+              ],
+              "from": [664,469],
+              "to": [650,489],
+              "path": "M649 468L663 464L687 483L684 502L662 491Z",
+              "permit": "M649 468L663 464L687 483L684 502L662 491Z"
+            }
+          ]
+        },
+        "farCuff": {
+          "path": "M636 451L667 426L692 477L677 489L653 478Z",
+          "paint": [
+            {
+              "under": false,
+              "colors": [
+                "#291811",
+                "#432b22",
+                "#150d0b"
+              ],
+              "from": [668,476],
+              "to": [678,488],
+              "path": "M668 479L678 470L691 475L682 488Z",
+              "permit": "M668 479L678 470L691 475L682 488Z"
+            }
+          ]
+        },
+        "chest": {
+          "path": "M544 401L556 364L589 351L599 332L638 355L658 385L658 438L629 473L627 502L541 480L558 435Z"
+        },
+        "throat": {
+          "path": "M586 325L634 328L629 375L624 385L595 351Z"
+        },
+        "lapel": {
+          "path": "M575 354L592 340L613 352L623 378L629 350L648 371L650 425L626 453L591 415Z"
+        },
+        "farGuard": {
+          "path": "M629 355L656 359L691 413L669 424L642 404L638 380Z"
+        },
+        "flap": {
+          "path": "M576 480L630 465L657 556L650 564L717 600L712 645L674 622L622 584L584 559Z"
+        },
+        "thigh": {
+          "path": "M523 528L567 509L591 531Q611 556 623 594L619 610L584 623L551 579L535 552Z",
+          "paint": [
+            {
+              "under": false,
+              "colors": [
+                "#97584a",
+                "#cf907f",
+                "#f3b7a5",
+                "#f6c3ae"
+              ],
+              "from": [572,602],
+              "to": [606,583],
+              "path": "M582 587Q585 574 609 596L616 592L615 614Q607 622 584 623L566 595L561 584L579 605L585 610Z",
+              "permit": "M582 587Q585 574 609 596L616 592L615 614Q607 622 584 623L566 595L561 584L579 605L585 610Z"
+            }
+          ]
+        },
+        "sole": {
+          "path": "M551 697L572 691L600 697L612 721L636 735L636 752L543 752Z",
+          "paint": [
+            {
+              "under": false,
+              "colors": [
+                "#0b0807",
+                "#342320",
+                "#080809"
+              ],
+              "from": [563,703],
+              "to": [594,705],
+              "path": "M560 707L572 694L593 699L596 710L573 720Z",
+              "permit": "M560 707L572 694L593 699L596 710L573 720Z"
+            }
+          ]
+        },
+        "boot": {
+          "path": "M582 583Q594 578 607 595L619 586L631 585Q635 609 621 640L604 691L602 716L592 711L574 721L555 708L567 679L567 642L569 617L585 610Z"
+        },
+        "skirt": {
+          "path": "M489 515L527 481L547 463L560 444Q603 460 640 460L634 511L612 546L578 528Q557 557 504 545L493 534Z",
+          "paint": [
+            {
+              "under": false,
+              "colors": [
+                "#0c0a0a",
+                "#33201c",
+                "#0e0b0b"
+              ],
+              "from": [502,492],
+              "to": [511,520],
+              "path": "M494 494Q507 480 521 488L537 501Q531 513 502 521L493 517Z",
+              "permit": "M494 494Q507 480 521 488L537 501Q531 513 502 521L493 517Z"
+            }
+          ]
+        },
+        "sleeve": {
+          "path": "M458 437L505 400L539 376L565 378L571 408L555 430L544 464L486 465Z",
+          "paint": [
+            {
+              "under": false,
+              "colors": [
+                "#080709",
+                "#151519",
+                "#201c1d"
+              ],
+              "from": [526,401],
+              "to": [535,421],
+              "path": "M504 409L545 383L568 393L554 406L540 423Z",
+              "permit": "M504 409L545 383L568 393L554 406L540 423Z"
+            }
+          ]
+        },
+        "guard": {
+          "path": "M486 402L502 392L528 341L562 333L584 362Q583 394 554 411L538 422L503 417Z"
+        },
+        "cuff": {
+          "path": "M489 453Q503 429 530 448L525 490L493 499Z"
+        },
+        "palm": {
+          "path": "M494 492Q503 481 522 487L540 501Q539 515 504 522L494 520Z"
+        },
+        "grip": {
+          "path": "M661 492Q668 468 683 473L701 488L685 517L664 504Z"
+        },
+        "blade": {
+          "path": "M669 510L682 481L707 475L717 449L772 454L777 473L871 483L956 644L954 700L836 679L690 572L662 538Z"
+        },
+        "head": {
+          "path": "M568 147L632 142L745 150L751 371L670 393L668 360L641 357Q626 353 597 338L585 333L580 353L529 335L515 295L514 209Z"
+        }
+      }
+    },
+    "14": {
+      "file": "stage0/F14.png",
+      "points": {
+        "belt": [620,480],
+        "chest": [605,421],
+        "mount": [566,395],
+        "farMount": [640,398],
+        "elbow": [534,451],
+        "wrist": [556,476],
+        "palm": [576,488],
+        "farElbow": [646,447],
+        "farWrist": [657,478],
+        "grip": [670,489],
+        "tip": [936,671],
+        "hip": [552,542],
+        "mouth": [568,605],
+        "ankle": [513,701],
+        "toe": [562,704],
+        "hipB": [599,533],
+        "mouthB": [650,598],
+        "ankleB": [580,654],
+        "toeB": [593,709],
+        "tie": [580,154],
+        "curl": [306,514],
+        "chin": [649,354],
+        "jaw": [608,336],
+        "nape": [610,351],
+        "tail": [379,619],
+        "tab": [685,627],
+        "horn": [554,348],
+        "lip": [552,597],
+        "rim": [586,612]
+      },
+      "cuts": {
+        "flap": {
+          "label": "前摆翻面",
+          "path": "M564 493L616 476L631 514Q658 580 707 617L675 651L645 618L605 582L580 545Z"
+        },
+        "palm": {
+          "label": "手背翻面",
+          "path": "M552 483Q559 462 582 468L603 482Q598 501 574 510L551 494Z"
+        },
+        "train": {
+          "label": "后摆",
+          "path": "M352 571L393 532Q466 549 497 511L519 507L530 535L534 595L471 641L435 611L373 647Z"
+        },
+        "boot": {
+          "label": "近膝回收",
+          "path": "M523 590L536 600L542 607L544 619Q549 620 550 597Q554 593 569 602L577 610L589 606L589 629L575 649L553 681L540 696L538 713L491 705L496 653Z",
+          "landmarks": {
+            "kneeA": [558,625]
+          }
+        },
+        "liner": {
+          "label": "跨步时露出的后摆里侧",
+          "path": "M557 514L584 510Q594 552 615 581L590 604L581 614L562 575Z",
+          "type": "S",
+          "from": "hip",
+          "to": "mouth"
+        },
+        "thigh": {
+          "label": "近腿回收",
+          "path": "M522 537L547 524L581 540L586 547L584 610L564 628L541 624L524 579Z",
+          "under": ["liner"]
+        },
+        "rearBoot": {
+          "label": "远靴内侧",
+          "path": "M561 643L584 608L613 574L651 582L669 604L656 628Q616 636 594 660L580 665Z",
+          "paint": [
+            {
+              "under": false,
+              "colors": [
+                "#0b0605",
+                "#1c0f0a",
+                "#110809"
+              ],
+              "from": [631,597],
+              "to": [641,625],
+              "path": "M604 576L642 577L672 612L653 626L627 606Z",
+              "permit": "M604 576L642 577L672 612L653 626L627 606Z"
+            }
+          ]
+        },
+        "rearThigh": {
+          "label": "远腿离地",
+          "path": "M593 518L629 513Q666 538 679 589L654 611L632 599L599 562Z",
+          "paint": [
+            {
+              "under": false,
+              "colors": [
+                "#542219",
+                "#9c5640",
+                "#efab91"
+              ],
+              "from": [610,534],
+              "to": [660,583],
+              "path": "M588 519L624 519L655 581L658 609L613 578Z",
+              "permit": "M588 519L624 519L655 581L658 609L613 578Z"
+            }
+          ]
+        },
+        "sole": {
+          "label": "近靴踏地",
+          "path": "M492 685L527 683L546 694L541 714L563 729L568 750L482 750Z"
+        },
+        "rearSole": {
+          "label": "远足内收",
+          "path": "M550 666L564 646L584 637L606 646L599 668L606 714L554 720L548 682Z"
+        }
+      }
+    }
+  }
+}

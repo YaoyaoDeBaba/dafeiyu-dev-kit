@@ -19,6 +19,7 @@
 import path from 'node:path'
 import { startSprite, type SpriteHandle } from './sprite/start.js'
 import { startT0143 } from './sprite-t0143/start.js'
+import { startJycMotion } from './jyc-motion/start.js'
 
 interface LooseContext {
   get?: (name: string, strict?: boolean) => unknown
@@ -66,8 +67,18 @@ export function apply(ctx: LooseContext): void {
     log('自动序列帧工具未挂载', { message: String(error).slice(0, 200) })
   }
 
+  // Agent-only skeletal animation tools; no UI, no global skill install, no prompt section.
+  let motion: ReturnType<typeof startJycMotion> | undefined
+  try {
+    motion = startJycMotion(ctx, { dshHome: resolveDshHome(), log })
+    log('骨骼动画工具接线', motion.probe)
+  } catch (error) {
+    log('骨骼动画工具未挂载', { message: String(error).slice(0, 200) })
+  }
+
   const stop = (): void => {
     try { pipeline?.stop() } catch { /* 不阻塞原工具停机 */ }
+    try { motion?.stop() } catch { /* 不阻塞原工具停机 */ }
     try {
       handle?.stop()
     } catch {

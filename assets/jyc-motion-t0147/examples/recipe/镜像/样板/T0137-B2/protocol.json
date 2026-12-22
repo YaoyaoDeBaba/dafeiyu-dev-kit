@@ -1,0 +1,31 @@
+{
+  "stage": "T-0137 B2",
+  "start": 38,
+  "end": 56,
+  "knownRanges": [
+    [
+      0,
+      18
+    ],
+    [
+      19,
+      37
+    ]
+  ],
+  "purpose": "timing-known; pose and color withheld; no promotion",
+  "options": {
+    "budget": 10,
+    "manual": []
+  },
+  "minimumKeys": 8,
+  "source": "input/run_loop.mp4",
+  "geometryPrior": "validation/combined-marks.json, F0-18 curvature only",
+  "split": "The locked, offline event pass may inspect all 19 raw frames only to choose donors, holds, quantized scalar phase and contact flags. Write allocation before exporting the controls. Other images and reference labels withheld until production lock. Separate replays from motion.",
+  "validation": "tools/edge.mjs + T0137-B2/audit.mjs; per-frame criteria in rules.json and unchanged src/metric.js + T0137-A/tracking.json. Any missed probe/core, flicker, missing footfall, invalid geometry, frame error or manual veto blocks acceptance.",
+  "stop": "Stop on insufficient keys, missing full stride, no true tween, failed gates, changed hashes, manual share >20% or high rescue. No key/parameter changes after reveal. An increase to 12-16 poses is a separate decision, not this trial.",
+  "execution": {
+    "author": "high after handoff",
+    "verify": "medium after author freeze",
+    "manualInbetweens": 0
+  }
+}

@@ -1,0 +1,613 @@
+{
+  "a": "run",
+  "b": "r2",
+  "frames": 19,
+  "matched": 19,
+  "matte": {
+    "frames": 19,
+    "matched": 19,
+    "maxChannelDiff": 0,
+    "maxAlphaDiff": 0,
+    "differentPixels": 0
+  },
+  "stage": {
+    "frames": 0,
+    "matched": 0,
+    "maxChannelDiff": 0,
+    "maxAlphaDiff": 0,
+    "differentPixels": 0
+  },
+  "checks": [
+    {
+      "name": "render/F57.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F58.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F59.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F60.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F61.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F62.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F63.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F64.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F65.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F66.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F67.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F68.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F69.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F70.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F71.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F72.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F73.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F74.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    },
+    {
+      "name": "render/F75.png",
+      "bytesEqual": true,
+      "rgba": true,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0
+    }
+  ],
+  "assets": [
+    {
+      "name": "compare.mp4",
+      "exact": false,
+      "sha8": "B845BD6D"
+    },
+    {
+      "name": "compare.png",
+      "exact": false,
+      "sha8": "33DF2715"
+    },
+    {
+      "name": "cycle.mp4",
+      "exact": false,
+      "sha8": "AB11E234"
+    },
+    {
+      "name": "detail.png",
+      "exact": true,
+      "sha8": "4F2A27E4"
+    },
+    {
+      "name": "index.html",
+      "exact": true,
+      "sha8": "A2A3EF7C"
+    },
+    {
+      "name": "rig/atlas/F57.png",
+      "exact": true,
+      "sha8": "0739C2FF"
+    },
+    {
+      "name": "rig/atlas/F58.png",
+      "exact": true,
+      "sha8": "F44DE734"
+    },
+    {
+      "name": "rig/atlas/F60.png",
+      "exact": true,
+      "sha8": "32141E3F"
+    },
+    {
+      "name": "rig/atlas/F61.png",
+      "exact": true,
+      "sha8": "7B921958"
+    },
+    {
+      "name": "rig/atlas/F62.png",
+      "exact": true,
+      "sha8": "0381BFF8"
+    },
+    {
+      "name": "rig/atlas/F64.png",
+      "exact": true,
+      "sha8": "1F2BF558"
+    },
+    {
+      "name": "rig/atlas/F65.png",
+      "exact": true,
+      "sha8": "944C444E"
+    },
+    {
+      "name": "rig/atlas/F66.png",
+      "exact": true,
+      "sha8": "48CBDEDC"
+    },
+    {
+      "name": "rig/atlas/F67.png",
+      "exact": true,
+      "sha8": "6E8D4F5A"
+    },
+    {
+      "name": "rig/atlas/F68.png",
+      "exact": true,
+      "sha8": "FB91510C"
+    },
+    {
+      "name": "rig/atlas/F69.png",
+      "exact": true,
+      "sha8": "F9BAC349"
+    },
+    {
+      "name": "rig/atlas/F70.png",
+      "exact": true,
+      "sha8": "9EC69A56"
+    },
+    {
+      "name": "rig/atlas/F72.png",
+      "exact": true,
+      "sha8": "562CED82"
+    },
+    {
+      "name": "rig/atlas/F73.png",
+      "exact": true,
+      "sha8": "DED8684B"
+    },
+    {
+      "name": "rig/atlas/F74.png",
+      "exact": true,
+      "sha8": "79570908"
+    },
+    {
+      "name": "rig/compare.json",
+      "exact": true,
+      "sha8": "0B45AEB7"
+    },
+    {
+      "name": "rig/jyc-run.json",
+      "exact": true,
+      "sha8": "51C281BC"
+    },
+    {
+      "name": "rig/player.js",
+      "exact": true,
+      "sha8": "D4247EBD"
+    },
+    {
+      "name": "rig/reference/F57.jpg",
+      "exact": true,
+      "sha8": "F9C17C34"
+    },
+    {
+      "name": "rig/reference/F58.jpg",
+      "exact": true,
+      "sha8": "FC92ACCF"
+    },
+    {
+      "name": "rig/reference/F59.jpg",
+      "exact": true,
+      "sha8": "FC590CC0"
+    },
+    {
+      "name": "rig/reference/F60.jpg",
+      "exact": true,
+      "sha8": "D437D424"
+    },
+    {
+      "name": "rig/reference/F61.jpg",
+      "exact": true,
+      "sha8": "338083A0"
+    },
+    {
+      "name": "rig/reference/F62.jpg",
+      "exact": true,
+      "sha8": "608BA4C6"
+    },
+    {
+      "name": "rig/reference/F63.jpg",
+      "exact": true,
+      "sha8": "8EE777B9"
+    },
+    {
+      "name": "rig/reference/F64.jpg",
+      "exact": true,
+      "sha8": "BBCAECD0"
+    },
+    {
+      "name": "rig/reference/F65.jpg",
+      "exact": true,
+      "sha8": "2BB3E87B"
+    },
+    {
+      "name": "rig/reference/F66.jpg",
+      "exact": true,
+      "sha8": "03D70D29"
+    },
+    {
+      "name": "rig/reference/F67.jpg",
+      "exact": true,
+      "sha8": "77595F1E"
+    },
+    {
+      "name": "rig/reference/F68.jpg",
+      "exact": true,
+      "sha8": "124DAB24"
+    },
+    {
+      "name": "rig/reference/F69.jpg",
+      "exact": true,
+      "sha8": "8F747AEC"
+    },
+    {
+      "name": "rig/reference/F70.jpg",
+      "exact": true,
+      "sha8": "D2E8BD2E"
+    },
+    {
+      "name": "rig/reference/F71.jpg",
+      "exact": true,
+      "sha8": "904CA2FB"
+    },
+    {
+      "name": "rig/reference/F72.jpg",
+      "exact": true,
+      "sha8": "6C0D9240"
+    },
+    {
+      "name": "rig/reference/F73.jpg",
+      "exact": true,
+      "sha8": "E285054D"
+    },
+    {
+      "name": "rig/reference/F74.jpg",
+      "exact": true,
+      "sha8": "987EB6EA"
+    },
+    {
+      "name": "rig/stats.json",
+      "exact": true,
+      "sha8": "3BC03497"
+    },
+    {
+      "name": "run.mp4",
+      "exact": false,
+      "sha8": "C8DEF16B"
+    },
+    {
+      "name": "seam.png",
+      "exact": true,
+      "sha8": "7D304755"
+    }
+  ],
+  "drift": [
+    {
+      "name": "compare.mp4",
+      "exact": false,
+      "sha8": "B845BD6D"
+    },
+    {
+      "name": "compare.png",
+      "exact": false,
+      "sha8": "33DF2715"
+    },
+    {
+      "name": "cycle.mp4",
+      "exact": false,
+      "sha8": "AB11E234"
+    },
+    {
+      "name": "run.mp4",
+      "exact": false,
+      "sha8": "C8DEF16B"
+    }
+  ],
+  "baseline": {
+    "active": {
+      "range": [
+        57,
+        74
+      ],
+      "fps": 24,
+      "duration": 0.75,
+      "frames": 18,
+      "poses": [
+        57,
+        58,
+        60,
+        61,
+        62,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72,
+        73,
+        74
+      ],
+      "holds": [
+        [
+          58,
+          59,
+          0
+        ],
+        [
+          62,
+          63,
+          0
+        ],
+        [
+          70,
+          71,
+          0
+        ]
+      ],
+      "slots": 26,
+      "layers": 390,
+      "bindPoints": 33,
+      "textureBytes": 8662423,
+      "rgbaPagesMiB": 40.81,
+      "minBody": 0.9609,
+      "minHead": 0.9774,
+      "maxNeck": 4,
+      "maxInternalJoint": 0,
+      "maxExtra": 0,
+      "fixedRegions": 144,
+      "fixedLost": [],
+      "lowerLost": 0,
+      "probes": 264,
+      "failedProbes": [],
+      "wholeMaskLossPx": [
+        1347,
+        1959
+      ],
+      "wholeMaskExcessPx": [
+        4002,
+        4786
+      ]
+    },
+    "geom": {
+      "samples": 577,
+      "anchorsMax": 8.198074455012806e-13,
+      "boundaryMax": 0.6511733845084109,
+      "minDet": 0.8060077613660354,
+      "straight": 2.5421149729252077e-13,
+      "failures": [],
+      "contacts": {
+        "pass": true,
+        "maxDelta": 0,
+        "matches": [
+          {
+            "side": "A",
+            "f": 58,
+            "event": "down",
+            "actual": 58,
+            "delta": 0
+          },
+          {
+            "side": "A",
+            "f": 64,
+            "event": "up",
+            "actual": 64,
+            "delta": 0
+          },
+          {
+            "side": "B",
+            "f": 67,
+            "event": "down",
+            "actual": 67,
+            "delta": 0
+          },
+          {
+            "side": "B",
+            "f": 73,
+            "event": "up",
+            "actual": 73,
+            "delta": 0
+          }
+        ],
+        "missing": [],
+        "extra": [],
+        "mismatches": [],
+        "unmeasurable": [],
+        "unlabelled": [],
+        "events": [
+          {
+            "f": 57,
+            "contact": "-"
+          },
+          {
+            "f": 57.75,
+            "contact": "A"
+          },
+          {
+            "f": 63.75,
+            "contact": "-"
+          },
+          {
+            "f": 66.75,
+            "contact": "B"
+          },
+          {
+            "f": 72.75,
+            "contact": "-"
+          }
+        ],
+        "unexplained": [],
+        "flicker": []
+      }
+    },
+    "seam": {
+      "actual75MatchesStart": true,
+      "from74to57maxTravel": 3.6055512754639896,
+      "reference75": {
+        "f": 75,
+        "control": true,
+        "body": 0.939,
+        "head": 0.9638,
+        "joint": 3.6056,
+        "neck": 2,
+        "extra": 3.6056,
+        "pass": true
+      },
+      "lower": {
+        "f": 75,
+        "total": 402,
+        "maxLost": 175,
+        "box": [
+          366,
+          470,
+          404,
+          503
+        ],
+        "enclosed": 0,
+        "exterior": 402
+      },
+      "failedFixedRegions": [
+        {
+          "zone": "soleA",
+          "pixels": 3
+        },
+        {
+          "zone": "bootA",
+          "pixels": 62
+        },
+        {
+          "zone": "bootB",
+          "pixels": 15
+        },
+        {
+          "zone": "rear",
+          "pixels": 3
+        },
+        {
+          "zone": "front",
+          "pixels": 130
+        },
+        {
+          "zone": "cross",
+          "pixels": 53
+        }
+      ],
+      "probes": []
+    }
+  },
+  "allImagesExact": false,
+  "actorAndPlayerExact": true
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f6f4ed">
+<title>姜月初 · 跑步循环</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#182c2b;--gray:#687974;--red:#b8422b;--line:#dcded5;--paper:#faf9f4}
+html,body{margin:0;background:#f1efe8;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+button,input{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{appearance:none;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;border-radius:9px;transition:background .14s,color .14s;min-height:40px}
+button:focus-visible,input:focus-visible{outline:2px solid #b8422b;outline-offset:3px}
+button:active{transform:scale(.97)}
+button svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{width:min(100% - 48px,1060px);margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;gap:18px}
+header,.brand,.tools,.bar,.time,.playback,.speed,.meta{display:flex;align-items:center}
+header,.bar,.time,.meta{justify-content:space-between}
+header{gap:12px}
+.brand{gap:15px}.seal{display:block;width:38px;height:42px}
+.title{display:flex;align-items:baseline;gap:18px}
+h1{margin:0;font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;font-size:34px;font-weight:600;letter-spacing:.06em;line-height:1.25}
+.subtitle{color:#53645f;font-size:15px;letter-spacing:.12em;font-weight:500}
+.tools{gap:5px;font-size:14px;font-weight:500}
+.tools button{padding:0 13px}.tools button[aria-pressed=true]{background:var(--ink);color:#fffdf4}
+@media(hover:hover){button:not(.primary):not([aria-pressed=true]):hover{background:#e3e6de}.tools button[aria-pressed=true]:hover{background:#244440}}
+.viewer{box-shadow:0 16px 42px #34494310,0 2px 7px #34494308;background:var(--paper);border:1px solid #32483b1c;overflow:hidden;border-radius:20px}
+.stage{display:flex;position:relative;background:#dee4db;gap:1px;height:clamp(340px,calc(100svh - 296px),705px);overflow:hidden}
+.pane{position:relative;min-width:0;min-height:0;flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f5f2e9}
+.pane canvas{position:absolute;height:100%;width:100%;object-fit:contain}
+#back{object-fit:fill}#ink{z-index:1}
+#left{display:none;background:#75a660}.compare #left{display:flex}.compare .caption{display:flex}
+#right.clean{background-color:#e3e7e2;background-image:conic-gradient(#cbd2cd 25%,transparent 0 50%,#cbd2cd 0 75%,transparent 0);background-size:26px 26px}
+.clean #back{display:none}
+.caption,.mark{position:absolute;z-index:2;top:15px;padding:5px 11px;font:500 13px/1.4 -apple-system,"Microsoft YaHei",sans-serif;letter-spacing:.09em;border-radius:6px}
+.caption{display:none;background:#162722b8;color:#fff;left:15px}.mark{right:13px;color:#445955;background:#fffdf4b5;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+#loadnote{position:absolute;inset:0;display:grid;place-items:center;z-index:4;color:#314d48;font-size:14px;letter-spacing:2px;background:var(--paper)}
+#loadnote[hidden]{display:none}
+.controls{padding:17px 25px 18px}
+.time,.meta{font-size:13px;line-height:20px;font-variant-numeric:tabular-nums}
+.time span:first-child{font-weight:600}.time span:last-child,.meta{color:var(--gray)}.meta{padding:0 5px;letter-spacing:.02em}
+.track{display:block;position:relative;height:27px;margin:1px 8px 8px;touch-action:none}
+#ticks{display:flex;justify-content:space-between;position:absolute;left:0;right:0;top:12px;background:linear-gradient(to right,var(--red) var(--progress,0%),var(--line) var(--progress,0%));height:4px;border-radius:2px}
+#ticks b{width:2px;height:4px;background:var(--paper)}#ticks b:first-child,#ticks b:last-child{visibility:hidden}
+#seek{position:absolute;inset:0 -8px;width:calc(100% + 16px);height:27px;appearance:none;margin:0;background:transparent;touch-action:none}
+#seek::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid var(--paper);box-shadow:0 0 0 1px #b8422b38}
+#seek::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid var(--paper)}
+.playback{gap:9px}.playback button{width:44px;height:44px;padding:0}.playback .primary{border-radius:50%;width:48px;height:48px;background:var(--red);color:white}
+.playback .primary svg{width:23px;height:23px;stroke-width:2.5}
+.speed{background:#efeee8;border-radius:10px;padding:3px;font-size:14px;font-variant-numeric:tabular-nums;font-weight:500}
+.speed button{min-height:35px;min-width:63px;color:#53635e}
+.speed button[aria-pressed=true]{color:var(--ink);background:#fff;box-shadow:0 1px 4px #092b2515;border-radius:8px}
+#play[data-paused="false"] .go,#play[data-paused="true"] .pause{display:none}
+@media(max-width:740px){
+main{width:100%;padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));gap:13px;justify-content:center}
+header{padding:2px 3px 0;flex-direction:column;align-items:stretch;gap:12px}.brand{gap:10px}.title{gap:11px}h1{font-size:29px}.subtitle{font-size:14px}.seal{width:32px;height:35px}.tools{padding:3px;background:#e7e7df;border-radius:11px;gap:3px;font-size:13px}.tools button{flex:1;min-height:37px;padding:0 5px}
+.viewer{border-radius:15px}.stage{height:clamp(300px,calc(100svh - 320px),110vw)}.stage.compare{height:clamp(365px,calc(100svh - 310px),162vw);flex-direction:column}
+.controls{padding:13px 14px}.playback{gap:3px}.playback button{width:35px;height:40px}.playback .primary{width:44px;height:44px}.speed button{min-width:47px;font-size:13px;padding:0 7px}.meta,.time{font-size:12px}
+.mark,.caption{font-size:11px;padding:3px 6px;top:8px}.mark{right:8px}.caption{left:8px}
+}
+@media(max-height:520px)and (orientation:landscape){main{width:98%;display:grid;grid-template-columns:1fr 232px;grid-template-rows:auto auto;align-content:center;gap:10px;padding:9px 6px;min-height:100svh} .viewer{display:contents} .stage,.stage.compare{grid-column:1;grid-row:1/3;height:calc(100svh - 24px);flex-direction:row;border-radius:14px}header{flex-direction:column;align-self:end;gap:8px}.controls{padding:10px 5px;align-self:start}.tools{font-size:12px}.tools button{padding:4px;gap:3px}.tools button svg{width:14px}.speed button{min-width:39px;font-size:12px;padding:3px}.playback{gap:1px}.playback button{width:28px}.playback .primary{width:34px;height:34px;min-height:34px}.meta{display:none}.time{font-size:11px}.seal{width:29px}.title{gap:6px}h1{font-size:23px}}
+</style></head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg class="seal" viewBox="0 0 40 44" aria-hidden="true"><rect x="1" y="1" width="38" height="42" rx="6" fill="#b8422b"/><path fill="#fffae8" d="M7 33C18 32 23 28 28 17C31 28 20 39 7 33M7 29C14 25 20 16 22 6L28 10C23 21 15 28 7 29M10 23L9 18L17 12Z"/><circle cx="31" cy="32" r="2" fill="#fffae8"/></svg>
+ <div class="title"><h1>姜月初</h1><span class="subtitle">跑步循环</span></div></div>
+ <div class="tools" role="group" aria-label="查看选项">
+ <button id="compare" aria-pressed="false" title="同步原片（C）"><svg viewBox="0 0 24 24"><path d="M10 5H4v14h6m4 0h6V5h-6M12 2v20"/></svg>原片对照</button>
+ <button id="bone" aria-pressed="false" title="显示骨架（B）"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.6"/><circle cx="12" cy="6" r="2.6"/><circle cx="19" cy="14" r="2.6"/><path d="m6.4 15.7 4.3-7.3m3-0.5 3.6 4.2"/></svg>骨架</button>
+ <button id="alpha" aria-pressed="false" title="透明底（T）"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18M3 12h18"/><path fill="currentColor" stroke="none" d="M4 4h8v8H4zm8 8h8v8h-8z"/></svg>透明底</button>
+ </div>
+</header>
+<section class="viewer" aria-label="动作预览">
+<div class="stage" id="stage">
+ <div class="pane" id="left"><canvas id="reference" width="800" height="692" aria-label="原片"></canvas><span class="caption">原片</span></div>
+ <div class="pane" id="right"><canvas id="back"></canvas><canvas id="ink" width="800" height="692" aria-label="骨骼动画"></canvas><span class="caption">骨骼动画</span><span class="mark" id="mark"></span></div>
+ <div id="loadnote" role="status">正在装配角色…</div>
+</div>
+<div class="controls">
+ <div class="time"><span id="count"></span><span>0.75 秒 &nbsp;·&nbsp; 24 fps</span></div>
+ <label class="track"><span id="ticks"></span><input id="seek" aria-label="选择帧" type="range" min="0" max="17" value="0" step="1"></label>
+ <div class="bar">
+ <div class="playback">
+ <button id="prev" aria-label="上一帧" title="上一帧（←）"><svg viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7Z"/></svg></button>
+ <button id="play" class="primary" data-paused="false" aria-label="暂停" title="播放或暂停（空格）"><svg viewBox="0 0 24 24" class="pause"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" stroke="none" fill="currentColor"/></svg></button>
+ <button id="next" aria-label="下一帧" title="下一帧（→）"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+ </div>
+ <div class="speed" role="group" aria-label="播放速度"><button data-rate="0.25" aria-pressed="false">¼×</button><button data-rate="0.5" aria-pressed="false">½×</button><button data-rate="1" aria-pressed="true">1×</button></div>
+ </div>
+</div>
+</section>
+<div class="meta"><span>左右步 · 单循环</span><span>原片 F57 – F74</span></div>
+</main>
+<script id="bundle" type="application/json">__DATA__</script>
+<script>
+__ENGINE__
+__STAGE__
+__CONTROLLER__
+</script>
+</body></html>

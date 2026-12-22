@@ -1,0 +1,1 @@
+{"sum":{"regionLoss":0,"byMatte":0,"afterMatte":0,"platePixelLoss":0,"platePixelAdded":0,"opaqueChanged":0,"alphaChanged":0,"alphaMax":0,"opaqueN":64656},"seam":{"from":5,"to":0,"union":11316,"maskFlip":0,"mae":0},"max":{"from":1,"to":2,"union":11358,"maskFlip":0.003169572107765452,"mae":0.5756491925877593}}

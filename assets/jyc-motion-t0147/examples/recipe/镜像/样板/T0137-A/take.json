@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "id": "D4-regression",
+  "fps": 24,
+  "keys": [
+    {
+      "at": 11,
+      "pose": "11",
+      "bend": {
+        "hair": 10.6
+      },
+      "next": {
+        "primary": "right",
+        "curve": "linear",
+        "lead": {
+          "mouth": 1.4,
+          "direction": 1.4,
+          "toeB": 0.18,
+          "ankleB": 0,
+          "mouthB": 0,
+          "curl": 1.24,
+          "tail": 1.24,
+          "mount": 1.24,
+          "nape": 1.24,
+          "chin": 1.24,
+          "jaw": 1.24,
+          "tie": 1.24
+        },
+        "arc": [
+          {
+            "joint": "ankle",
+            "axis": ["ankle","toe"],
+            "ref": "rest",
+            "offset": [0,0.042],
+            "phase": "before"
+          },
+          {
+            "joint": "mouthB",
+            "axis": ["hipB","mouthB"],
+            "ref": "left",
+            "offset": [0.52,1],
+            "scale": 0.108,
+            "phase": "after"
+          }
+        ],
+        "roll": [
+          {
+            "origin": "ankle",
+            "tip": "toe",
+            "length": 49,
+            "power": 1.34
+          }
+        ],
+        "duration": 0.5,
+        "transition": {
+          "skirt": {
+            "duration": 0.14285714285714285
+          },
+          "sole": {
+            "duration": 0.5263157894736842,
+            "align": "alt"
+          },
+          "rearSole": {
+            "duration": 0.5263157894736842,
+            "align": "alt"
+          },
+          "palm": {
+            "step": 0.285
+          }
+        }
+      }
+    },
+    {
+      "at": 13,
+      "pose": "13",
+      "bend": {
+        "hair": 0
+      },
+      "next": {
+        "primary": "left",
+        "curve": "smooth",
+        "roll": [
+          {
+            "origin": "ankle",
+            "tip": "toe",
+            "length": 49
+          }
+        ],
+        "transition": {
+          "skirt": {
+            "duration": 0.2857142857142857
+          },
+          "palm": {
+            "step": 0.57
+          }
+        }
+      }
+    },
+    {
+      "at": 14,
+      "pose": "14",
+      "views": {
+        "skirt": "11"
+      },
+      "bend": {
+        "hair": -6.5
+      }
+    }
+  ]
+}

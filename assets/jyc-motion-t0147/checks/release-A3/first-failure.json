@@ -1,0 +1,29 @@
+{
+  "status": "superseded",
+  "condition": "WebP HTML byte identity between production and reissue",
+  "reason": "Object field order differed; payloads were equivalent. The renderer now fixes the bundle field order.",
+  "replacement": "checks/release-A3-final/doctor.json",
+  "rows": [
+    {
+      "codec": "png",
+      "exported": "6536B8D8",
+      "reissued": "6536B8D8",
+      "byteMatch": true,
+      "parsedEqual": true
+    },
+    {
+      "codec": "plain",
+      "exported": "9BF1DAA0",
+      "reissued": "C16EA8FC",
+      "byteMatch": false,
+      "parsedEqual": true
+    },
+    {
+      "codec": "shared",
+      "exported": "24BFFE38",
+      "reissued": "5C6D1451",
+      "byteMatch": false,
+      "parsedEqual": true
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "action": "fixture",
+  "gate": true,
+  "notes": [
+    "5x5 source core, unchanged raw gate. Overlapping ROIs counted.",
+    "byMatte includes floor shadows, spill rejection and possible actual extraction losses.",
+    "afterMatte also includes intentional pose holds. RGB checked only for opaque matte pixels.",
+    "Frame indices are local. Separate end check stays in report.json."
+  ],
+  "sum": {
+    "regionLoss": 0,
+    "byMatte": 0,
+    "afterMatte": 0,
+    "platePixelLoss": 0,
+    "platePixelAdded": 0,
+    "opaqueChanged": 0,
+    "alphaChanged": 0,
+    "alphaMax": 0,
+    "opaqueN": 64656
+  },
+  "byRegion": {},
+  "seam": {
+    "from": 5,
+    "to": 0,
+    "union": 11316,
+    "maskFlip": 0,
+    "mae": 0
+  },
+  "largestMAE": {
+    "from": 1,
+    "to": 2,
+    "union": 11358,
+    "maskFlip": 0.003169572107765452,
+    "mae": 0.5756491925877593
+  },
+  "largestChange": {
+    "from": 1,
+    "to": 2,
+    "union": 11358,
+    "maskFlip": 0.003169572107765452,
+    "mae": 0.5756491925877593
+  },
+  "rows": [
+    {
+      "f": 0,
+      "source": 0,
+      "authored": true,
+      "regionLoss": 0,
+      "byMatte": 0,
+      "afterMatte": 0,
+      "platePixelLoss": 0,
+      "platePixelAdded": 0,
+      "opaqueChanged": 0,
+      "alphaChanged": 0,
+      "alphaMax": 0,
+      "opaqueN": 10764
+    },
+    {
+      "f": 1,
+      "source": 1,
+      "authored": false,
+      "regionLoss": 0,
+      "byMatte": 0,
+      "afterMatte": 0,
+      "platePixelLoss": 0,
+      "platePixelAdded": 0,
+      "opaqueChanged": 0,
+      "alphaChanged": 0,
+      "alphaMax": 0,
+      "opaqueN": 10764
+    },
+    {
+      "f": 2,
+      "source": 2,
+      "authored": true,
+      "regionLoss": 0,
+      "byMatte": 0,
+      "afterMatte": 0,
+      "platePixelLoss": 0,
+      "platePixelAdded": 0,
+      "opaqueChanged": 0,
+      "alphaChanged": 0,
+      "alphaMax": 0,
+      "opaqueN": 10800
+    },
+    {
+      "f": 3,
+      "source": 3,
+      "authored": false,
+      "regionLoss": 0,
+      "byMatte": 0,
+      "afterMatte": 0,
+      "platePixelLoss": 0,
+      "platePixelAdded": 0,
+      "opaqueChanged": 0,
+      "alphaChanged": 0,
+      "alphaMax": 0,
+      "opaqueN": 10800
+    },
+    {
+      "f": 4,
+      "source": 4,
+      "authored": true,
+      "regionLoss": 0,
+      "byMatte": 0,
+      "afterMatte": 0,
+      "platePixelLoss": 0,
+      "platePixelAdded": 0,
+      "opaqueChanged": 0,
+      "alphaChanged": 0,
+      "alphaMax": 0,
+      "opaqueN": 10764
+    },
+    {
+      "f": 5,
+      "source": 5,
+      "authored": false,
+      "regionLoss": 0,
+      "byMatte": 0,
+      "afterMatte": 0,
+      "platePixelLoss": 0,
+      "platePixelAdded": 0,
+      "opaqueChanged": 0,
+      "alphaChanged": 0,
+      "alphaMax": 0,
+      "opaqueN": 10764
+    }
+  ],
+  "temporal": [
+    {
+      "from": 0,
+      "to": 1,
+      "union": 11316,
+      "maskFlip": 0,
+      "mae": 0
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "union": 11358,
+      "maskFlip": 0.003169572107765452,
+      "mae": 0.5756491925877593
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "union": 11358,
+      "maskFlip": 0,
+      "mae": 0
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "union": 11358,
+      "maskFlip": 0.003169572107765452,
+      "mae": 0.5756491925877593
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "union": 11316,
+      "maskFlip": 0,
+      "mae": 0
+    },
+    {
+      "from": 5,
+      "to": 0,
+      "union": 11316,
+      "maskFlip": 0,
+      "mae": 0
+    }
+  ]
+}

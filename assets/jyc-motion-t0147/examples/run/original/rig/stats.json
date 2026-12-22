@@ -1,0 +1,24 @@
+{
+  "size": 8662423,
+  "count": 390,
+  "slots": 26,
+  "bindPoints": 33,
+  "donors": 15,
+  "pixels": 10699088,
+  "stats": {
+    "sources": 15,
+    "cuts": 390,
+    "paints": 135,
+    "under": 0,
+    "dustRemoved": 53358,
+    "inkPreserved": 795433,
+    "despilled": 378697,
+    "warm": 91013,
+    "locked": 965644,
+    "ink": 62591,
+    "skin": 51194,
+    "gold": 26667,
+    "blockedByPermit": 24983,
+    "blockedByMaterial": 0
+  }
+}

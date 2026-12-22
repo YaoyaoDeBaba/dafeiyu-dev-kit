@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "regions": {
+    "heel": ["rearSole"],
+    "shaft": ["rearBoot"],
+    "lining": ["waistB", "rearThigh", "thigh"],
+    "ponytail": ["hair"],
+    "face": ["head"],
+    "collar": ["throat", "lapel"],
+    "nearArm": ["guard", "sleeve", "cuff", "palm"],
+    "farArm": ["farGuard", "farSleeve", "farCuff", "grip"],
+    "trunk": ["chest", "skirt", "waistA", "waistB"],
+    "backCloth": ["train"],
+    "frontCloth": ["flap"],
+    "legs": ["thigh", "boot", "sole", "rearThigh", "rearBoot", "rearSole"],
+    "weapon": ["pommel", "blade"]
+  },
+  "paddingPx": 6,
+  "alpha": 128,
+  "maxGreenExcess": 6,
+  "coreInsetPx": 2,
+  "socketTolerancePx": 0.1,
+  "stepsPerFrame": 32,
+  "review": {
+    "blockPx": 16,
+    "areaFraction": 0.08,
+    "centroidPx": 2,
+    "accelerationPx": 1
+  },
+  "top": 5
+}

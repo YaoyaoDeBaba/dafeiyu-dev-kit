@@ -1,0 +1,116 @@
+{
+  "started": "2026-12-22T09:47:42.364Z",
+  "version": "1.0.0",
+  "commands": {
+    "node": "v24.14.1",
+    "python": "C:\\Users\\htsd\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe 3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)] 13.0.0 2.4.4",
+    "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+    "edge": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+  },
+  "inputs": {
+    "checked": 271,
+    "errors": []
+  },
+  "skill": {
+    "external": "Skill is valid!",
+    "links": [
+      [
+        "SKILL.md",
+        "references/commands.md"
+      ],
+      [
+        "SKILL.md",
+        "references/cases.md"
+      ],
+      [
+        "SKILL.md",
+        "references/production.md"
+      ],
+      [
+        "SKILL.md",
+        "references/measurement.md"
+      ],
+      [
+        "references/cases.md",
+        "../SKILL.md"
+      ],
+      [
+        "references/commands.md",
+        "production.md"
+      ],
+      [
+        "references/production.md",
+        "measurement.md"
+      ]
+    ]
+  },
+  "negative": {
+    "io": [
+      "missing source",
+      "overwriting existing work",
+      "outside output",
+      "parent directory",
+      "invalid label",
+      "different bytes, same size",
+      "corrupt WebP",
+      "duplicate production writes refused"
+    ],
+    "gates": [
+      "joint",
+      "connection",
+      "connection",
+      "connection",
+      "hand",
+      "probe",
+      "neck",
+      "core",
+      "color",
+      "foot"
+    ]
+  },
+  "tests": [
+    {
+      "label": "codec",
+      "ms": 332,
+      "log": "logs/codec.log"
+    },
+    {
+      "label": "measure",
+      "ms": 326,
+      "log": "logs/measure.log"
+    },
+    {
+      "label": "build",
+      "ms": 11900,
+      "log": "logs/build.log"
+    },
+    {
+      "label": "optimize",
+      "ms": 12566,
+      "log": "logs/optimize.log"
+    },
+    {
+      "label": "restore",
+      "ms": 1018,
+      "log": "logs/restore.log"
+    },
+    {
+      "label": "verify",
+      "ms": 101,
+      "log": "logs/verify.log"
+    }
+  ],
+  "fixture": {
+    "batch": "probe-stage-A",
+    "artGate": true,
+    "samples": 193,
+    "exact": 7,
+    "near": 1,
+    "play": 7,
+    "network": [],
+    "errors": []
+  },
+  "completed": "2026-12-22T09:48:10.824Z",
+  "pass": true
+}

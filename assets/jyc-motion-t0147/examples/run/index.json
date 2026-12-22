@@ -1,0 +1,214 @@
+{
+  "name": "run",
+  "baseline": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop",
+  "status": "user-accepted",
+  "main": "original/index.html",
+  "report": "original/report.json",
+  "frames": [
+    {
+      "path": "render/F57.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F57.png",
+      "bytes": 402096,
+      "sha256": "51260a0822c00c949a549e806e9386effc2be22adfcee7b9552a3e22ca00c73c",
+      "sha8": "51260A08"
+    },
+    {
+      "path": "render/F58.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F58.png",
+      "bytes": 392579,
+      "sha256": "00f90176ea8eead5ece476cb65e8a05ac9a4bf810a488614db44e1eac6cf8619",
+      "sha8": "00F90176"
+    },
+    {
+      "path": "render/F59.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F59.png",
+      "bytes": 392579,
+      "sha256": "00f90176ea8eead5ece476cb65e8a05ac9a4bf810a488614db44e1eac6cf8619",
+      "sha8": "00F90176"
+    },
+    {
+      "path": "render/F60.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F60.png",
+      "bytes": 372441,
+      "sha256": "e4f5891bcb628b819e8666d43dd41056e8e64d89b29823d5cf548a340d2c7860",
+      "sha8": "E4F5891B"
+    },
+    {
+      "path": "render/F61.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F61.png",
+      "bytes": 371620,
+      "sha256": "6be4f12482cf41470ac0573e81f1d910cd0a89ec0710330c18b22fbcfd56c5b1",
+      "sha8": "6BE4F124"
+    },
+    {
+      "path": "render/F62.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F62.png",
+      "bytes": 374904,
+      "sha256": "20511bc02f61577de5317b55c075b1651ac27bb1f087db74eb6f03f55d02e071",
+      "sha8": "20511BC0"
+    },
+    {
+      "path": "render/F63.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F63.png",
+      "bytes": 374904,
+      "sha256": "20511bc02f61577de5317b55c075b1651ac27bb1f087db74eb6f03f55d02e071",
+      "sha8": "20511BC0"
+    },
+    {
+      "path": "render/F64.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F64.png",
+      "bytes": 385208,
+      "sha256": "c54b9688aa206461965c1096e3a0b32cd3080afb79353e6b6991d84a2b145db4",
+      "sha8": "C54B9688"
+    },
+    {
+      "path": "render/F65.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F65.png",
+      "bytes": 386446,
+      "sha256": "126c9e34522dda7405f99685150b9b0c0c32a34099d3169f4e53ba3e634ccedb",
+      "sha8": "126C9E34"
+    },
+    {
+      "path": "render/F66.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F66.png",
+      "bytes": 387724,
+      "sha256": "c1ff7e12490293020476b3fe5eb5b9b4c3676fe42b73f911ffbd89a4eb5dfe00",
+      "sha8": "C1FF7E12"
+    },
+    {
+      "path": "render/F67.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F67.png",
+      "bytes": 388124,
+      "sha256": "a6543c72815d6dbfbee0f405150a71f67b567124d84d0476c8a14b4daa26da2b",
+      "sha8": "A6543C72"
+    },
+    {
+      "path": "render/F68.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F68.png",
+      "bytes": 390869,
+      "sha256": "0145847ea84792fec5533c9692206ef1626dbe2bfb12f9842a08e7cd5dbaabb9",
+      "sha8": "0145847E"
+    },
+    {
+      "path": "render/F69.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F69.png",
+      "bytes": 384049,
+      "sha256": "08a6eae16297a44ad26256fa97d47553552e57bb3acbba00cdfc9e7cfb42176c",
+      "sha8": "08A6EAE1"
+    },
+    {
+      "path": "render/F70.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F70.png",
+      "bytes": 377336,
+      "sha256": "bf637db7cb7663571a0d7edebf4f562a4631e458cbc3afaf21ee00c718e5de1d",
+      "sha8": "BF637DB7"
+    },
+    {
+      "path": "render/F71.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F71.png",
+      "bytes": 377336,
+      "sha256": "bf637db7cb7663571a0d7edebf4f562a4631e458cbc3afaf21ee00c718e5de1d",
+      "sha8": "BF637DB7"
+    },
+    {
+      "path": "render/F72.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F72.png",
+      "bytes": 396592,
+      "sha256": "7937490b97ab4b3013ecec03265399fca8511d4209d0c4ec3b0a09eb4f28004c",
+      "sha8": "7937490B"
+    },
+    {
+      "path": "render/F73.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F73.png",
+      "bytes": 397066,
+      "sha256": "062878dcca7b8b94036b8b09d34c8fbe731e23502986502da7589e68110557f7",
+      "sha8": "062878DC"
+    },
+    {
+      "path": "render/F74.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F74.png",
+      "bytes": 398384,
+      "sha256": "e2ef08d6a8ba72a716744cd3b6074bcc781dcc1734a489df1887a867bb217a80",
+      "sha8": "E2EF08D6"
+    },
+    {
+      "path": "render/F75.png",
+      "absolute": "E:\\2-3本地服\\_镜像\\角色骨骼动画-T0135\\T0137-D\\Loop\\render\\F75.png",
+      "bytes": 402096,
+      "sha256": "51260a0822c00c949a549e806e9386effc2be22adfcee7b9552a3e22ca00c73c",
+      "sha8": "51260A08"
+    }
+  ],
+  "recipe": [
+    "recipe/镜像/样板/tools/audit.mjs",
+    "recipe/镜像/样板/tools/base.mjs",
+    "recipe/镜像/样板/tools/blind.mjs",
+    "recipe/镜像/样板/tools/board.mjs",
+    "recipe/镜像/样板/tools/build.cjs",
+    "recipe/镜像/样板/tools/diagnostic.cjs",
+    "recipe/镜像/样板/tools/edge.mjs",
+    "recipe/镜像/样板/tools/fit.cjs",
+    "recipe/镜像/样板/tools/gate.mjs",
+    "recipe/镜像/样板/tools/grid.mjs",
+    "recipe/镜像/样板/tools/io.cjs",
+    "recipe/镜像/样板/tools/landmarks.cjs",
+    "recipe/镜像/样板/tools/motion.cjs",
+    "recipe/镜像/样板/tools/open.mjs",
+    "recipe/镜像/样板/tools/parts.mjs",
+    "recipe/镜像/样板/tools/pixels.cjs",
+    "recipe/镜像/样板/tools/poses.mjs",
+    "recipe/镜像/样板/tools/reveal.cjs",
+    "recipe/镜像/样板/tools/rig.cjs",
+    "recipe/镜像/样板/tools/testmarks.cjs",
+    "recipe/镜像/样板/tools/verify.mjs",
+    "recipe/镜像/样板/T0137-A/animation.js",
+    "recipe/镜像/样板/T0137-A/batch.mjs",
+    "recipe/镜像/样板/T0137-A/calibration.json",
+    "recipe/镜像/样板/T0137-A/character.json",
+    "recipe/镜像/样板/T0137-A/driver.mjs",
+    "recipe/镜像/样板/T0137-A/evaluate.js",
+    "recipe/镜像/样板/T0137-A/job.json",
+    "recipe/镜像/样板/T0137-A/materials.json",
+    "recipe/镜像/样板/T0137-A/matte.js",
+    "recipe/镜像/样板/T0137-A/review.js",
+    "recipe/镜像/样板/T0137-A/rig.js",
+    "recipe/镜像/样板/T0137-A/run.mjs",
+    "recipe/镜像/样板/T0137-A/take.json",
+    "recipe/镜像/样板/T0137-A/tracking.js",
+    "recipe/镜像/样板/T0137-A/tracking.json",
+    "recipe/镜像/样板/T0137-B2/adapter.mjs",
+    "recipe/镜像/样板/T0137-B2/audit.mjs",
+    "recipe/镜像/样板/T0137-B2/calibrate.cjs",
+    "recipe/镜像/样板/T0137-B2/compare.mjs",
+    "recipe/镜像/样板/T0137-B2/cover.js",
+    "recipe/镜像/样板/T0137-B2/event-test.cjs",
+    "recipe/镜像/样板/T0137-B2/events.cjs",
+    "recipe/镜像/样板/T0137-B2/inspect.js",
+    "recipe/镜像/样板/T0137-B2/plates.cjs",
+    "recipe/镜像/样板/T0137-B2/protocol.json",
+    "recipe/镜像/样板/T0137-B2/rules.json",
+    "recipe/镜像/样板/T0137-B2/setup.cjs",
+    "recipe/镜像/样板/T0137-B2/solve.js",
+    "recipe/镜像/样板/T0137-B2/split.mjs",
+    "recipe/镜像/样板/T0137-B2/verify.cjs",
+    "recipe/镜像/样板/validation/combined-marks.json",
+    "recipe/镜像/样板/input/run_loop.mp4",
+    "recipe/镜像/样板/T0137-D/allocation.json",
+    "recipe/镜像/样板/src/metric.js",
+    "recipe/镜像/样板/T0137-D/Loop/build.cjs",
+    "recipe/镜像/样板/T0137-D/Loop/controls.js",
+    "recipe/镜像/样板/T0137-D/Loop/cuts.cjs",
+    "recipe/镜像/样板/T0137-D/Loop/export.mjs",
+    "recipe/镜像/样板/T0137-D/Loop/grid.mjs",
+    "recipe/镜像/样板/T0137-D/Loop/media.mjs",
+    "recipe/镜像/样板/T0137-D/Loop/pack.cjs",
+    "recipe/镜像/样板/T0137-D/Loop/poses.cjs",
+    "recipe/镜像/样板/T0137-D/Loop/render.mjs",
+    "recipe/镜像/样板/T0137-D/Loop/seam.mjs",
+    "recipe/镜像/样板/T0137-D/Loop/select.cjs",
+    "recipe/镜像/样板/T0137-D/Loop/stage.js",
+    "recipe/镜像/样板/T0137-D/Loop/test.mjs",
+    "recipe/镜像/样板/T0137-D/Loop/verify.cjs",
+    "recipe/镜像/样板/T0137-D/Loop/viewer.html"
+  ]
+}
