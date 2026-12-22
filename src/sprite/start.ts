@@ -76,6 +76,8 @@ export interface SpriteStartDeps {
 
 export function startSprite(ctx: LooseContext, deps: SpriteStartDeps): SpriteHandle {
   const probe: Record<string, string> = {}
+  let stopped = false
+  let toolTimer: ReturnType<typeof setInterval> | undefined
   const toolHtmlPath = deps.toolHtmlPath ?? path.join(packageRoot(), 'assets', 'sprite', 'sprite-tool.html')
   const outDir = deps.outDir ?? path.join(deps.dshHome, 'storages', 'dsh-remote-dafeiyu', 'sprite-out')
   // 指南真源（skill 的 SKILL.md 就躺在这里）。声明在外面：注册工具时也要用它读正文。
@@ -122,22 +124,56 @@ export function startSprite(ctx: LooseContext, deps: SpriteStartDeps): SpriteHan
 
   // ── 工具注册 ──
   let toolCount = 0
-  if (service) {
+  let toolsRegistered = false
+  const tryToolsOnce = (): boolean => {
+    if (toolsRegistered || stopped) return toolsRegistered
+    if (!service) return false
     try {
       const tools = ctx.get?.('tools', true) as
         | { register?: (definition: Record<string, unknown>) => unknown }
         | undefined
-      if (tools && typeof tools.register === 'function') {
-        // `sprite_guide` 读的就是 skill 那份 SKILL.md —— 单一真源，别再复制一份文案。
-        const definitions = buildTools(service, { guideBody: () => readSpriteSkillBody(skillAssetsRoot) })
-        for (const definition of definitions) tools.register(definition)
-        toolCount = definitions.length
-        probe.tools = `registered(${toolCount})`
-      } else {
-        probe.tools = 'no-tools'
+      if (!tools || typeof tools.register !== 'function') {
+        if (probe.tools === undefined) probe.tools = 'no-tools'
+        return false
       }
+      // `sprite_guide` 读的就是 skill 那份 SKILL.md —— 单一真源，别再复制一份文案。
+      const definitions = buildTools(service, { guideBody: () => readSpriteSkillBody(skillAssetsRoot) })
+      for (const definition of definitions) tools.register(definition)
+      toolCount = definitions.length
+      toolsRegistered = true
+      probe.tools = `registered(${toolCount})`
+      return true
     } catch (error) {
       probe.tools = `threw: ${String((error as Error)?.message ?? error).slice(0, 120)}`
+      return false
+    }
+  }
+  if (service) {
+    // tools 是晚到服务：先试一次，再 500ms × 60 拍（与本体 handoff/groups 同款）。
+    tryToolsOnce()
+    if (!toolsRegistered) {
+      let attempts = 0
+      try {
+        toolTimer = setInterval(() => {
+          attempts += 1
+          if (stopped || toolsRegistered) {
+            if (toolTimer !== undefined) clearInterval(toolTimer)
+            return
+          }
+          if (tryToolsOnce()) {
+            if (toolTimer !== undefined) clearInterval(toolTimer)
+            return
+          }
+          if (attempts >= 60) {
+            if (toolTimer !== undefined) clearInterval(toolTimer)
+            probe.tools = `${probe.tools ?? 'none'} (poll gave up after ${attempts})`
+            deps.log('序列帧工具没挂上：等了 30 秒没等到 tools')
+          }
+        }, 500)
+        ;(toolTimer as unknown as { unref?: () => void }).unref?.()
+      } catch (error) {
+        probe['pollThrew:tools'] = String((error as Error)?.message ?? error).slice(0, 160)
+      }
     }
   } else {
     probe.tools = 'skipped'
@@ -162,7 +198,6 @@ export function startSprite(ctx: LooseContext, deps: SpriteStartDeps): SpriteHan
   let web: Registerable | undefined
   let unregister: (() => void) | undefined
   let started = false
-  let stopped = false
   const tryStart = (): void => {
     if (started || stopped || !web || !service) return
     started = true
@@ -234,6 +269,10 @@ export function startSprite(ctx: LooseContext, deps: SpriteStartDeps): SpriteHan
     stop(): void {
       if (stopped) return
       stopped = true
+      if (toolTimer !== undefined) {
+        clearInterval(toolTimer)
+        toolTimer = undefined
+      }
       try {
         unregister?.()
       } catch {

@@ -224,3 +224,34 @@ test('兜底正文够用：六步 + 两条最容易踩的坑都在', () => {
 test('浏览器探测：显式路径不存在时明确返回 undefined（不允许瞎猜一个可执行文件）', () => {
   assert.equal(findBrowser('C:\\definitely\\not\\here\\msedge.exe'), undefined)
 })
+
+test('sprite 工具晚到注册：tools 初始 undefined，轮询等到后自动注册 20 个（2026-12-22）', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'drc-sprite-late-tools-'))
+  try {
+    const file = path.join(dir, 'sprite-tool.html')
+    writeFileSync(file, '<html></html>', 'utf8')
+    const registered: Array<Record<string, unknown>> = []
+    let arrived = false
+    const ctx = {
+      get: ((name: string, optional: true) => {
+        if (name === 'tools' && optional) {
+          return arrived ? { register(definition: Record<string, unknown>) { registered.push(definition); return () => undefined } } : undefined
+        }
+        if (name === 'systemPrompt' && optional) return { section: () => undefined }
+        return undefined
+      }) as never,
+    }
+    const handle = startSprite(ctx, { dshHome: dir, log: () => {}, toolHtmlPath: file })
+    try {
+      assert.equal(handle.probe.tools, 'no-tools')
+      arrived = true
+      await new Promise((resolve) => setTimeout(resolve, 650))
+      assert.equal(registered.length, 20, '晚到的 tools 服务也要把原 20 个 sprite 工具注册全')
+      assert.equal(handle.probe.tools, 'registered(20)')
+    } finally {
+      handle.stop()
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})

@@ -10219,6 +10219,8 @@ function packageVersion() {
 }
 function startSprite(ctx, deps) {
   const probe = {};
+  let stopped = false;
+  let toolTimer;
   const toolHtmlPath = deps.toolHtmlPath ?? path5.join(packageRoot(), "assets", "sprite", "sprite-tool.html");
   const outDir = deps.outDir ?? path5.join(deps.dshHome, "storages", "dsh-remote-dafeiyu", "sprite-out");
   const skillAssetsRoot = path5.join(packageRoot(), "assets", "skills", SPRITE_SKILL_NAME);
@@ -10252,19 +10254,52 @@ function startSprite(ctx, deps) {
     }
   }
   let toolCount = 0;
-  if (service) {
+  let toolsRegistered = false;
+  const tryToolsOnce = () => {
+    if (toolsRegistered || stopped) return toolsRegistered;
+    if (!service) return false;
     try {
       const tools = ctx.get?.("tools", true);
-      if (tools && typeof tools.register === "function") {
-        const definitions = buildTools(service, { guideBody: () => readSpriteSkillBody(skillAssetsRoot) });
-        for (const definition of definitions) tools.register(definition);
-        toolCount = definitions.length;
-        probe.tools = `registered(${toolCount})`;
-      } else {
-        probe.tools = "no-tools";
+      if (!tools || typeof tools.register !== "function") {
+        if (probe.tools === void 0) probe.tools = "no-tools";
+        return false;
       }
+      const definitions = buildTools(service, { guideBody: () => readSpriteSkillBody(skillAssetsRoot) });
+      for (const definition of definitions) tools.register(definition);
+      toolCount = definitions.length;
+      toolsRegistered = true;
+      probe.tools = `registered(${toolCount})`;
+      return true;
     } catch (error) {
       probe.tools = `threw: ${String(error?.message ?? error).slice(0, 120)}`;
+      return false;
+    }
+  };
+  if (service) {
+    tryToolsOnce();
+    if (!toolsRegistered) {
+      let attempts = 0;
+      try {
+        toolTimer = setInterval(() => {
+          attempts += 1;
+          if (stopped || toolsRegistered) {
+            if (toolTimer !== void 0) clearInterval(toolTimer);
+            return;
+          }
+          if (tryToolsOnce()) {
+            if (toolTimer !== void 0) clearInterval(toolTimer);
+            return;
+          }
+          if (attempts >= 60) {
+            if (toolTimer !== void 0) clearInterval(toolTimer);
+            probe.tools = `${probe.tools ?? "none"} (poll gave up after ${attempts})`;
+            deps.log("\u5E8F\u5217\u5E27\u5DE5\u5177\u6CA1\u6302\u4E0A\uFF1A\u7B49\u4E86 30 \u79D2\u6CA1\u7B49\u5230 tools");
+          }
+        }, 500);
+        toolTimer.unref?.();
+      } catch (error) {
+        probe["pollThrew:tools"] = String(error?.message ?? error).slice(0, 160);
+      }
     }
   } else {
     probe.tools = "skipped";
@@ -10283,7 +10318,6 @@ function startSprite(ctx, deps) {
   let web;
   let unregister;
   let started = false;
-  let stopped = false;
   const tryStart = () => {
     if (started || stopped || !web || !service) return;
     started = true;
@@ -10353,6 +10387,10 @@ function startSprite(ctx, deps) {
     stop() {
       if (stopped) return;
       stopped = true;
+      if (toolTimer !== void 0) {
+        clearInterval(toolTimer);
+        toolTimer = void 0;
+      }
       try {
         unregister?.();
       } catch {
@@ -10577,33 +10615,73 @@ function startT0143(ctx, deps) {
   const probe = {};
   const releases = [];
   let stopped = false;
-  try {
-    const tools = ctx.get?.("tools", true);
-    if (typeof tools?.register === "function") {
-      const failed = [];
-      const table = buildT0143Tools(service);
-      for (const tool of table) {
-        try {
-          const release = tools.register(tool);
-          if (typeof release === "function") releases.push(release);
-        } catch (e) {
-          failed.push(tool.name + " " + String(e).slice(0, 100));
-        }
-      }
-      probe.tools = failed.length ? "failed: " + failed.join(", ") : "registered(" + table.length + ")";
-    } else probe.tools = "no-tools";
-  } catch (e) {
-    probe.tools = "threw: " + String(e).slice(0, 140);
-  }
-  if (!probe.tools.startsWith("registered")) {
+  let toolsRegistered = false;
+  let toolTimer;
+  const table = buildT0143Tools(service);
+  const logFailure = () => {
     try {
       deps.log("\u81EA\u52A8\u5E8F\u5217\u5E27\u5DE5\u5177\u6302\u8F7D\u5F02\u5E38", probe);
     } catch {
     }
+  };
+  const tryToolsOnce = () => {
+    if (toolsRegistered || stopped) return toolsRegistered;
+    try {
+      const tools = ctx.get?.("tools", true);
+      if (typeof tools?.register === "function") {
+        const failed = [];
+        for (const tool of table) {
+          try {
+            const release = tools.register(tool);
+            if (typeof release === "function") releases.push(release);
+          } catch (e) {
+            failed.push(tool.name + " " + String(e).slice(0, 100));
+          }
+        }
+        toolsRegistered = true;
+        probe.tools = failed.length ? "failed: " + failed.join(", ") : "registered(" + table.length + ")";
+        return true;
+      }
+      if (probe.tools === void 0) probe.tools = "no-tools";
+      return false;
+    } catch (e) {
+      probe.tools = "threw: " + String(e).slice(0, 140);
+      return false;
+    }
+  };
+  tryToolsOnce();
+  if (!toolsRegistered) {
+    let attempts = 0;
+    try {
+      toolTimer = setInterval(() => {
+        attempts += 1;
+        if (stopped || toolsRegistered) {
+          if (toolTimer !== void 0) clearInterval(toolTimer);
+          return;
+        }
+        if (tryToolsOnce()) {
+          if (toolTimer !== void 0) clearInterval(toolTimer);
+          return;
+        }
+        if (attempts >= 60) {
+          if (toolTimer !== void 0) clearInterval(toolTimer);
+          probe.tools = (probe.tools ?? "none") + " (poll gave up after " + attempts + ")";
+          logFailure();
+        }
+      }, 500);
+      toolTimer.unref?.();
+    } catch (e) {
+      probe["pollThrew:tools"] = String(e).slice(0, 160);
+    }
   }
+  if (toolsRegistered && !(probe.tools ?? "").startsWith("registered")) logFailure();
   return { probe, stop() {
     if (stopped) return;
     stopped = true;
+    if (toolTimer !== void 0) {
+      clearInterval(toolTimer);
+      toolTimer = void 0;
+    }
     try {
       service.stop();
     } catch {

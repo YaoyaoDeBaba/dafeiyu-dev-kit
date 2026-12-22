@@ -160,3 +160,26 @@ test('T0143 实际制作、批量分析、复跑、验证和越界拒绝', {skip
     await assert.rejects(runner.execute('verify',{run:prod.out}),/VERIFY/)
   } finally { runner.stop(); cleanup(home) }
 })
+
+test('T0143 晚到注册：tools 初始 undefined，轮询等到后自动注册 4 个（2026-12-22）', async () => {
+  const defs: Array<Record<string, unknown>> = []
+  let arrived = false
+  const handle = startT0143({
+    get(n, optional) {
+      assert.equal(optional, true)
+      if (n === 'tools') {
+        return arrived ? { register(d: Record<string, unknown>) { defs.push(d); return () => undefined } } : undefined
+      }
+      return undefined
+    },
+  }, { dshHome: project, log })
+  try {
+    assert.equal(handle.probe.tools, 'no-tools')
+    arrived = true
+    await new Promise((resolve) => setTimeout(resolve, 650))
+    assert.deepEqual(defs.map((d) => d.name), ['sprite_t0143_guide', 'sprite_t0143_doctor', 'sprite_t0143_run', 'sprite_t0143_verify'])
+    assert.equal(handle.probe.tools, 'registered(4)')
+  } finally {
+    handle.stop()
+  }
+})

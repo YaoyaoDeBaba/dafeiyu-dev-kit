@@ -1,6 +1,6 @@
 {
   "name": "dsh-dev-kit-dafeiyu",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "大肥鱼开发工具包 · 序列帧工具页、20 个原工具及按需加载的本地批处理流水线。",
   "type": "module",
   "license": "MIT",
