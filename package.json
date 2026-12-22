@@ -1,7 +1,7 @@
 {
   "name": "dsh-dev-kit-dafeiyu",
-  "version": "0.1.0",
-  "description": "大肥鱼-开发工具包（独立插件）：序列帧精灵图工具（20 个 sprite_* 工具）+ 工具页 /plugins/dafeiyu-sprite/ + dafeiyu-sprite skill 自动安装。",
+  "version": "0.1.1",
+  "description": "大肥鱼开发工具包 · 序列帧工具页、20 个原工具及按需加载的本地批处理流水线。",
   "type": "module",
   "license": "MIT",
   "main": "./dist/bundle/index.js",
@@ -45,5 +45,8 @@
     "esbuild": "^0.28.2",
     "typescript": "^5.6.3",
     "ws": "^8.18.0"
+  },
+  "dependencies": {
+    "sharp": "0.34.5"
   }
 }

@@ -18,6 +18,7 @@
  */
 import path from 'node:path'
 import { startSprite, type SpriteHandle } from './sprite/start.js'
+import { startT0143 } from './sprite-t0143/start.js'
 
 interface LooseContext {
   get?: (name: string, strict?: boolean) => unknown
@@ -56,7 +57,17 @@ export function apply(ctx: LooseContext): void {
     })
   }
 
+  // Independent lifecycle. No skill installer, prompt section or native dependency at startup.
+  let pipeline: ReturnType<typeof startT0143> | undefined
+  try {
+    pipeline = startT0143(ctx, { dshHome: resolveDshHome(), log })
+    log('自动序列帧工具接线', pipeline.probe)
+  } catch (error) {
+    log('自动序列帧工具未挂载', { message: String(error).slice(0, 200) })
+  }
+
   const stop = (): void => {
+    try { pipeline?.stop() } catch { /* 不阻塞原工具停机 */ }
     try {
       handle?.stop()
     } catch {

@@ -430,9 +430,9 @@ var require_permessage_deflate = __commonJS({
        */
       decompress(data, fin, callback) {
         zlibLimiter.add((done) => {
-          this._decompress(data, fin, (err, result) => {
+          this._decompress(data, fin, (err2, result) => {
             done();
-            callback(err, result);
+            callback(err2, result);
           });
         });
       }
@@ -446,9 +446,9 @@ var require_permessage_deflate = __commonJS({
        */
       compress(data, fin, callback) {
         zlibLimiter.add((done) => {
-          this._compress(data, fin, (err, result) => {
+          this._compress(data, fin, (err2, result) => {
             done();
-            callback(err, result);
+            callback(err2, result);
           });
         });
       }
@@ -479,11 +479,11 @@ var require_permessage_deflate = __commonJS({
         this._inflate.write(data);
         if (fin) this._inflate.write(TRAILER);
         this._inflate.flush(() => {
-          const err = this._inflate[kError];
-          if (err) {
+          const err2 = this._inflate[kError];
+          if (err2) {
             this._inflate.close();
             this._inflate = null;
-            callback(err);
+            callback(err2);
             return;
           }
           const data2 = bufferUtil.concat(
@@ -564,14 +564,14 @@ var require_permessage_deflate = __commonJS({
       this.removeListener("data", inflateOnData);
       this.reset();
     }
-    function inflateOnError(err) {
+    function inflateOnError(err2) {
       this[kPerMessageDeflate]._inflate = null;
       if (this[kError]) {
         this[kCallback](this[kError]);
         return;
       }
-      err[kStatusCode] = 1007;
-      this[kCallback](err);
+      err2[kStatusCode] = 1007;
+      this[kCallback](err2);
     }
   }
 });
@@ -1225,8 +1225,8 @@ var require_receiver = __commonJS({
        */
       decompress(data, cb) {
         const perMessageDeflate = this._extensions[PerMessageDeflate2.extensionName];
-        perMessageDeflate.decompress(data, this._fin, (err, buf) => {
-          if (err) return cb(err);
+        perMessageDeflate.decompress(data, this._fin, (err2, buf) => {
+          if (err2) return cb(err2);
           if (buf.length) {
             this._messageLength += buf.length;
             if (this._messageLength > this._maxPayload && this._maxPayload > 0) {
@@ -1388,13 +1388,13 @@ var require_receiver = __commonJS({
       createError(ErrorCtor, message, prefix, statusCode, errorCode) {
         this._loop = false;
         this._errored = true;
-        const err = new ErrorCtor(
+        const err2 = new ErrorCtor(
           prefix ? `Invalid WebSocket frame: ${message}` : message
         );
-        Error.captureStackTrace(err, this.createError);
-        err.code = errorCode;
-        err[kStatusCode] = statusCode;
-        return err;
+        Error.captureStackTrace(err2, this.createError);
+        err2.code = errorCode;
+        err2[kStatusCode] = statusCode;
+        return err2;
       }
     };
     module.exports = Receiver2;
@@ -1776,10 +1776,10 @@ var require_sender = __commonJS({
         this._state = GET_BLOB_DATA;
         blob.arrayBuffer().then((arrayBuffer) => {
           if (this._socket.destroyed) {
-            const err = new Error(
+            const err2 = new Error(
               "The socket was closed while the blob was being read"
             );
-            process.nextTick(callCallbacks, this, err, cb);
+            process.nextTick(callCallbacks, this, err2, cb);
             return;
           }
           this._bufferedBytes -= options[kByteLength];
@@ -1791,8 +1791,8 @@ var require_sender = __commonJS({
           } else {
             this.dispatch(data, compress, options, cb);
           }
-        }).catch((err) => {
-          process.nextTick(onError, this, err, cb);
+        }).catch((err2) => {
+          process.nextTick(onError, this, err2, cb);
         });
       }
       /**
@@ -1828,10 +1828,10 @@ var require_sender = __commonJS({
         this._state = DEFLATING;
         perMessageDeflate.compress(data, options.fin, (_, buf) => {
           if (this._socket.destroyed) {
-            const err = new Error(
+            const err2 = new Error(
               "The socket was closed while data was being compressed"
             );
-            callCallbacks(this, err, cb);
+            callCallbacks(this, err2, cb);
             return;
           }
           this._bufferedBytes -= options[kByteLength];
@@ -1882,17 +1882,17 @@ var require_sender = __commonJS({
       }
     };
     module.exports = Sender2;
-    function callCallbacks(sender, err, cb) {
-      if (typeof cb === "function") cb(err);
+    function callCallbacks(sender, err2, cb) {
+      if (typeof cb === "function") cb(err2);
       for (let i = 0; i < sender._queue.length; i++) {
         const params = sender._queue[i];
         const callback = params[params.length - 1];
-        if (typeof callback === "function") callback(err);
+        if (typeof callback === "function") callback(err2);
       }
     }
-    function onError(sender, err, cb) {
-      callCallbacks(sender, err, cb);
-      sender.onerror(err);
+    function onError(sender, err2, cb) {
+      callCallbacks(sender, err2, cb);
+      sender.onerror(err2);
     }
   }
 });
@@ -2563,8 +2563,8 @@ var require_websocket = __commonJS({
           }
           return;
         }
-        this._sender.close(code, data, !this._isServer, (err) => {
-          if (err) return;
+        this._sender.close(code, data, !this._isServer, (err2) => {
+          if (err2) return;
           this._closeFrameSent = true;
           if (this._closeFrameReceived || this._receiver._writableState.errorEmitted) {
             this._socket.end();
@@ -2834,11 +2834,11 @@ var require_websocket = __commonJS({
         invalidUrlMessage = "The URL contains a fragment identifier";
       }
       if (invalidUrlMessage) {
-        const err = new SyntaxError(invalidUrlMessage);
+        const err2 = new SyntaxError(invalidUrlMessage);
         if (websocket._redirects === 0) {
-          throw err;
+          throw err2;
         } else {
-          emitErrorAndClose(websocket, err);
+          emitErrorAndClose(websocket, err2);
           return;
         }
       }
@@ -2940,10 +2940,10 @@ var require_websocket = __commonJS({
           abortHandshake(websocket, req, "Opening handshake has timed out");
         });
       }
-      req.on("error", (err) => {
+      req.on("error", (err2) => {
         if (req === null || req[kAborted]) return;
         req = websocket._req = null;
-        emitErrorAndClose(websocket, err);
+        emitErrorAndClose(websocket, err2);
       });
       req.on("response", (res) => {
         const location = res.headers.location;
@@ -2958,8 +2958,8 @@ var require_websocket = __commonJS({
           try {
             addr = new URL2(location, address);
           } catch (e) {
-            const err = new SyntaxError(`Invalid URL: ${location}`);
-            emitErrorAndClose(websocket, err);
+            const err2 = new SyntaxError(`Invalid URL: ${location}`);
+            emitErrorAndClose(websocket, err2);
             return;
           }
           initAsClient(websocket, addr, protocols, options);
@@ -3011,7 +3011,7 @@ var require_websocket = __commonJS({
           let extensions;
           try {
             extensions = parse(secWebSocketExtensions);
-          } catch (err) {
+          } catch (err2) {
             const message = "Invalid Sec-WebSocket-Extensions header";
             abortHandshake(websocket, socket, message);
             return;
@@ -3024,7 +3024,7 @@ var require_websocket = __commonJS({
           }
           try {
             perMessageDeflate.accept(extensions[PerMessageDeflate2.extensionName]);
-          } catch (err) {
+          } catch (err2) {
             const message = "Invalid Sec-WebSocket-Extensions header";
             abortHandshake(websocket, socket, message);
             return;
@@ -3047,10 +3047,10 @@ var require_websocket = __commonJS({
       }
       return opts;
     }
-    function emitErrorAndClose(websocket, err) {
+    function emitErrorAndClose(websocket, err2) {
       websocket._readyState = WebSocket2.CLOSING;
       websocket._errorEmitted = true;
-      websocket.emit("error", err);
+      websocket.emit("error", err2);
       websocket.emitClose();
     }
     function netConnect(options) {
@@ -3066,17 +3066,17 @@ var require_websocket = __commonJS({
     }
     function abortHandshake(websocket, stream, message) {
       websocket._readyState = WebSocket2.CLOSING;
-      const err = new Error(message);
-      Error.captureStackTrace(err, abortHandshake);
+      const err2 = new Error(message);
+      Error.captureStackTrace(err2, abortHandshake);
       if (stream.setHeader) {
         stream[kAborted] = true;
         stream.abort();
         if (stream.socket && !stream.socket.destroyed) {
           stream.socket.destroy();
         }
-        process.nextTick(emitErrorAndClose, websocket, err);
+        process.nextTick(emitErrorAndClose, websocket, err2);
       } else {
-        stream.destroy(err);
+        stream.destroy(err2);
         stream.once("error", websocket.emit.bind(websocket, "error"));
         stream.once("close", websocket.emitClose.bind(websocket));
       }
@@ -3088,10 +3088,10 @@ var require_websocket = __commonJS({
         else websocket._bufferedAmount += length;
       }
       if (cb) {
-        const err = new Error(
+        const err2 = new Error(
           `WebSocket is not open: readyState ${websocket.readyState} (${readyStates[websocket.readyState]})`
         );
-        process.nextTick(cb, err);
+        process.nextTick(cb, err2);
       }
     }
     function receiverOnConclude(code, reason) {
@@ -3114,16 +3114,16 @@ var require_websocket = __commonJS({
       const websocket = this[kWebSocket];
       if (!websocket.isPaused) websocket._socket.resume();
     }
-    function receiverOnError(err) {
+    function receiverOnError(err2) {
       const websocket = this[kWebSocket];
       if (websocket._socket[kWebSocket] !== void 0) {
         websocket._socket.removeListener("data", socketOnData);
         process.nextTick(resume, websocket._socket);
-        websocket.close(err[kStatusCode]);
+        websocket.close(err2[kStatusCode]);
       }
       if (!websocket._errorEmitted) {
         websocket._errorEmitted = true;
-        websocket.emit("error", err);
+        websocket.emit("error", err2);
       }
     }
     function receiverOnFinish() {
@@ -3153,7 +3153,7 @@ var require_websocket = __commonJS({
     function resume(stream) {
       stream.resume();
     }
-    function senderOnError(err) {
+    function senderOnError(err2) {
       const websocket = this[kWebSocket];
       if (websocket.readyState === WebSocket2.CLOSED) return;
       if (websocket.readyState === WebSocket2.OPEN) {
@@ -3163,7 +3163,7 @@ var require_websocket = __commonJS({
       this._socket.end();
       if (!websocket._errorEmitted) {
         websocket._errorEmitted = true;
-        websocket.emit("error", err);
+        websocket.emit("error", err2);
       }
     }
     function setCloseTimer(websocket) {
@@ -3229,11 +3229,11 @@ var require_stream = __commonJS({
         this.destroy();
       }
     }
-    function duplexOnError(err) {
+    function duplexOnError(err2) {
       this.removeListener("error", duplexOnError);
       this.destroy();
       if (this.listenerCount("error") === 0) {
-        this.emit("error", err);
+        this.emit("error", err2);
       }
     }
     function createWebSocketStream2(ws, options) {
@@ -3249,28 +3249,28 @@ var require_stream = __commonJS({
         const data = !isBinary && duplex._readableState.objectMode ? msg.toString() : msg;
         if (!duplex.push(data)) ws.pause();
       });
-      ws.once("error", function error(err) {
+      ws.once("error", function error(err2) {
         if (duplex.destroyed) return;
         terminateOnDestroy = false;
-        duplex.destroy(err);
+        duplex.destroy(err2);
       });
       ws.once("close", function close() {
         if (duplex.destroyed) return;
         duplex.push(null);
       });
-      duplex._destroy = function(err, callback) {
+      duplex._destroy = function(err2, callback) {
         if (ws.readyState === ws.CLOSED) {
-          callback(err);
+          callback(err2);
           process.nextTick(emitClose, duplex);
           return;
         }
         let called = false;
-        ws.once("error", function error(err2) {
+        ws.once("error", function error(err3) {
           called = true;
-          callback(err2);
+          callback(err3);
         });
         ws.once("close", function close() {
-          if (!called) callback(err);
+          if (!called) callback(err2);
           process.nextTick(emitClose, duplex);
         });
         if (terminateOnDestroy) ws.terminate();
@@ -3601,7 +3601,7 @@ var require_websocket_server = __commonJS({
         if (secWebSocketProtocol !== void 0) {
           try {
             protocols = subprotocol2.parse(secWebSocketProtocol);
-          } catch (err) {
+          } catch (err2) {
             const message = "Invalid Sec-WebSocket-Protocol header";
             abortHandshakeOrEmitwsClientError(this, req, socket, 400, message);
             return;
@@ -3621,7 +3621,7 @@ var require_websocket_server = __commonJS({
               perMessageDeflate.accept(offers[PerMessageDeflate2.extensionName]);
               extensions[PerMessageDeflate2.extensionName] = perMessageDeflate;
             }
-          } catch (err) {
+          } catch (err2) {
             const message = "Invalid or unacceptable Sec-WebSocket-Extensions header";
             abortHandshakeOrEmitwsClientError(this, req, socket, 400, message);
             return;
@@ -3752,9 +3752,9 @@ var require_websocket_server = __commonJS({
     }
     function abortHandshakeOrEmitwsClientError(server, req, socket, code, message, headers) {
       if (server.listenerCount("wsClientError")) {
-        const err = new Error(message);
-        Error.captureStackTrace(err, abortHandshakeOrEmitwsClientError);
-        server.emit("wsClientError", err, socket, req);
+        const err2 = new Error(message);
+        Error.captureStackTrace(err2, abortHandshakeOrEmitwsClientError);
+        server.emit("wsClientError", err2, socket, req);
       } else {
         abortHandshake(socket, code, message, headers);
       }
@@ -3763,7 +3763,7 @@ var require_websocket_server = __commonJS({
 });
 
 // src/index.ts
-import path6 from "node:path";
+import path8 from "node:path";
 
 // src/sprite/start.ts
 import path5 from "node:path";
@@ -4665,21 +4665,21 @@ function composeBaseline(inputs, options = {}) {
     return { input, cellWidth, cellHeight, anchorYPx, anchorXPx, cols, cellIndex, rect };
   });
   const warnings = [];
-  const lumaSamples = anchors.map((one) => contentLumaOf(one.input.image, one.rect, alphaThreshold)).filter((one) => one !== null);
-  const meanLuma = lumaSamples.length === 0 ? null : lumaSamples.reduce((sum, one) => sum + one, 0) / lumaSamples.length;
+  const lumaSamples = anchors.map((one2) => contentLumaOf(one2.input.image, one2.rect, alphaThreshold)).filter((one2) => one2 !== null);
+  const meanLuma = lumaSamples.length === 0 ? null : lumaSamples.reduce((sum, one2) => sum + one2, 0) / lumaSamples.length;
   const background = typeof options.background === "string" ? { hex: options.background, meanLuma: meanLuma === null ? null : Math.round(meanLuma), adaptive: false } : adaptiveBaselineBackground(meanLuma);
   if (background.adaptive) warnings.push(`\u5E95\u8272\u81EA\u9002\u5E94\uFF1A${background.reason}\uFF08\u8981\u56FA\u5B9A\u7684\u5E95\u8272\u5C31\u663E\u5F0F\u4F20 background\uFF09`);
   const fill = parseColorHex(background.hex, "background");
-  const topSpace = Math.max(...anchors.map((one) => one.anchorYPx));
-  const bottomSpace = Math.max(...anchors.map((one) => one.cellHeight - one.anchorYPx));
-  const width = 2 * padding + anchors.reduce((sum, one) => sum + one.cellWidth, 0) + gap * (anchors.length - 1);
+  const topSpace = Math.max(...anchors.map((one2) => one2.anchorYPx));
+  const bottomSpace = Math.max(...anchors.map((one2) => one2.cellHeight - one2.anchorYPx));
+  const width = 2 * padding + anchors.reduce((sum, one2) => sum + one2.cellWidth, 0) + gap * (anchors.length - 1);
   const height = 2 * padding + topSpace + bottomSpace;
   const image = createImage(width, height, fill);
   const baselineY = padding + topSpace;
   const items = [];
   let cursorX = padding;
-  for (const one of anchors) {
-    const { input, cellWidth, cellHeight, anchorYPx, anchorXPx, cellIndex, rect } = one;
+  for (const one2 of anchors) {
+    const { input, cellWidth, cellHeight, anchorYPx, anchorXPx, cellIndex, rect } = one2;
     const drawX = cursorX;
     const drawY = baselineY - anchorYPx;
     blit(image, input.image, drawX, drawY, rect);
@@ -5425,7 +5425,7 @@ function nccSearchTopK(image, template, options = {}) {
   const picked = [];
   for (const hit of hits) {
     if (picked.length >= k) break;
-    if (picked.some((one) => Math.abs(one.x - hit.x) < minSep && Math.abs(one.y - hit.y) < minSep)) continue;
+    if (picked.some((one2) => Math.abs(one2.x - hit.x) < minSep && Math.abs(one2.y - hit.y) < minSep)) continue;
     picked.push(hit);
   }
   return picked;
@@ -5585,7 +5585,7 @@ function scaleGrid(range = {}, defaults = { min: 0.85, max: 1.15, step: 0.01 }, 
 function choosePeak(curve) {
   if (curve.length === 0) return void 0;
   let top = -Infinity;
-  for (const one of curve) if (one.score > top) top = one.score;
+  for (const one2 of curve) if (one2.score > top) top = one2.score;
   let first = -1;
   let last = -1;
   for (let i = 0; i < curve.length; i++) {
@@ -5636,7 +5636,7 @@ function fitFeatureFrame(reference, frame, options) {
       weight: Math.max(1e-4, Number(spec.weight ?? 1))
     };
   });
-  const minDim = Math.min(...templates.map((one) => Math.min(one.gray.width, one.gray.height)));
+  const minDim = Math.min(...templates.map((one2) => Math.min(one2.gray.width, one2.gray.height)));
   const grid = scaleGrid(options.scale);
   const span = grid[grid.length - 1] - grid[0];
   const userStep = grid.length > 1 ? grid[1] - grid[0] : 0.01;
@@ -5651,8 +5651,8 @@ function fitFeatureFrame(reference, frame, options) {
       const scores = [];
       let usable = true;
       for (let i = 0; i < templates.length; i++) {
-        const one = templates[i];
-        const tpl = resampleGray(one.gray, scale / factor);
+        const one2 = templates[i];
+        const tpl = resampleGray(one2.gray, scale / factor);
         if (tpl.width < 2 || tpl.height < 2 || tpl.width > image.width || tpl.height > image.height) {
           usable = false;
           break;
@@ -5687,8 +5687,8 @@ function fitFeatureFrame(reference, frame, options) {
           usable = false;
           break;
         }
-        weighted += hit.score * one.weight;
-        weightSum += one.weight;
+        weighted += hit.score * one2.weight;
+        weightSum += one2.weight;
         positions.push({ x: hit.x * factor, y: hit.y * factor });
         scores.push(hit.score);
       }
@@ -5696,9 +5696,9 @@ function fitFeatureFrame(reference, frame, options) {
       results.push({ scale, score: weighted / weightSum, positions, scores, curve: [] });
     }
     if (results.length === 0) return void 0;
-    const curve = results.map((one) => ({ scale: one.scale, score: one.score }));
+    const curve = results.map((one2) => ({ scale: one2.scale, score: one2.score }));
     const chosen = choosePeak(curve);
-    const winner = results.find((one) => one.scale === chosen) ?? results[0];
+    const winner = results.find((one2) => one2.scale === chosen) ?? results[0];
     winner.curve = curve;
     return winner;
   };
@@ -6080,7 +6080,7 @@ function fitSilhouetteFrame(reference, frame, options = {}) {
   }
   sweep.sort((a, b) => b.iou - a.iou);
   let winner = sweep[0];
-  const peak = refineScaleParabola(sweep.map((one) => ({ scale: one.scale, score: one.iou })));
+  const peak = refineScaleParabola(sweep.map((one2) => ({ scale: one2.scale, score: one2.iou })));
   if (peak !== void 0 && Math.abs(peak - winner.scale) > 1e-6) {
     const polished = probe(round4(peak), winner.offset, 2);
     if (polished && polished.iou >= winner.iou - 5e-3) {
@@ -7449,7 +7449,7 @@ function buildExportMeta(input) {
   };
 }
 function firstNonEmptyCell(decoded, measured) {
-  const cell = measured.perCell.find((one) => one.empty !== true);
+  const cell = measured.perCell.find((one2) => one2.empty !== true);
   if (!cell) return void 0;
   try {
     return cropRgba(decoded, {
@@ -7706,8 +7706,8 @@ function createSpriteService(options) {
     let border;
     for (const frame of [...picks].slice(0, sampleLimit + 1)) {
       try {
-        const one = await bridge("keyedDataURL", frame);
-        const buffer = dataUrlToBuffer(one.dataURL);
+        const one2 = await bridge("keyedDataURL", frame);
+        const buffer = dataUrlToBuffer(one2.dataURL);
         if (!buffer) continue;
         const stats = analyzeSpritePng(buffer);
         if (!firstStats) firstStats = stats;
@@ -8262,7 +8262,7 @@ function createSpriteService(options) {
     },
     async baseline(args) {
       const raw = Array.isArray(args?.paths) ? args.paths : [];
-      const wanted = raw.map((one) => String(one ?? "").trim()).filter((one) => one !== "");
+      const wanted = raw.map((one2) => String(one2 ?? "").trim()).filter((one2) => one2 !== "");
       if (wanted.length === 0) throw new Error("\u9700\u8981 paths\uFF1A\u81F3\u5C11\u4E00\u5F20\u56FE\u96C6\u8DEF\u5F84\uFF08\u540C\u76EE\u5F55\u8FD8\u8981\u6709\u914D\u5957\u7684 meta.json\uFF09");
       const rawCellIndex = args.cellIndex ?? 0;
       let selector;
@@ -8398,9 +8398,9 @@ function createSpriteService(options) {
       if (specs.length === 0) {
         throw new Error("\u9700\u8981 templates\uFF1A\u81F3\u5C11 1 \u4E2A\u7279\u5F81\u6A21\u677F {rect:{x,y,w,h}}\uFF08\u5EFA\u8BAE 2 \u4E2A\u2014\u2014\u5355\u6A21\u677F\u53EA\u80FD\u5B9A\u5E73\u79FB\uFF09");
       }
-      const templateSpecs = specs.map((one, index) => {
-        if (!one || typeof one !== "object" || !one.rect) throw new Error(`templates[${index}] \u7F3A rect`);
-        return { rect: one.rect, ...typeof one.weight === "number" ? { weight: one.weight } : {} };
+      const templateSpecs = specs.map((one2, index) => {
+        if (!one2 || typeof one2 !== "object" || !one2.rect) throw new Error(`templates[${index}] \u7F3A rect`);
+        return { rect: one2.rect, ...typeof one2.weight === "number" ? { weight: one2.weight } : {} };
       });
       const source = args.source === "raw" ? "raw" : "keyed";
       const cache = /* @__PURE__ */ new Map();
@@ -8430,7 +8430,7 @@ function createSpriteService(options) {
           cache.clear();
           continue;
         }
-        seed = { scale: fit.scale, positions: fit.perTemplate.map((one) => ({ x: one.x, y: one.y })) };
+        seed = { scale: fit.scale, positions: fit.perTemplate.map((one2) => ({ x: one2.x, y: one2.y })) };
         if (!best || fit.score > best.fit.score) best = { frame, fit, width: pixels.width, height: pixels.height };
         cache.clear();
       }
@@ -8840,8 +8840,8 @@ function createSpriteService(options) {
               (pool, index) => pool.batch({ outRoot: args.outRoot, items: buckets[index], ...args.overwrite === void 0 ? {} : { overwrite: args.overwrite } })
             )
           );
-          const results2 = settled.flatMap((one) => one.results);
-          const failures2 = settled.flatMap((one) => one.failures);
+          const results2 = settled.flatMap((one2) => one2.results);
+          const failures2 = settled.flatMap((one2) => one2.failures);
           return { ok: failures2.length === 0, results: results2, failures: failures2 };
         } finally {
           await Promise.all(pools.map((pool) => pool.stop().catch(() => void 0)));
@@ -8984,9 +8984,9 @@ function metaPathCandidates(imagePath) {
   return [`${stem}.meta.json`, `${stem}.json`];
 }
 function commonParentDir(paths) {
-  const dirs = paths.map((one) => path3.dirname(path3.resolve(one)));
+  const dirs = paths.map((one2) => path3.dirname(path3.resolve(one2)));
   if (dirs.length === 0) return process.cwd();
-  const parts = dirs.map((one) => one.split(path3.sep));
+  const parts = dirs.map((one2) => one2.split(path3.sep));
   let common = parts[0].slice();
   for (const other of parts.slice(1)) {
     let i = 0;
@@ -9130,7 +9130,7 @@ function prepareLoopOf(value) {
   if (typeof raw.targetFrames === "number" && Number.isFinite(raw.targetFrames)) loop.targetFrames = raw.targetFrames;
   if (typeof raw.minPeriodSec === "number" && Number.isFinite(raw.minPeriodSec)) loop.minPeriodSec = raw.minPeriodSec;
   if (Array.isArray(raw.targetMultiples)) {
-    const multiples = raw.targetMultiples.filter((one) => typeof one === "number" && Number.isFinite(one));
+    const multiples = raw.targetMultiples.filter((one2) => typeof one2 === "number" && Number.isFinite(one2));
     if (multiples.length > 0) loop.targetMultiples = multiples;
   }
   if (raw.mask === "body-core" || raw.mask === "none") loop.mask = raw.mask;
@@ -9276,7 +9276,7 @@ function buildTools(service, options) {
             await service.loopScan({
               ...typeof args.preFps === "number" ? { preFps: args.preFps } : {},
               ...typeof args.minPeriodSec === "number" ? { minPeriodSec: args.minPeriodSec } : {},
-              ...Array.isArray(args.targetMultiples) ? { targetMultiples: args.targetMultiples.filter((one) => typeof one === "number") } : {},
+              ...Array.isArray(args.targetMultiples) ? { targetMultiples: args.targetMultiples.filter((one2) => typeof one2 === "number") } : {},
               ...args.mask === "body-core" || args.mask === "none" ? { mask: args.mask } : {}
             })
           );
@@ -9902,13 +9902,13 @@ function buildTools(service, options) {
             const rect = rectOf(item.rect);
             if (!rect) return void 0;
             return { rect, ...typeof item.weight === "number" ? { weight: item.weight } : {} };
-          }).filter((one) => one !== void 0) : [];
+          }).filter((one2) => one2 !== void 0) : [];
           if (templates.length === 0) return fail("\u9700\u8981 templates\uFF1A[{rect:{x,y,w,h}},\u2026]\uFF08\u5EFA\u8BAE 2 \u4E2A\uFF0Crect \u662F\u53C2\u8003\u5E27\u7684\u6E90\u5E27\u50CF\u7D20\uFF09");
           const search = {};
           const rawSearch = args.search && typeof args.search === "object" ? args.search : {};
           if (rawSearch.frames === "all") search.frames = "all";
           else if (Array.isArray(rawSearch.frames)) {
-            search.frames = rawSearch.frames.filter((one) => typeof one === "number");
+            search.frames = rawSearch.frames.filter((one2) => typeof one2 === "number");
           }
           const scale = scaleRangeOf(rawSearch.scale);
           if (scale) search.scale = scale;
@@ -9970,7 +9970,7 @@ function buildTools(service, options) {
           const target = {};
           if (rawTarget.frames === "all") target.frames = "all";
           else if (Array.isArray(rawTarget.frames)) {
-            target.frames = rawTarget.frames.filter((one) => typeof one === "number");
+            target.frames = rawTarget.frames.filter((one2) => typeof one2 === "number");
           }
           const rawSearch = args.search && typeof args.search === "object" ? args.search : {};
           const scale = scaleRangeOf(rawSearch.scale);
@@ -10018,8 +10018,8 @@ function buildTools(service, options) {
         try {
           return json(
             await service.verify({
-              ...Array.isArray(args.paths) ? { paths: args.paths.filter((one) => typeof one === "string") } : {},
-              ...Array.isArray(args.metas) ? { metas: args.metas.filter((one) => one && typeof one === "object") } : {},
+              ...Array.isArray(args.paths) ? { paths: args.paths.filter((one2) => typeof one2 === "string") } : {},
+              ...Array.isArray(args.metas) ? { metas: args.metas.filter((one2) => one2 && typeof one2 === "object") } : {},
               ...typeof args.referenceCharHeight === "number" ? { referenceCharHeight: args.referenceCharHeight } : {},
               ...typeof args.heightPct === "number" ? { heightPct: args.heightPct } : {},
               ...typeof args.anchorPx === "number" ? { anchorPx: args.anchorPx } : {}
@@ -10062,7 +10062,7 @@ function buildTools(service, options) {
           const cellIndex = args.cellIndex;
           return json(
             await service.baseline({
-              paths: (Array.isArray(args.paths) ? args.paths : []).filter((one) => typeof one === "string"),
+              paths: (Array.isArray(args.paths) ? args.paths : []).filter((one2) => typeof one2 === "string"),
               ...typeof cellIndex === "number" && Number.isFinite(cellIndex) ? { cellIndex } : cellIndex === "tallest" || cellIndex === "median" ? { cellIndex } : {},
               ...typeof args.gap === "number" ? { gap: args.gap } : {},
               ...typeof args.background === "string" ? { background: args.background } : {},
@@ -10362,17 +10362,272 @@ function startSprite(ctx, deps) {
   };
 }
 
+// src/sprite-t0143/start.ts
+import path7 from "node:path";
+import { fileURLToPath as fileURLToPath2 } from "node:url";
+
+// src/sprite-t0143/service.ts
+import { execFile } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { existsSync as existsSync5 } from "node:fs";
+import { readFile } from "node:fs/promises";
+import path6 from "node:path";
+
+// src/sprite-t0143/types.ts
+var TASKS = ["run", "analyze", "batch", "batchAnalyze"];
+var MODES = ["attack", "once", "loop"];
+var CHECKS = ["check", "deep", "repeat"];
+var TOPICS = ["workflow", "params"];
+var fields = {
+  guide: { topic: { type: "string", enum: TOPICS } },
+  doctor: {},
+  run: {
+    source: { type: "string", description: "\u672C\u5730\u89C6\u9891\u6216\u4EFB\u52A1 JSON \u7EDD\u5BF9\u8DEF\u5F84\uFF0C\u6279\u91CF\u7528 JSON" },
+    task: { type: "string", enum: TASKS },
+    mode: { type: "string", enum: MODES },
+    reference: { type: "string", description: "\u6807\u5B9A\u7528\u540C\u89D2\u8272\u7AD9\u59FF meta \u7EDD\u5BF9\u8DEF\u5F84" },
+    height: { type: "integer", minimum: 24, maximum: 2048, description: "\u76EE\u6807\u7AD9\u9AD8 px" },
+    cellHeight: { type: "integer", minimum: 24, maximum: 2048 },
+    end: { type: "number", description: "\u622A\u5230\u7B2C\u51E0\u79D2\uFF0C\u4E0D\u542B\u7EC8\u70B9" },
+    count: { type: "integer", minimum: 6, multipleOf: 6 }
+  },
+  verify: {
+    run: { type: "string", description: "\u5355\u6761\u7ED3\u679C\u7684 out \u76EE\u5F55" },
+    mode: { type: "string", enum: CHECKS }
+  }
+};
+var limits = { guide: 15e3, doctor: 3e4, run: 9e5, verify: 9e5 };
+
+// src/sprite-t0143/service.ts
+function one(list, key, fallback) {
+  if (key === void 0) return fallback;
+  if (typeof key === "string" && list.includes(key)) return key;
+  throw new Error("\u53EF\u7528\u503C\u4E3A " + list.join(" / "));
+}
+function inputFile(key, value) {
+  if (typeof value !== "string" || !path6.isAbsolute(value) || value.includes("\0") || process.platform === "win32" && !/^[A-Za-z]:[\\/]/.test(value)) {
+    throw new Error(key + " \u9700\u8981\u672C\u5730\u6587\u4EF6\u7EDD\u5BF9\u8DEF\u5F84");
+  }
+  return path6.normalize(value);
+}
+function command(op, args) {
+  if (op === "doctor") return ["doctor"];
+  const out = "--out=run-" + randomUUID();
+  if (op === "verify") {
+    const mode = one(CHECKS, args.mode, "check");
+    const input = "--run=" + inputFile("run", args.run);
+    if (mode === "repeat") return ["repeat", input, out];
+    return ["verify", input, ...mode === "deep" ? ["--deep"] : []];
+  }
+  const source = inputFile("source", args.source);
+  const task = one(TASKS, args.task, "run");
+  const spec = /\.json$/i.test(source);
+  if (task === "batch" || task === "batchAnalyze") {
+    if (!spec || Object.keys(args).some((k) => !["source", "task"].includes(k))) {
+      throw new Error("\u6279\u91CF\u4EFB\u52A1\u53EA\u6536 source \u548C task\uFF0C\u6240\u6709\u53C2\u6570\u8BF7\u5199\u5165\u6279\u91CF JSON");
+    }
+    return ["batch", "--job=" + source, out, ...task === "batchAnalyze" ? ["--analysis"] : []];
+  }
+  const result = [task, (spec ? "--job=" : "--input=") + source, out];
+  if (args.reference !== void 0) {
+    if (spec) throw new Error("JSON \u4EFB\u52A1\u8BF7\u5728\u6587\u4EF6\u4E2D\u6307\u5B9A reference\uFF0C\u4EE5\u514D\u8986\u76D6\u7AD9\u59FF\u5E27\u53F7\u6216\u624B\u5DE5\u6807\u5B9A");
+    result.push("--reference=" + inputFile("reference", args.reference));
+  }
+  if (args.mode !== void 0) result.push("--mode=" + one(MODES, args.mode, "attack"));
+  for (const k of ["end", "height", "count", "cellHeight"]) {
+    const n = args[k];
+    if (n === void 0) continue;
+    if (typeof n !== "number" || !Number.isFinite(n) || n <= 0 || k !== "end" && !Number.isInteger(n) || k === "count" && n % 6 !== 0 || (k === "height" || k === "cellHeight") && (n < 24 || n > 2048)) throw new Error("\u65E0\u6548\u53C2\u6570 " + k);
+    result.push("--" + (k === "cellHeight" ? "cell-height" : k) + "=" + n);
+  }
+  return result;
+}
+function nodePath() {
+  const custom = process.env.DSH_SPRITE_NODE?.trim();
+  if (custom) return inputFile("DSH_SPRITE_NODE", custom);
+  const [major = 0, minor = 0] = process.versions.node.split(".").map(Number);
+  if (/^node(?:\.exe)?$/i.test(path6.basename(process.execPath)) && !process.versions.electron && (major > 22 || major === 22 && minor >= 14)) return process.execPath;
+  if (process.platform === "win32") {
+    const candidate = path6.join(process.env.ProgramFiles || "C:\\Program Files", "nodejs", "node.exe");
+    if (existsSync5(candidate)) return candidate;
+  }
+  return "node";
+}
+function compact(row) {
+  if (typeof row.out === "string" && typeof row.sheet === "string" && typeof row.meta === "string") {
+    return { ...row, sheet: path6.join(row.out, row.sheet), meta: path6.join(row.out, row.meta) };
+  }
+  if (Array.isArray(row.selection) && row.selection.length > 64) {
+    const { selection, ...summary } = row;
+    return { ...summary, selectionFile: path6.join(String(row.out), "plan.json") };
+  }
+  return row;
+}
+function present(row) {
+  if (!Array.isArray(row.results)) return JSON.stringify(compact(row));
+  const results = row.results.slice(0, 8).map(compact);
+  return JSON.stringify({
+    ...row,
+    results,
+    omitted: row.results.length - results.length,
+    summary: path6.join(String(row.out), "batch.json")
+  });
+}
+function err(code, stdout, stderr, fallback) {
+  let message = stderr || fallback;
+  try {
+    const r = JSON.parse(stdout || stderr);
+    if (Array.isArray(r.results)) return new Error("\u6279\u91CF\u5B58\u5728\u5931\u8D25\u9879 " + present(r));
+    if (r.comparison) return new Error("\u590D\u8DD1\u4E0D\u4E00\u81F4 " + JSON.stringify(r));
+    message = [r.code, r.message, r.out].filter(Boolean).join(" ");
+  } catch {
+  }
+  const hint = /sharp|@img\//i.test(message) ? "\uFF0C\u6838\u5BF9 sharp \u53CA\u5F53\u524D\u5E73\u53F0\u7684\u53EF\u9009\u4F9D\u8D56" : /ENOENT|not found/i.test(message) ? "\uFF0C\u6838\u5BF9 Node\u3001FFmpeg\u3001ffprobe \u53CA\u8F93\u5165\u6587\u4EF6" : "";
+  return new Error("\u5E8F\u5217\u5E27\u4EFB\u52A1\u5931\u8D25 (" + code + ")" + hint + " " + message.slice(0, 850));
+}
+function createRunner(assetDir, dshHome) {
+  let stopped = false;
+  let cancel;
+  return {
+    async execute(op, args, exec) {
+      if (stopped) throw new Error("\u63D2\u4EF6\u5DF2\u505C\u6B62");
+      if (exec?.signal?.aborted) throw new Error("\u4EFB\u52A1\u5DF2\u53D6\u6D88");
+      const extra = Object.keys(args).filter((k) => !Object.hasOwn(fields[op], k));
+      if (extra.length) throw new Error("\u672A\u77E5\u53C2\u6570 " + extra.join(", "));
+      if (op === "guide") {
+        const topic = one(TOPICS, args.topic, "workflow");
+        const file = topic === "params" ? "README.md" : "SKILL.md";
+        return readFile(path6.join(assetDir, file), "utf8");
+      }
+      if (cancel) throw new Error("\u5DF2\u6709\u5E8F\u5217\u5E27\u4EFB\u52A1\u8FD0\u884C\u4E2D\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002\u591A\u6761\u7D20\u6750\u53EF\u5408\u5E76\u4E3A batch");
+      const argv = command(op, args);
+      const env = { ...process.env, DSH_HOME: path6.resolve(dshHome) };
+      const bin = process.env.DSH_SPRITE_FFMPEG_DIR?.trim();
+      if (bin) {
+        const key = Object.keys(env).find((k) => k.toUpperCase() === "PATH") ?? "PATH";
+        env[key] = inputFile("DSH_SPRITE_FFMPEG_DIR", bin) + path6.delimiter + (env[key] || "");
+      }
+      const node = nodePath();
+      return new Promise((resolve, reject) => {
+        let interrupted = "";
+        let child;
+        const stop = (why) => {
+          if (interrupted) return;
+          interrupted = why;
+          if (child.pid && child.exitCode === null && !child.signalCode) killProcessTree(child.pid);
+        };
+        const abort = () => stop("\u4EFB\u52A1\u5DF2\u53D6\u6D88");
+        const signal = exec?.signal;
+        child = execFile(
+          node,
+          [path6.join(assetDir, "cli.mjs"), ...argv],
+          { cwd: assetDir, env, encoding: "utf8", windowsHide: true, shell: false, maxBuffer: 8 * 1024 * 1024 },
+          (error, stdout, stderr) => {
+            clearTimeout(timer);
+            signal?.removeEventListener("abort", abort);
+            cancel = void 0;
+            if (interrupted) return reject(new Error(interrupted));
+            if (error) return reject(err(error.code ?? error.signal, stdout, stderr, error.message));
+            try {
+              resolve(present(JSON.parse(stdout)));
+            } catch {
+              reject(new Error("\u5E8F\u5217\u5E27\u547D\u4EE4\u672A\u8FD4\u56DE\u5408\u6CD5 JSON"));
+            }
+          }
+        );
+        cancel = () => stop("\u63D2\u4EF6\u5DF2\u505C\u6B62");
+        const timer = setTimeout(() => stop("\u5E8F\u5217\u5E27\u4EFB\u52A1\u8D85\u65F6\uFF0C\u5DF2\u4FDD\u7559\u8F93\u51FA\u76EE\u5F55"), limits[op] - 1500);
+        signal?.addEventListener("abort", abort, { once: true });
+      });
+    },
+    stop() {
+      if (stopped) return;
+      stopped = true;
+      cancel?.();
+    }
+  };
+}
+
+// src/sprite-t0143/tools.ts
+function buildT0143Tools(service) {
+  const tool = (op, description, required = []) => ({
+    name: "sprite_t0143_" + op,
+    description,
+    parameters: { type: "object", properties: fields[op], required, additionalProperties: false },
+    output: {
+      schema: { type: "string" },
+      render: (_args, value) => [{ type: "text", text: String(value) }]
+    },
+    timeoutMs: limits[op],
+    execute: (args = {}, exec) => service.execute(op, args, exec)
+  });
+  return [
+    tool("guide", "\u6309\u9700\u8BFB\u5E8F\u5217\u5E27\u6D41\u6C34\u7EBF\u7528\u6CD5\uFF0Cparams \u67E5\u4EFB\u52A1\u5B57\u6BB5\u548C\u6392\u9519\u3002"),
+    tool("doctor", "\u68C0\u67E5 Node\u3001sharp\u3001FFmpeg\u3001ffprobe \u548C\u8F93\u51FA\u6839\u76EE\u5F55\u3002"),
+    tool("run", "\u7EFF\u5E55\u81EA\u52A8\u9009\u5E27\u3001\u62A0\u56FE\u3001\u6807\u5B9A\u5E76\u51FA 24 fps \u7CBE\u7075\u56FE\u3002\u9ED8\u8BA4 run\uFF0C\u5206\u6790\u7528 analyze\uFF0C\u6279\u91CF\u89C1 sprite_t0143_guide\u3002", ["source"]),
+    tool("verify", "\u6838\u9A8C\u6563\u5E27\u4E0E\u56FE\u96C6\u3002\u9ED8\u8BA4 check\uFF0Cdeep \u91CD\u91C7\u6837\uFF0Crepeat \u53E6\u5B58\u590D\u8DD1\u5E76\u6BD4\u5BF9\u3002", ["run"])
+  ];
+}
+
+// src/sprite-t0143/start.ts
+function startT0143(ctx, deps) {
+  const here = path7.dirname(fileURLToPath2(import.meta.url));
+  const root = path7.resolve(here, path7.basename(here) === "bundle" ? "../.." : "../../..");
+  const service = createRunner(deps.assetDir ?? path7.join(root, "assets", "sprite-t0143"), deps.dshHome);
+  const probe = {};
+  const releases = [];
+  let stopped = false;
+  try {
+    const tools = ctx.get?.("tools", true);
+    if (typeof tools?.register === "function") {
+      const failed = [];
+      const table = buildT0143Tools(service);
+      for (const tool of table) {
+        try {
+          const release = tools.register(tool);
+          if (typeof release === "function") releases.push(release);
+        } catch (e) {
+          failed.push(tool.name + " " + String(e).slice(0, 100));
+        }
+      }
+      probe.tools = failed.length ? "failed: " + failed.join(", ") : "registered(" + table.length + ")";
+    } else probe.tools = "no-tools";
+  } catch (e) {
+    probe.tools = "threw: " + String(e).slice(0, 140);
+  }
+  if (!probe.tools.startsWith("registered")) {
+    try {
+      deps.log("\u81EA\u52A8\u5E8F\u5217\u5E27\u5DE5\u5177\u6302\u8F7D\u5F02\u5E38", probe);
+    } catch {
+    }
+  }
+  return { probe, stop() {
+    if (stopped) return;
+    stopped = true;
+    try {
+      service.stop();
+    } catch {
+    }
+    for (const release of releases.reverse()) {
+      try {
+        void Promise.resolve(release()).catch(() => void 0);
+      } catch {
+      }
+    }
+  } };
+}
+
 // src/index.ts
 function resolveDshHome(env = process.env) {
   const explicit = (env.DSH_HOME ?? "").trim();
   if (explicit !== "") return explicit;
   const home = (env.USERPROFILE ?? env.HOME ?? "").trim();
-  return home === "" ? path6.join(".") : path6.join(home, ".dsh");
+  return home === "" ? path8.join(".") : path8.join(home, ".dsh");
 }
 function apply(ctx) {
-  const log = (message, fields) => {
+  const log = (message, fields2) => {
     try {
-      console.log(`[dev-kit] ${message}`, fields ?? "");
+      console.log(`[dev-kit] ${message}`, fields2 ?? "");
     } catch {
     }
   };
@@ -10386,7 +10641,18 @@ function apply(ctx) {
       message: String(error?.message ?? error).slice(0, 200)
     });
   }
+  let pipeline;
+  try {
+    pipeline = startT0143(ctx, { dshHome: resolveDshHome(), log });
+    log("\u81EA\u52A8\u5E8F\u5217\u5E27\u5DE5\u5177\u63A5\u7EBF", pipeline.probe);
+  } catch (error) {
+    log("\u81EA\u52A8\u5E8F\u5217\u5E27\u5DE5\u5177\u672A\u6302\u8F7D", { message: String(error).slice(0, 200) });
+  }
   const stop = () => {
+    try {
+      pipeline?.stop();
+    } catch {
+    }
     try {
       handle?.stop();
     } catch {

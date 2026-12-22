@@ -15,6 +15,7 @@
  * 所以下面那段 `createRequire` 不是可选优化——本体烟测里插件加载即崩过一次。
  */
 import { createRequire } from 'node:module'
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
@@ -25,6 +26,7 @@ const ROOT = here
 const OUT_DIR = path.join(ROOT, 'dist', 'bundle')
 const OUT_FILE = path.join(OUT_DIR, 'index.js')
 const CLIENT_OUT = path.join(OUT_DIR, 'client.cjs')
+const SPRITE_CORE = path.join(OUT_DIR, 'sprite-t0143.mjs')
 const PKG = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
 const BUNDLE_ID = PKG.name
 
@@ -75,6 +77,42 @@ await esbuild.build({
   },
   logLevel: 'warning',
 })
+
+// The worker shares the original page's two pure algorithms and the TS match/loop
+// modules. Extract at build time, never evaluate the plugin bundle at run time.
+const html = readFileSync(toolHtml, 'utf8')
+function fragment(start, end) {
+  const i = html.indexOf(start)
+  const j = html.indexOf(end, i + start.length)
+  if (i < 0 || j < 0 || html.indexOf(start, i + 1) >= 0) throw new Error('T-0143 找不到唯一的算法块 ' + start)
+  return html.slice(i, j)
+}
+const keying = fragment('/* =====================================================================\n   keying.js', '</script>')
+const mark = fragment('function spriteWatermarkDetect() {', '/* ==== WATERMARK-DETECT-END ==== */')
+const guard = 'p.plate.length === n)'
+if (keying.split(guard).length !== 3) throw new Error('T-0143 需要复核原工具页 RGBA 背景板长度判据')
+for (const file of ['cli.mjs', 'pipeline.mjs', 'SKILL.md', 'README.md']) {
+  if (!existsSync(path.join(ROOT, 'assets', 'sprite-t0143', file))) throw new Error('缺少 T-0143 资产 ' + file)
+}
+await esbuild.build({
+  stdin: {
+    contents: [
+      "export { matchTemplate, fitFeatureFrame, fitSilhouetteFrame, featureConfidence, silhouetteConfidence, transferAnchor } from './src/sprite/match.ts'",
+      "export { autocorrelation, pickPeriod, closureOf } from './src/sprite/loop.ts'",
+      'export const htmlSHA256 = ' + JSON.stringify(createHash('sha256').update(html).digest('hex')),
+      'export function keyModule() { const window = {};',
+      keying.replaceAll(guard, 'p.plate.length === n * 4)'),
+      'return window.SheetKey }',
+      mark,
+      'export { spriteWatermarkDetect as watermarkModule }',
+    ].join('\n'),
+    resolveDir: ROOT,
+    sourcefile: 'sprite-t0143-core.js',
+  },
+  outfile: SPRITE_CORE,
+  bundle: true, platform: 'node', format: 'esm', target: 'node20',
+})
+console.log('[build] sprite-t0143.mjs ' + statSync(SPRITE_CORE).size + ' B')
 
 await esbuild.build({
   entryPoints: [path.join(ROOT, 'src', 'client', 'main.ts')],
