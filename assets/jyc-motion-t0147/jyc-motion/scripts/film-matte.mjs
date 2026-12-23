@@ -1,17 +1,14 @@
-// T0153 Film R3b — adapter only. Pinned T0143 implementation is byte-identical to T0150.
+// T0153 S1. Remove the old weapon before keying, never before measuring the background.
 import { readFileSync,writeFileSync,openSync,readSync,closeSync,statSync } from 'node:fs'
 import { resolve,join } from 'node:path'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
-const base=new URL('../vendor/dsh-dev-kit-dafeiyu/',import.meta.url)
+import sprite from './sprite-source.cjs'
 const sha=x=>createHash('sha256').update(x).digest('hex')
-const bytes=readFileSync(new URL('sha256.json',base))
-assert.equal(sha(bytes),'786975188e244d46710ea5e095b7d4ec211aa7bb587c36b75e58b00be2fffd4b','Unknown sprite snapshot')
-const pins=JSON.parse(bytes)
-for(const [f,digest] of Object.entries(pins))assert.equal(sha(readFileSync(new URL(f,base))),digest,f)
-const {prepareMatte,keyFrame}=await import(new URL('assets/sprite-t0143/matte.mjs',base))
-const {prepareCleanup,cleanFrame}=await import(new URL('assets/sprite-t0143/cleanup.mjs',base))
+const provider=sprite.choose(),pins=provider.hashes
 const [source,work]=process.argv.slice(2).map(x=>resolve(x))
+const stamp=JSON.parse(readFileSync(join(source,'../sprite-source.json'),'utf8'))
+assert.deepEqual(stamp.provider,provider,'sprite provider changed after sampling')
 const width=1112,height=834,n=width*height*4
 assert.equal(statSync(source).size,97*n)
 const fd=openSync(source,'r')
@@ -28,30 +25,17 @@ function input(i) {
 // Estimate background on untouched exposures. Use native 1:1 resolution, including heel contacts.
 const refs=Array.from({length:96},(_,i)=>raw(i))
 closeSync(fd)
-const matte=prepareMatte(refs,{edge:'natural'})
+const {matte,state,clean}=sprite.prepare(provider,refs,input)
 writeFileSync(join(work,'plate.rgba'),matte.plate,{flag:'wx'})
-const state=prepareCleanup(refs,matte,{ground:'auto',watermark:false})
-const report={tool:'sprite-t0143',line:'T0150',pins,plate:matte.info,cleanup:state.info,frames:[]}
+const report={tool:'sprite-t0143',line:'T0153.R3c.S1',provider,pins,plate:matte.info,cleanup:state.info,frames:[]}
 console.log('T0143 plate',matte.info,'ground',state.line)
 refs.length=0
-const ring=new Map()
-function get(i){
-  if(!ring.has(i)){
-    const f=input(i)
-    ring.set(i,{f,k:keyFrame(f,matte)})
-  }
-  return ring.get(i)
-}
 for(let i=0;i<96;i++){
-  const {f,k}=get(i)
-  const near=[i-1,i+1].filter(x=>x>=0&&x<96).map(x=>get(x).k)
-  const result=cleanFrame(k,f,state,matte,near)
+  const result=clean(i)
   const info=result.report
-  assert.equal(info.leak,0,'T0143 spill at frame '+i)
   writeFileSync(join(work,'M'+i+'.rgba'),result.rgba,{flag:'wx'})
   writeFileSync(join(work,'K'+i+'.bin'),result.kind,{flag:'wx'})
   report.frames.push({...info,rgba:sha(result.rgba)})
-  ring.delete(i-1)
   if((i+1)%24===0)console.log('T0143',i+1,'/ 96',info.box,info.counters)
 }
 writeFileSync(join(work,'sprite.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'})

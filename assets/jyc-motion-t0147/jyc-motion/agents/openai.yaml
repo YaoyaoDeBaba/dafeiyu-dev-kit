@@ -1,5 +1,5 @@
 interface:
   display_name: "姜月初骨骼动画"
-  short_description: "从视频采帧或姿势图分件绑骨，复核持械、徒手与动作接缝"
+  short_description: "优先用大肥鱼序列帧采帧抠图，再分件绑骨与复核换装"
   default_prompt: "使用 $jyc-motion 核对原片与样板，在新批次制作指定角色动作，按需要拆换武器并用离线验收台复核过渡帧、握点和接缝。"
   brand_color: "#B8422B"

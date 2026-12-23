@@ -11,22 +11,18 @@ const kit=()=>guard(root,full('projects/dragonfilm'));
 const rig=()=>guard(W.attack(),p.join(W.attack(),'rig'));
 const art=dir=>guard(dir,p.join(dir,'方天画戟.png'));
 const src=()=>guard(L.rawRoot(),p.resolve(L.rawRoot(),'动作视频','Attack.mp4'));
-const snapshot=()=>guard(p.resolve(__dirname,'..'),p.join(__dirname,'../vendor/dsh-dev-kit-dafeiyu'));
+const source=require('./sprite-source.cjs');
 function sprite(){
- const d=snapshot(),catalog=p.join(d,'sha256.json');
- assert.equal(sha(catalog),'786975188e244d46710ea5e095b7d4ec211aa7bb587c36b75e58b00be2fffd4b','sprite pin catalog changed');
- const hashes=json(catalog);
- for(const [name,digest] of Object.entries(hashes))assert.equal(sha(guard(d,p.join(d,name))),digest,'sprite hash '+name);
- assert.equal(files(d).length,7,'sprite unexpected files');
- return {source:'dsh-dev-kit-dafeiyu 0.1.4 / sprite-t0143 (T0150 kit-smoke match)',hashes,adapter:sha(script('film-matte.mjs'))}
+ const s=source.choose();
+ return {source:'dafeiyu-sprite / sprite-t0143',provider:s,hashes:s.hashes,adapter:sha(script('film-matte.mjs'))}
 }
 const py=(name,...args)=>run(python(),['-B',name,...args],root,{stdio:'inherit'});
 const entries=dir=>files(dir).map(f=>record(f,dir));
 const port=r=>({path:r.path,bytes:r.bytes,sha256:r.sha256,sha8:r.sha8});
 const usage=[
  'jyc-motion film | offline sampled attack, weapon sockets, no service calls',
- '  film check                       Verify source, halberd, old rig and local dependency versions',
- '  film sample <new-source>         Freeze recipe, read F00-95 plus the endpoint via A3 sample',
+ '  film check                       Verify installed sprite core or pinned snapshot, source, rig and dependencies',
+ '  film sample <new-source>         Freeze recipe, read F00-95 plus the endpoint via dafeiyu-sprite / T0143',
  '  film build <source> <new-take>   Bake parts, tracks, runtime and offline viewer',
  '  film test <take>                 Offline interaction, capture 3 x 96, verify attachments and strands',
  '  film export <take>               Encode 3 clips, comparisons and evidence',
@@ -63,17 +59,24 @@ function check(){
  const versions={node:process.version,pythonPillowNumpyOpenCV:ver,ffmpeg:run('ffmpeg',['-version']).split('\n')[0],ffprobe:run('ffprobe',['-version']).split('\n')[0]};
  assert(['C:/Program Files (x86)','C:/Program Files'].some(d=>fs.existsSync(d+'/Microsoft/Edge/Application/msedge.exe')),'Edge required');
  const out={sprite:sprite(),verifiedRig:verifyRig(),source:record(src(),L.rawRoot()),halberd:record(art(kit()),kit()),versions};
+ console.log('[sprite]',out.sprite.provider.mode,out.sprite.provider.version,out.sprite.provider.dir,'probe/decode -> prepareMatte -> keyFrame -> cleanFrame');
  console.log('verified',out.source.sha8,out.halberd.sha8,out.verifiedRig,ver);return out
 }
 function sample(b){
  id(b);const proof=check(),ctx=L.sample(action,b),plan=json(p.join(ctx.dir,'sample.json'));
  assert(plan.frames===96&&plan.start===0&&plan.endCheck===96&&plan.keys.length===96&&plan.source.sha256===VIDEO);
+ assert.deepEqual(json(p.join(ctx.input,'sprite-source.json')).provider,proof.sprite.provider);
  write(p.join(ctx.dir,'film-inputs.json'),{...proof,reference:entries(p.join(ctx.input,'ref')).map(port),plan:record(p.join(ctx.dir,'sample.json'),ctx.dir)});
 }
 function frozen(b){
  const dir=actionDir(action,id(b)),seal=json(p.join(dir,'film-inputs.json'));
  verifyEntries([seal.plan],dir);
  const plan=json(p.join(dir,'sample.json')),recipe=guard(dir,p.join(dir,'recipe'));
+ assert.equal(plan.videoMatte,'after-uncover','need a new S1 sample');
+ assert.equal(plan.spriteSource.path,'sprite-source.json');verifyEntries([plan.spriteSource],p.join(dir,'input'));
+ const stamp=json(p.join(dir,'input/sprite-source.json'));
+ assert.deepEqual(stamp.provider,seal.sprite.provider,'different sprite provider');
+ assert(stamp.rawSha===plan.rawSha&&stamp.sha256===VIDEO&&stamp.start===0&&stamp.count===97&&stamp.kind===plan.videoMatte,'sprite source mismatch');
  assert.equal(plan.source.sha256,VIDEO);assert.equal(sha(art(recipe)),POLE);
  verifyEntries(plan.inputs,recipe);assert.equal(files(recipe).length,plan.inputs.length);
  assert.equal(sha(guard(dir,p.join(dir,'input/source.rgba'))),plan.rawSha,'sample pixels changed');
@@ -88,6 +91,7 @@ function build(b,t){
  const old=originals();
  fresh(dst);write(p.join(dst,'old.json'),JSON.stringify(old));
  py(p.join(recipe,'bake.py'),dir,dst,rig(),art(recipe),script('film-matte.mjs'));
+ assert.deepEqual(json(p.join(dst,'matte/sprite.json')).provider,seal.sprite.provider,'sprite changed during build');
  D.desk(dst,dir);
  const m=json(p.join(dst,'rig/dragonfilm.json'));
  assert(m.frames===96&&m.fps===24&&m.keys.length===96);
@@ -150,6 +154,7 @@ function deliver(t,v){
  for(const f of files(p.join(d,'media'))){
    const n=rel(d,f);put(n,['.json','.csv'].includes(p.extname(n))?'proof/'+p.basename(n):n)
  }
+ const sampled=frozen(lock.sourceBatch);copy(p.join(sampled.dir,'input/sprite-source.json'),p.join(out,'proof/sprite-source.json'));
  copy(p.join(actionDir(action,lock.sourceBatch),'sample.json'),p.join(out,'proof/sample.json'));
  copy(p.join(actionDir(action,lock.sourceBatch),'recipe','marks.tsv'),p.join(out,'proof/marks.tsv'));
  copy(p.join(__dirname,'../references/film-contacts.tsv'),p.join(out,'proof/film-contacts.tsv'));

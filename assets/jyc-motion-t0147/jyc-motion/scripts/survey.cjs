@@ -8,7 +8,8 @@ function survey(a,b){
  const hash=sha(input);assert.equal(hash.toUpperCase(),cfg.sha256.toUpperCase());
  const {width:w,height:h,windows,first=0,last}=cfg,n=last-first+1;
  assert(n>0&&w*h*n*4<1.6e9);
- const buf=run('ffmpeg',['-v','error','-xerror','-i',input,'-vf','select=between(n\\,'+first+'\\,'+last+')','-fps_mode','passthrough','-frames:v',String(n),'-f','rawvideo','-pix_fmt','rgba','-'],dest,{encoding:null,maxBuffer:n*w*h*4+1e5});
+ const sprite=require('./sprite-source.cjs').sample(input,dest,cfg,first,n,'survey');
+ const buf=fs.readFileSync(p.join(dest,'source.rgba'));assert.equal(C.sha(p.join(dest,'source.rgba')),sprite.rawSha);
  assert.equal(buf.length,w*h*n*4);
  const get=i=>buf.subarray(i*w*h*4,(i+1)*w*h*4);
  const crop=(data,r)=>{
@@ -42,7 +43,7 @@ function survey(a,b){
    }
    lags.push({k,mean:+(scores.reduce((s,v)=>s+v,0)/scores.length).toFixed(2),best:all.sort((a,b)=>a.score-b.score).slice(0,3)})
  }
- write(p.join(dest,'survey.json'),{cfg,adjacent,lags,source:record(input,L.rawRoot())});
+ write(p.join(dest,'survey.json'),{cfg,sprite,adjacent,lags,source:record(input,L.rawRoot())});
  const best=[...lags].sort((a,b)=>a.mean-b.mean).slice(0,4);console.log(best.map(v=>[v.k,v.mean,v.best.map(z=>z.start).join(',')]));
 }
 module.exports=survey;

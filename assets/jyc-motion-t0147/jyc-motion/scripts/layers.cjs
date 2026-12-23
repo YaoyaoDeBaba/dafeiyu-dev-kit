@@ -3,6 +3,7 @@
 // a list in depth order, and masks in film coordinates. Opaque guards may
 // overlap at physical sockets only. Never encode a full-frame fallback.
 const {assert,fs,p,root,read,json,sha,write,copy,rel,guard,id,mkdir,run,record,fresh,actionDir,product,modelFile}=require('./core.cjs');
+const sprite=require('./sprite-source.cjs');
 const asset=n=>p.resolve(__dirname,'../assets',n);
 const {png}=require('../assets/pixels.cjs'),material=require('../assets/materials.cjs');
 const pad=i=>'F'+String(i).padStart(2,'0');
@@ -25,17 +26,14 @@ function sample(a,b){
  assert(cfg.id===a&&n>1&&Number.isInteger(n)&&Number.isInteger(start)&&start>=0&&fps>0&&w>0&&h>0);
  mkdir(input);
  const raw=p.join(input,'source.rgba');
- let source;
+ let source,trace;
  if(recipe.fixture){
    assert.equal(a,'fixture');source={probe:'generated dummy, no source footage'};const fd=fs.openSync(raw,'wx');
    try{for(let f=0;f<=n;f++)fs.writeSync(fd,recipe.fixture(f%n))}finally{fs.closeSync(fd)}
  }else{
    const src=guard(rawRoot(),p.resolve(rawRoot(),cfg.source));assert.equal(sha(src).toUpperCase(),cfg.sha256.toUpperCase(),'film changed');
-   const probe=JSON.parse(run('ffprobe',['-v','error','-select_streams','v:0','-show_entries','stream=codec_name,width,height,avg_frame_rate,r_frame_rate,nb_frames,duration','-of','json',src])).streams[0];
-   assert.equal(probe.width,w);assert.equal(probe.height,h);assert(Number(probe.nb_frames)>=start+n+1,'source must include the comparison endpoint');
-   const [num,den]=probe.avg_frame_rate.split('/').map(Number);assert(Math.abs(num/den-fps)<.1);
-   source={...record(src,rawRoot()),probe};
-   run('ffmpeg',['-v','error','-xerror','-i',src,'-vf','select=between(n\\,'+start+'\\,'+(start+n)+')','-fps_mode','passthrough','-frames:v',String(n+1),'-pix_fmt','rgba','-f','rawvideo',raw]);
+   trace=sprite.sample(src,input,cfg,start,n+1,sprite.mode(recipe));
+   source={...record(src,rawRoot()),probe:{codec_name:trace.codec,width:w,height:h,avg_frame_rate:trace.rate,nb_frames:String(trace.sourceFrames)}};
  }
  assert.equal(fs.statSync(raw).size,(n+1)*w*h*4);
  const ref=p.join(input,'ref');mkdir(ref);
@@ -60,6 +58,12 @@ function sample(a,b){
  assert(use[0]===0&&use.every((v,i)=>Number.isInteger(v)&&v<n&&(!i||v>use[i-1]))&&[...events].every(f=>use.includes(f)),'keys/events');
  const inputs=require('./core.cjs').files(recipeDir).map(f=>record(f,recipeDir));
  const plan={source,rawSha:sha(raw),inputs,frames:n,start,endCheck:start+n,keys:use,candidates:keys,summary};
+ if(trace){
+   assert.equal(plan.rawSha,trace.rawSha,'sprite raw readback');
+   plan.spriteSource=record(p.join(input,'sprite-source.json'),input);
+   plan.videoMatte=trace.kind;
+   if(trace.kind==='sprite')plan.spriteMatte=sprite.cache(ctx,trace);
+ }
  write(p.join(dir,'sample.json'),plan);
  const cols=cfg.columns||4,rows=cfg.rows||4;
  run('ffmpeg',[...rargs,'-vf','crop='+(r-l)+':'+(bot-t)+':'+l+':'+t+',scale=300:-2,tile='+cols+'x'+rows+':padding=2:margin=2','-start_number','0',p.join(input,'sheet%02d.png')]);
@@ -84,7 +88,9 @@ function profile(c){
 }
 function key(ctx,f){
  const {recipe,cfg}=ctx,{width:w,height:h}=cfg;
- const raw=frame(ctx,f),mat=material(profile(cfg),w,h);
+ const raw=frame(ctx,f);
+ if(!recipe.fixture&&sprite.mode(recipe)==='sprite')return {raw,...sprite.keyed(ctx,f)};
+ const mat=material(profile(cfg),w,h);
  const keyed=mat.keyImage({width:w,height:h,data:raw});
  recipe.refine?.(f,keyed.data,raw,keyed.flame);
  return {raw,data:keyed.data,stats:mat.stats};
@@ -162,7 +168,7 @@ function build(a,b){
  const model={schema:'jyc/2',id:a,title,subtitle,parent:cfg.parent,width,height,fps,frames,bounds,ground,chains,events,hand,keys:plan.keys,views,timeline};
  write(p.join(output,'rig',modelFile(a)),JSON.stringify(model));
  copy(asset('player.js'),p.join(output,'rig/player.js'));
- write(p.join(dir,'assembly.json'),{audits,authored:plan.keys.length,pieces:audits.reduce((s,z)=>s+views[z.f].pieces.length,0),material:profile(cfg)});
+ write(p.join(dir,'assembly.json'),{audits,authored:plan.keys.length,pieces:audits.reduce((s,z)=>s+views[z.f].pieces.length,0),material:plan.videoMatte==='sprite'?{engine:'dafeiyu-sprite/t0143',edge:'natural',sha256:plan.spriteMatte}:profile(cfg)});
  return ctx;
 }
 module.exports={get,sample,build,asset,rawRoot,frame,key,pad,series,polyMask};

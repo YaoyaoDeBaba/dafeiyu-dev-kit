@@ -25,7 +25,7 @@
 新域 `src/sprite-t0143/` 的指南和 CLI 只放在 `assets/sprite-t0143/`，不参与全局技能安装或提示词注入。
 新域按需使用 Node ≥22.14、FFmpeg、ffprobe 和 sharp 0.34.5。安装时保留平台可选依赖。构建会从原工具源码生成 `dist/bundle/sprite-t0143.mjs`，发版需一并入库。
 序列帧新资产含 T-0150 帧数预算与离线验收工作台（`assets/sprite-t0143/budget/`），入口见内置 `SKILL.md` 与 `budget/USAGE.md`。
-骨骼动画工具在 `src/jyc-motion/` + `assets/jyc-motion-t0147/`（A3 基线 + T-0153.R3c 外层 jyc-motion 80 文件：保留 R2 的 `skin` 图片换装工具链，新增 `film` 视频采帧/龙铠三态（剑/戟/徒手）工具链、armament 资源、`references/film*.md`、本地 vendor 的 dsh-dev-kit 快照；SKILL.md 含 HappyWan 视频方法与图片兜底；插件内清单同步为 728 项）。R3d 图集去重仅为候选，未收录。只通过 `jyc_motion_guide` / `jyc_motion_run` 暴露，无房间、工具页、提示段或全局 skill；默认工作副本位于 `DSH_HOME/storages/dsh-dev-kit-dafeiyu/jyc-motion/project-<清单版本>`，按版本隔离旧工作副本。
+骨骼动画工具在 `src/jyc-motion/` + `assets/jyc-motion-t0147/`（A3 基线 + T-0153.R3c-S1：外层 jyc-motion 81 文件，保留 R2 `skin` 与 R3c `film` 工具链，新增 `scripts/sprite-source.cjs` 桥接宿主 sprite 解码/抠图/清边；增加 `projects/dragonfilm/` 15 份龙铠配方；SKILL.md 含 HappyWan 视频方法与图片兜底；插件内清单同步为 744 项，版本 `1.2.0+T0153.R3c.S1`）。保留宿主原有 examples/inventory、checks、旧项目与 R3d 候选不收录。只通过 `jyc_motion_guide` / `jyc_motion_run` 暴露，无房间、工具页、提示段或全局 skill；默认工作副本位于 `DSH_HOME/storages/dsh-dev-kit-dafeiyu/jyc-motion/project-<清单版本>`，按版本隔离旧工作副本。
 
 > **路由准入（2026-12，DSH 0.3.0）**：`webServer.register` 的 `auth` 缺省是 `required`，工具页路由 `/plugins/dafeiyu-sprite/` 显式写 `auth:'anonymous'`（用户是在浏览器里直接打开它的，不声明就是打不开）。准入不是防线：handler 自带 `hostIsLoopback` + origin 检查 + CORS。判据见 `tests/routes-auth.test.ts`。
 

@@ -47,6 +47,8 @@ node $cli bench $action $batch
 node $cli verify $action $batch
 ```
 
+源视频先读[大肥鱼抽帧与抠图](film.md)。`survey` 与 `sample` 共用 T0143 的 probe/decode。通用动作在 sample 生成透明帧，龙铠在 film build 生成。
+
 `fixture` 是全流程自测，换成授权动作再制作。`sample` 封存 `projects/<动作>/`，逐场配方写法见[动作配方](production.md)。`build` 无样片时先执行 sample，已封存时核对配方及原始 RGBA 散列。随后分件、导出、量测、核验。若要在导出前直接编辑 rig，执行 `node -e "require('./jyc-motion/scripts/layers.cjs').build('fixture','批次')"` 后编辑工作副本，再跑 `export`、`measure`、`verify`。新动作的 export 只写尚未导出的本批次。旧样板的导出由其 build 完成。
 
 `survey 动作 选段批次` 需独立 `projects/<动作>/survey.json`，有多个同相位可选时先用，选段和制作要用不同批次。`preflight` 在制作目录写预检表。`inspect` 以同一配方重新抠像，追溯差异出现位置，不重打美术分。详见[待机实例](idle.md)。

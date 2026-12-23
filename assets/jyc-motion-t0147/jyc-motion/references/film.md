@@ -2,6 +2,29 @@
 
 适用于 T-0153 姜月初-龙铠，分支命令为 `film`。查看成品或交给动画程序时读[播放器及调用说明](film-player.md)。复建需要用户提供的原片、配方和旧攻击骨架。R3c 的[发丝、掌指与回环](film-strands.md)列出分区清理、局部复测和附加对照步骤。各批次只写独立工作目录。没有安装、发布或联网生成步骤。
 
+## 用大肥鱼序列帧工具处理源视频（R3c-S1）
+
+先看 `dafeiyu-sprite` 的坐标说明、测色和抠图参数。这里复用插件随附的 `sprite-t0143` 模块。它的 `keyFrame` 调用与序列帧工具页同源的高级抠图，再用相邻帧处理边缘。无需占用工具页、另装全局 skill 或在两个会话之间搬运图片。FFmpeg 和 ffprobe 仍是该模块的解码依赖。
+
+### 从哪个入口开始
+
+- 插件 agent 查看 `jyc_motion_guide({"topic":"film"})`。先执行下方两步，每条返回后再执行下一条。插件维护者应先把本版 15 份龙铠配方放入工作副本。已有副本可给 `jyc_motion_run` 增加绝对路径 `project`。未给 project 时由插件按工具清单版本创建工作区。
+- 命令行使用下文 `film check → film sample → film build → film test`。这四步可直接读授权原片。不要在前面手动抠一次再输入。通用绿幕新动作按[动作配方](production.md)调用 `sample`，无需改成龙铠的动作编号。
+- 只有需要手动判断键色和警告时才额外开工具页。若宿主提供 `sprite_*`，本例用 `sprite_prepare` 传原片绝对路径、start 0、end 4、fps 24，无 loop。用 `sprite_probe_color` 分别查起势和转身帧，spread ≥ 0.05 时检查取样带、变光与遮挡。用实测色调用 `sprite_key_apply` 的 advanced 档，检查 keyedCount、warnings、worst 和 ignored。预览会清掉缓存，另导序列帧前重新 apply。此处的预览只供诊断，不能用缩放、裁边或重新编码的图集替换骨架输入。
+  
+```text
+jyc_motion_run({"command":"film","args":["check"],"rawRoot":"C:/Users/htsd/Downloads/原始资产/角色-姜月初-龙铠"})
+jyc_motion_run({"command":"film","args":["sample","raw01"],"rawRoot":"C:/Users/htsd/Downloads/原始资产/角色-姜月初-龙铠"})
+```
+
+### 实际执行与错误定位
+
+1. **选择模块。** 自动先查同插件目录，再查 DSH_HOME 下的 profiles/desktop/node_modules/dsh-dev-kit-dafeiyu。若设置 `JYC_SPRITE_ROOT` 为插件包绝对路径，将严格使用该位置。六个文件按随包 SHA256 逐件核对，若有工具页也核对其内容指纹。自动查找未命中可用版本时，打印原因并切到同实现的随包快照。显式路径错误、快照损坏均停止。设为 `bundled` 可离线复建。以 `[sprite] plugin` 或 `[sprite] bundled` 的实际输出为准。新插件代码变动后，先核对来源、重做回归再更新指纹。
+2. **抽帧。** `probe` 读取原始显示顺序与时间戳，`decode` 流式解码，按帧号取区间。源坐标左上原点，无自动缩放、裁边、旋转、水印清理、补帧或丢帧。测量和装配保持同一坐标。检查 `input/sprite-source.json` 的 provider、start、count、pts、rawSha。龙铠保留 97 张，最后一张仅作接缝参照。若提示端点缺失、帧率或时间轴不符，核对选段和原素材，禁止复制末帧代替。
+3. **测色与抠图。** 龙铠在 `film build` 执行。用未处理的原帧做 `prepareMatte` 与地面估计，只对去除旧武器后的原尺寸帧执行 `keyFrame` 一次，再用 `cleanFrame` 联查前后帧。保留 R3c 的细发、甲片、掌指和回环处理。避免把量测用的绿差前景当作最终 alpha。不要对模型已开孔的边界重复羽化。
+4. **看结果。** 龙铠查 `work/film/<批次>/matte/sprite.json`，普通动作查采样目录的 `input/sprite/sprite.json`。每帧 leak 统计 alpha ≥ 16 且 G 大于 max(R,B) 加 8 的像素。泄漏、无可靠绿幕或文件不匹配时停下。检查真实绿色饰品、半透明效果和前景触边，不能只凭零泄漏判断清晰度。深浅底看发丝、绒领和甲缘，原尺寸对比掌指与护腕，再查 F22–27、F45–50、F65–69、F89–95→00。用原速确认没有闪烁或接缝跳动。
+5. **换批次。** `film sample` 后不要切换提供方或移动依赖。显式变更路径、插件升级、配方调整、R3c 工作批次升级均从新标签采样。成品离线回放不依赖插件路径。原插件、R3c 批次与已验收图集全部保留。
+
 ## 判断是否适用
 
 优先看原片的动作、镜头和轮廓。这个镜头在绿幕上连续演出四击，发梢、龙角和披风有真实的逐帧变化。保留这些变化，先取得不带武器的身体，再以握点为轴绘制装备。角色每个姿势有自己的骨架局部坐标和部件图集，三种状态共用它们。旧剑的节奏和特效直接取自原攻击。视频中的长戟完全随画面运动，无法通过换一层纹理卸下，必须先消除原片的戟、尾绸、光轨和被遮的色块。
@@ -49,7 +72,7 @@ node $m film audit review01
 | 命令 | 结果与复核 |
 |---|---|
 | `check` | 校验原片、原画戟、旧 rig、依赖和字体。原始素材不动 |
-| `sample` | 复用 A3 采帧，冻结到 `work/raw01/dragonfilm`。对照源的实际帧号，保留第 97 张以检查结尾。F00–95 全采，含 F04 |
+| `sample` | 复用大肥鱼 T0143 按显示顺序采帧，沿用 A3 的选姿势和分镜，冻结到 `work/raw01/dragonfilm`。对照源的实际帧号，保留第 97 张以检查结尾。F00–95 全采，含 F04 |
 | `build` | 从已冻结的配方及旧装备生成 `work/film/test01/rig`、独立 `index.html` 与 `build.json`。先看空手是否干净，再逐种装回 |
 | `test` | 离线 Edge 交互、连播、换武器、逐帧回读。看 `review/playback.json`、`review/controls.json`、`exports/inspect.json` 和 `measure.json`。验收台生成的视口截图只用于离线检查 |
 | `export` | 三个四秒单片、手机原速与慢放、原片四格、十张图，逐帧解码核对，结果存 `media/video-check.json` |
@@ -85,7 +108,7 @@ node $m film audit review01
 
 ### 最后核对两种底色
 
-保留 dsh-dev-kit-dafeiyu 0.1.4 中 sprite-t0143 的六个文件，逐字节核对 T0150 验证副本。来源和原始 SHA256 见 `jyc-motion/vendor/dsh-dev-kit-dafeiyu/sha256.json`。采帧、构建、复测各阶段验证固定指纹。先从未经处理的原片取 12 帧运行 `prepareMatte`，边缘模式 natural，估计背景为 RGB (62,99,51)。自动找地面 y=774，不启用水印清理。原画手里的武器和亮弧去掉后逐帧执行 `keyFrame`，`cleanFrame` 同看前后一帧。原件只读，输出另存。
+优先使用插件 T0143。实测插件 0.1.5 的六个文件与随包 0.1.4 快照和 T0150 验证副本一致。来源和原始 SHA256 见 `jyc-motion/vendor/dsh-dev-kit-dafeiyu/sha256.json`。采帧、构建、复测各阶段验证固定指纹。先从未经处理的原片取 12 帧运行 `prepareMatte`，边缘模式 natural，估计背景为 RGB (62,99,51)。自动找地面 y=774，不启用水印清理。原画手里的武器和亮弧去掉后逐帧执行 `keyFrame`，`cleanFrame` 同看前后一帧。原件只读，输出另存。
 
 本片身体没有独立半透明烟火。对被误作火星或烟的酒红发丝、毛领、披风和金边，沿局部前景与背景颜色估计透明度，再沿轮廓切向平滑锯齿，保留金角软光。F89–95 回接前后都检查去溢色结果。这里对角色颜色的约束不能用于绿衣角色、带真实绿光的画面或独立装备。戟尾青绳不在角色层。
 

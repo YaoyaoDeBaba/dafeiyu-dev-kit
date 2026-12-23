@@ -13,21 +13,24 @@ const assets = path.join(project, 'assets', 'jyc-motion-t0147')
 const log = () => {}
 const sha8 = (text: string) => createHash('sha256').update(readFileSync(text)).digest('hex').slice(0, 8).toUpperCase()
 
-test('jyc-motion agent 通道：A3+T0153.R3c 资产完整且无全局技能/提示词注入', () => {
+test('jyc-motion agent 通道：A3+T0153.R3c.S1 资产完整且无全局技能/提示词注入', () => {
   const manifest = JSON.parse(readFileSync(path.join(assets, 'manifest.json'), 'utf8')) as { version: string; files: Array<{ path: string; bytes: number; sha256: string }> }
-  assert.equal(manifest.version, '1.2.0+T0153.R3c')
-  assert.equal(manifest.files.length, 728)
+  assert.equal(manifest.version, '1.2.0+T0153.R3c.S1')
+  assert.equal(manifest.files.length, 744)
   for (const rel of [
     'jyc-motion/SKILL.md', 'jyc-motion/scripts/motion.cjs', 'jyc-motion/scripts/wardrobe.cjs',
     'jyc-motion/scripts/skin-cut.mjs', 'jyc-motion/scripts/film.cjs', 'jyc-motion/scripts/film-test.mjs',
+    'jyc-motion/scripts/sprite-source.cjs', 'projects/dragonfilm/bake.py', 'projects/dragonfilm/armory.py',
     'jyc-motion/references/wardrobe.md', 'jyc-motion/references/film.md', 'jyc-motion/references/film-strands.md',
     'jyc-motion/assets/wardrobe/baseline.json', 'jyc-motion/assets/armament.js',
     'jyc-motion/vendor/dsh-dev-kit-dafeiyu/sha256.json', 'examples/viewer/idle/index.html', 'manifest.json',
   ]) {
     assert.ok(existsSync(path.join(assets, rel)), '缺少 A3+T0153.R3c 资产 ' + rel)
   }
-  assert.equal(sha8(path.join(assets, 'jyc-motion', 'SKILL.md')), '2E73DE2C', 'R3c SKILL.md 与交接 SHA8 一致')
-  assert.equal(sha8(path.join(assets, 'jyc-motion', 'references', 'film.md')), 'D2B699A5', 'film.md 与交接 SHA8 一致')
+  assert.equal(sha8(path.join(assets, 'jyc-motion', 'SKILL.md')), '3943EBD2', 'R3c-S1 SKILL.md 与交接 SHA8 一致')
+  assert.equal(sha8(path.join(assets, 'jyc-motion', 'references', 'film.md')), '158E3EB0', 'film.md 与交接 SHA8 一致')
+  assert.equal(sha8(path.join(assets, 'jyc-motion', 'scripts', 'film.cjs')), '74FF39B0', 'film.cjs 与 S1 一致')
+  assert.equal(sha8(path.join(assets, 'jyc-motion', 'scripts', 'sprite-source.cjs')), 'DA720109', 'sprite-source.cjs 与 S1 一致')
   assert.equal(sha8(path.join(assets, 'jyc-motion', 'scripts', 'motion.cjs')), 'E091D3D2', '新版 motion.cjs 一致')
   const skill = readFileSync(path.join(assets, 'jyc-motion', 'SKILL.md'), 'utf8')
   assert.match(skill, /HappyWan/)
@@ -53,7 +56,7 @@ test('jyc_motion_guide：按需读内置 SKILL 与各 reference，默认 skill',
   await assert.rejects(() => guide.execute({ topic: '../outside' }), /可用值/)
 })
 
-test('jyc_motion_run：默认自动准备 DSH_HOME 工作副本并跑通 check（728/728，errors=[]）与 skin/film help', async () => {
+test('jyc_motion_run：默认自动准备 DSH_HOME 工作副本并跑通 check（744/744，errors=[]）与 skin/film help', async () => {
   const home = mkdtempSync(path.join(path.dirname(project), '.jyc-motion-test-'))
   const runner = createMotionRunner(assets, home)
   try {
@@ -61,12 +64,13 @@ test('jyc_motion_run：默认自动准备 DSH_HOME 工作副本并跑通 check�
     const result = JSON.parse(raw) as { ok: boolean; command: string; projectRoot: string; stdout: string }
     assert.equal(result.ok, true)
     assert.equal(result.command, 'check')
-    assert.equal(result.projectRoot, path.join(home, 'storages', 'dsh-dev-kit-dafeiyu', 'jyc-motion', 'project-1.2.0_T0153.R3c'))
+    assert.equal(result.projectRoot, path.join(home, 'storages', 'dsh-dev-kit-dafeiyu', 'jyc-motion', 'project-1.2.0_T0153.R3c.S1'))
     assert.match(result.stdout, /verified /)
-    assert.match(result.stdout, /"checked":728/)
+    assert.match(result.stdout, /"checked":744/)
     assert.match(result.stdout, /"errors":\[\]/)
     assert.ok(existsSync(path.join(result.projectRoot, 'examples', 'viewer', 'idle', 'index.html')))
-    assert.equal(sha8(path.join(result.projectRoot, 'jyc-motion', 'SKILL.md')), '2E73DE2C', '工作副本种子来自新版资产')
+    assert.equal(sha8(path.join(result.projectRoot, 'jyc-motion', 'SKILL.md')), '3943EBD2', '工作副本种子来自新版资产')
+    assert.ok(existsSync(path.join(result.projectRoot, 'projects', 'dragonfilm', 'bake.py')))
     const skinRaw = await runner.execute('run', { command: 'skin', args: ['help'] })
     const skin = JSON.parse(skinRaw) as { ok: boolean; command: string; stdout: string }
     assert.equal(skin.ok, true)
