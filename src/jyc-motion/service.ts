@@ -50,7 +50,12 @@ function seed(src: string, dst: string, top = false): void {
   }
 }
 function ensureProject(assetRoot: string, dshHome: string): string {
-  const dest = path.join(path.resolve(dshHome), 'storages', 'dsh-dev-kit-dafeiyu', 'jyc-motion', 'project')
+  let tag = 'a3'
+  try {
+    const manifest = JSON.parse(readFileSync(path.join(assetRoot, 'manifest.json'), 'utf8')) as { version?: string }
+    tag = String(manifest.version ?? 'a3').replace(/[^A-Za-z0-9._-]+/g, '_')
+  } catch { /* fallback tag */ }
+  const dest = path.join(path.resolve(dshHome), 'storages', 'dsh-dev-kit-dafeiyu', 'jyc-motion', 'project-' + tag)
   const ready = existsSync(path.join(dest, 'manifest.json')) &&
     existsSync(path.join(dest, 'examples')) &&
     existsSync(path.join(dest, 'projects')) &&

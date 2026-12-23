@@ -1,7 +1,7 @@
 {
   "id": "A3",
   "kind": "portable",
-  "version": "1.2.0",
+  "version": "1.2.0+T0153.R2",
   "created": "2026-12-22T11:20:13.534Z",
   "root": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3",
   "entry": "jyc-motion/scripts/motion.cjs",
@@ -4476,9 +4476,9 @@
     {
       "path": "jyc-motion/SKILL.md",
       "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\SKILL.md",
-      "bytes": 4048,
-      "sha256": "6d5150d722a4f6624be55975b0fc25fa4eb37a77db35232c1625a72354994f21",
-      "sha8": "6D5150D7"
+      "bytes": 5827,
+      "sha256": "c709ab7d3c46b3b7c6526ec1026017dfe7ddc9d3de0594b8795ebd57a43e9bf9",
+      "sha8": "C709AB7D"
     },
     {
       "path": "jyc-motion/agents/openai.yaml",
@@ -4551,6 +4551,48 @@
       "sha8": "C39C8B99"
     },
     {
+      "path": "jyc-motion/assets/wardrobe/attack.js",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\wardrobe\\attack.js",
+      "bytes": 10960,
+      "sha256": "cbe1266e86e2844e667574740d185fd209ff668c60aae90e606fdff16f55b963",
+      "sha8": "CBE1266E"
+    },
+    {
+      "path": "jyc-motion/assets/wardrobe/baseline.json",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\wardrobe\\baseline.json",
+      "bytes": 12454,
+      "sha256": "f77fd30cc6fbd85f173e6411ec2ad5898900e15abd90eaeb50074d9e18666399",
+      "sha8": "F77FD30C"
+    },
+    {
+      "path": "jyc-motion/assets/wardrobe/engine.js",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\wardrobe\\engine.js",
+      "bytes": 3677,
+      "sha256": "6e9ffa8d66acbd44981d6cf4d76e7087dc46b261e16481f0f59de7711b628381",
+      "sha8": "6E9FFA8D"
+    },
+    {
+      "path": "jyc-motion/assets/wardrobe/key-rig.js",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\wardrobe\\key-rig.js",
+      "bytes": 10295,
+      "sha256": "0c4243ca71e0cc63d7ea08de48c15b8a6898459ddff5e60bf8472fee313902e5",
+      "sha8": "0C4243CA"
+    },
+    {
+      "path": "jyc-motion/assets/wardrobe/overlay.js",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\wardrobe\\overlay.js",
+      "bytes": 1083,
+      "sha256": "99c23aa0c15350648eb8c3c0796d9817fdd6417589cc2fc5c29b6d68ee3e4dff",
+      "sha8": "99C23AA0"
+    },
+    {
+      "path": "jyc-motion/assets/wardrobe/rig-skin.js",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\wardrobe\\rig-skin.js",
+      "bytes": 14360,
+      "sha256": "6960e8fa4f60c1292ea5266b966dbcbc9098bd98b73dc2671ba0a4d23310606d",
+      "sha8": "6960E8FA"
+    },
+    {
       "path": "jyc-motion/references/cases.md",
       "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\references\\cases.md",
       "bytes": 3685,
@@ -4591,6 +4633,13 @@
       "bytes": 6165,
       "sha256": "20c71bc2a6e85b3eeb0fd7ac3881b032f32e8e7ff13e9c467d84689f736fe3e2",
       "sha8": "20C71BC2"
+    },
+    {
+      "path": "jyc-motion/references/wardrobe.md",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\references\\wardrobe.md",
+      "bytes": 9514,
+      "sha256": "1a84adfec245b2d30bb096ff772fbc4173737ef1830268843af55b8a92db5fff",
+      "sha8": "1A84ADFE"
     },
     {
       "path": "jyc-motion/scripts/action.cjs",
@@ -4686,9 +4735,9 @@
     {
       "path": "jyc-motion/scripts/motion.cjs",
       "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\motion.cjs",
-      "bytes": 2158,
-      "sha256": "3c27e1e882784288e8bfe1b57cee8a89cdcf4081983f0bf1d2b57b88ec9bd2f0",
-      "sha8": "3C27E1E8"
+      "bytes": 2293,
+      "sha256": "2cc030bf2d925bc3a31b322e673e46ae6ff116d6073c42bd444ae1592105aeef",
+      "sha8": "2CC030BF"
     },
     {
       "path": "jyc-motion/scripts/post.cjs",
@@ -4719,6 +4768,83 @@
       "sha8": "6CC84417"
     },
     {
+      "path": "jyc-motion/scripts/skin-audit.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\skin-audit.cjs",
+      "bytes": 7397,
+      "sha256": "154055c63ff7917b49dfe6dec9c065933bd018e7302c03a2d2be52b0912ee38f",
+      "sha8": "154055C6"
+    },
+    {
+      "path": "jyc-motion/scripts/skin-controls.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\skin-controls.mjs",
+      "bytes": 5214,
+      "sha256": "9ae7b2796581b85ddcf31242d1650c7419f5eabb7b0fba11700c6c6144b56a98",
+      "sha8": "9AE7B279"
+    },
+    {
+      "path": "jyc-motion/scripts/skin-cut.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\skin-cut.mjs",
+      "bytes": 12133,
+      "sha256": "a7e934a4554ad2be822b23a5c6a3330411d335a093e76db325c34af5f19eb70d",
+      "sha8": "A7E934A4"
+    },
+    {
+      "path": "jyc-motion/scripts/skin-desk.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\skin-desk.cjs",
+      "bytes": 8015,
+      "sha256": "29dfdb03aee753cd43108eae716b51224852e6d9e3b27732575b374b5a1a9408",
+      "sha8": "29DFDB03"
+    },
+    {
+      "path": "jyc-motion/scripts/skin-export.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\skin-export.cjs",
+      "bytes": 6933,
+      "sha256": "a9c0145c5ee7d72e533c70f6c06eec79cd0fdc58610075bb82d541a1d6fb2991",
+      "sha8": "A9C0145C"
+    },
+    {
+      "path": "jyc-motion/scripts/skin-geom.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\skin-geom.mjs",
+      "bytes": 2908,
+      "sha256": "c8a77a6d4a1e172e87a76e6114eb3b4642b3e2ab152b034037f11966a540d9c2",
+      "sha8": "C8A77A6D"
+    },
+    {
+      "path": "jyc-motion/scripts/skin-keys.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\skin-keys.cjs",
+      "bytes": 7769,
+      "sha256": "2a66aa540b5f95e47731f4777972e5b1e31a617c6f1ec419e7c45a44ddfc4e74",
+      "sha8": "2A66AA54"
+    },
+    {
+      "path": "jyc-motion/scripts/skin-media.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\skin-media.cjs",
+      "bytes": 2734,
+      "sha256": "48da396522c5c7f027d9bccf461b07e6c293180e507e0d1ae3e15e1ff13e8050",
+      "sha8": "48DA3965"
+    },
+    {
+      "path": "jyc-motion/scripts/skin-optimize.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\skin-optimize.cjs",
+      "bytes": 3424,
+      "sha256": "03cb92d132d87aa3c5d1b93dbb28fa7df295f62a918b785041231a3a86f1a6f9",
+      "sha8": "03CB92D1"
+    },
+    {
+      "path": "jyc-motion/scripts/skin-proof.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\skin-proof.mjs",
+      "bytes": 4063,
+      "sha256": "f6f98a6ca2160c283482ff7c4259c32eef21ff40ce7f5dde9d4228e19f8b0694",
+      "sha8": "F6F98A6C"
+    },
+    {
+      "path": "jyc-motion/scripts/skin-reel.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\skin-reel.mjs",
+      "bytes": 10956,
+      "sha256": "03050a7876e906c277e54d9af6771c0f1983fe2f3a20d5b097c51cabe53e3413",
+      "sha8": "03050A78"
+    },
+    {
       "path": "jyc-motion/scripts/survey.cjs",
       "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\survey.cjs",
       "bytes": 2631,
@@ -4738,6 +4864,13 @@
       "bytes": 11755,
       "sha256": "7e518b18b07a0731380d49d411d7dabeee4aac97647ee979992bf815606924e1",
       "sha8": "7E518B18"
+    },
+    {
+      "path": "jyc-motion/scripts/wardrobe.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\wardrobe.cjs",
+      "bytes": 6506,
+      "sha256": "9ef1e6e91ff2dc617b27ecf5e4b50a89615de5df8b9092d08f457ae5eb65d3be",
+      "sha8": "9EF1E6E9"
     },
     {
       "path": "projects/fixture/action.cjs",
@@ -4809,5 +4942,6 @@
       "sha256": "909ec2218dbde9f2a11aaafc030890b642cf64fd0c69023a98f09a4768dd70f8",
       "sha8": "909EC221"
     }
-  ]
+  ],
+  "updated": "2026-12-23"
 }

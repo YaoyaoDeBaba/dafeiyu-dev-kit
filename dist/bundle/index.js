@@ -10705,7 +10705,7 @@ import { copyFileSync, existsSync as existsSync6, linkSync, mkdirSync as mkdirSy
 import path8 from "node:path";
 
 // src/jyc-motion/types.ts
-var TOPICS2 = ["skill", "commands", "production", "measurement", "viewer", "cases", "idle"];
+var TOPICS2 = ["skill", "commands", "production", "measurement", "viewer", "cases", "idle", "wardrobe"];
 var COMMANDS = [
   "help",
   "doctor",
@@ -10730,7 +10730,8 @@ var COMMANDS = [
   "bench",
   "verify",
   "deliver",
-  "audit"
+  "audit",
+  "skin"
 ];
 var TOPIC_FILES = {
   skill: "SKILL.md",
@@ -10739,14 +10740,15 @@ var TOPIC_FILES = {
   measurement: "references/measurement.md",
   viewer: "references/viewer.md",
   cases: "references/cases.md",
-  idle: "references/idle.md"
+  idle: "references/idle.md",
+  wardrobe: "references/wardrobe.md"
 };
 var fields2 = {
   guide: {
     topic: { type: "string", enum: TOPICS2, description: "skill=\u603B\u64CD\u4F5C\u5361\uFF08\u9ED8\u8BA4\uFF09\uFF1B\u5176\u4F59\u4E3A jyc-motion/references \u5BF9\u5E94\u53C2\u8003" }
   },
   run: {
-    command: { type: "string", enum: COMMANDS, description: "motion.cjs \u5B50\u547D\u4EE4\uFF0C\u5982 help / doctor / check / sample / build / verify / viewer" },
+    command: { type: "string", enum: COMMANDS, description: "motion.cjs \u5B50\u547D\u4EE4\uFF0C\u5982 help / doctor / check / sample / build / verify / viewer / skin" },
     args: { type: "array", items: { type: "string" }, description: "\u6309\u547D\u4EE4\u53C2\u8003\u9010\u4E2A\u4F20\u5165\u7684\u53C2\u6570\uFF08\u4E0D\u7ECF\u8FC7 shell\uFF09" },
     project: { type: "string", description: "JYC_PROJECT \u5DE5\u4F5C\u6839\u7EDD\u5BF9\u8DEF\u5F84\uFF1B\u4E0D\u4F20\u5219\u7528 DSH_HOME \u4E0B\u81EA\u52A8\u4ECE\u63D2\u4EF6\u8D44\u4EA7\u51C6\u5907\u7684\u53EF\u5199\u5DE5\u4F5C\u526F\u672C" },
     rawRoot: { type: "string", description: "\u53EF\u9009\uFF1AJYC_RAW\uFF0C\u89D2\u8272\u539F\u59CB\u8D44\u4EA7\u6839\u7EDD\u5BF9\u8DEF\u5F84" }
@@ -10807,7 +10809,13 @@ function seed(src, dst, top = false) {
   }
 }
 function ensureProject(assetRoot, dshHome) {
-  const dest = path8.join(path8.resolve(dshHome), "storages", "dsh-dev-kit-dafeiyu", "jyc-motion", "project");
+  let tag = "a3";
+  try {
+    const manifest = JSON.parse(readFileSync5(path8.join(assetRoot, "manifest.json"), "utf8"));
+    tag = String(manifest.version ?? "a3").replace(/[^A-Za-z0-9._-]+/g, "_");
+  } catch {
+  }
+  const dest = path8.join(path8.resolve(dshHome), "storages", "dsh-dev-kit-dafeiyu", "jyc-motion", "project-" + tag);
   const ready = existsSync6(path8.join(dest, "manifest.json")) && existsSync6(path8.join(dest, "examples")) && existsSync6(path8.join(dest, "projects")) && existsSync6(path8.join(dest, "checks")) && existsSync6(path8.join(dest, "jyc-motion"));
   if (!ready) seed(assetRoot, dest, true);
   return dest;
@@ -10916,8 +10924,8 @@ function buildJycMotionTools(service) {
     execute: (args = {}, exec) => service.execute(op, args, exec)
   });
   return [
-    tool("guide", "\u6309\u9700\u8BFB\u9AA8\u9ABC\u52A8\u753B jyc-motion \u6280\u80FD\u4E0E\u53C2\u8003\uFF08agent \u901A\u9053\uFF09\uFF1Atopic=skill(\u9ED8\u8BA4)|commands|production|measurement|viewer|cases|idle\u3002"),
-    tool("run", "\u8FD0\u884C jyc-motion \u9AA8\u9ABC\u52A8\u753B CLI\uFF08agent \u901A\u9053\uFF0C\u65E0\u4EBA\u7C7B\u754C\u9762\uFF09\u3002command \u53D6 help/doctor/check/sample/build/verify/viewer \u7B49\uFF1Bargs \u6309 guide \u53C2\u8003\u4F20\u3002\u4E0D\u5E26 project \u65F6\u81EA\u52A8\u5728 DSH_HOME \u4E0B\u51C6\u5907\u53EF\u5199\u5DE5\u4F5C\u526F\u672C\u3002", ["command"])
+    tool("guide", "\u6309\u9700\u8BFB\u9AA8\u9ABC\u52A8\u753B jyc-motion \u6280\u80FD\u4E0E\u53C2\u8003\uFF08agent \u901A\u9053\uFF09\uFF1Atopic=skill(\u9ED8\u8BA4)|commands|production|measurement|viewer|cases|idle|wardrobe\uFF08\u56FE\u7247\u6362\u88C5\u624B\u518C\uFF09\u3002"),
+    tool("run", "\u8FD0\u884C jyc-motion \u9AA8\u9ABC\u52A8\u753B CLI\uFF08agent \u901A\u9053\uFF0C\u65E0\u4EBA\u7C7B\u754C\u9762\uFF09\u3002command \u53D6 help/doctor/check/sample/build/verify/viewer/skin \u7B49\uFF1Bargs \u6309 guide \u53C2\u8003\u4F20\u3002\u4E0D\u5E26 project \u65F6\u81EA\u52A8\u5728 DSH_HOME \u4E0B\u51C6\u5907\u6309\u7248\u672C\u9694\u79BB\u7684\u53EF\u5199\u5DE5\u4F5C\u526F\u672C\u3002", ["command"])
   ];
 }
 
