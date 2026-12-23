@@ -1,7 +1,7 @@
 {
   "id": "A3",
   "kind": "portable",
-  "version": "1.2.0+T0153.R2",
+  "version": "1.2.0+T0153.R3c",
   "created": "2026-12-22T11:20:13.534Z",
   "root": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3",
   "entry": "jyc-motion/scripts/motion.cjs",
@@ -4476,16 +4476,30 @@
     {
       "path": "jyc-motion/SKILL.md",
       "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\SKILL.md",
-      "bytes": 5827,
-      "sha256": "c709ab7d3c46b3b7c6526ec1026017dfe7ddc9d3de0594b8795ebd57a43e9bf9",
-      "sha8": "C709AB7D"
+      "bytes": 8015,
+      "sha256": "2e73de2c65285647ed391c1b342fa39ef844f232c237c33cb5cbaa6e7e2f0e6d",
+      "sha8": "2E73DE2C"
     },
     {
       "path": "jyc-motion/agents/openai.yaml",
       "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\agents\\openai.yaml",
-      "bytes": 308,
-      "sha256": "6a13465df74f3a3df40d851fb79c588fe65902cdafca892f599e6c8fd961f82d",
-      "sha8": "6A13465D"
+      "bytes": 359,
+      "sha256": "6e89d1dac49b402b93c24872f9edd9ffbaae67b752c8cbd025631aeed4326556",
+      "sha8": "6E89D1DA"
+    },
+    {
+      "path": "jyc-motion/assets/armament.css",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\armament.css",
+      "bytes": 2592,
+      "sha256": "613e29d11ca8964eceacd4ac4e465d22debdc0ed617f76046f3c6eeb0eb8a602",
+      "sha8": "613E29D1"
+    },
+    {
+      "path": "jyc-motion/assets/armament.js",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\armament.js",
+      "bytes": 5718,
+      "sha256": "39741bd2a83b01326bc89551be46e7c6615ae27692e15546adc427ce1cc05ea8",
+      "sha8": "39741BD2"
     },
     {
       "path": "jyc-motion/assets/controls.js",
@@ -4607,6 +4621,34 @@
       "sha8": "5CDC9AED"
     },
     {
+      "path": "jyc-motion/references/film-contacts.tsv",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\references\\film-contacts.tsv",
+      "bytes": 2585,
+      "sha256": "e883f464473120476f5ff6b9b15c6664f384670e3a02455ec26e6eb9f8d92225",
+      "sha8": "E883F464"
+    },
+    {
+      "path": "jyc-motion/references/film-player.md",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\references\\film-player.md",
+      "bytes": 8328,
+      "sha256": "1216d8e1beeff29354e0f4808ed8056cb6eb28961573dd04e7706b80d73aeef6",
+      "sha8": "1216D8E1"
+    },
+    {
+      "path": "jyc-motion/references/film-strands.md",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\references\\film-strands.md",
+      "bytes": 7621,
+      "sha256": "5282c23155d86c959c39fad376b1d5a6a9ec5e0295478d87f484da1fcdcbd6af",
+      "sha8": "5282C231"
+    },
+    {
+      "path": "jyc-motion/references/film.md",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\references\\film.md",
+      "bytes": 16835,
+      "sha256": "d2b699a59803b05bdaf74d3b9151c93d99277e4c3457544cdc4f89867bd9b624",
+      "sha8": "D2B699A5"
+    },
+    {
       "path": "jyc-motion/references/idle.md",
       "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\references\\idle.md",
       "bytes": 5223,
@@ -4705,6 +4747,76 @@
       "sha8": "8C8F8D55"
     },
     {
+      "path": "jyc-motion/scripts/film-audit.py",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\film-audit.py",
+      "bytes": 8033,
+      "sha256": "8eae4bc1f3bf620c22cc182b4259cc4b1531b75d7180de05f97f833b36fc7ad6",
+      "sha8": "8EAE4BC1"
+    },
+    {
+      "path": "jyc-motion/scripts/film-desk.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\film-desk.cjs",
+      "bytes": 10031,
+      "sha256": "ca3de433872be7e80fe3e92e7c3dd129e5b3dfd69cf169d2994f961c7d5d7c1c",
+      "sha8": "CA3DE433"
+    },
+    {
+      "path": "jyc-motion/scripts/film-matte.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\film-matte.mjs",
+      "bytes": 2665,
+      "sha256": "2a4aa0d4c0d4b0e2c1563179ad0b48fcbbff15097f2f7b446c0e324c4af62f93",
+      "sha8": "2A4AA0D4"
+    },
+    {
+      "path": "jyc-motion/scripts/film-media.py",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\film-media.py",
+      "bytes": 13203,
+      "sha256": "8fd48574b6744f8ada06eb1925d24a88b357556b86bb3eab0a4c47ebf63fb20f",
+      "sha8": "8FD48574"
+    },
+    {
+      "path": "jyc-motion/scripts/film-render.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\film-render.mjs",
+      "bytes": 14145,
+      "sha256": "f425a4416cac22216d4181408a1aa9b9ca3fa1a41bc03e83325233abfe2b147a",
+      "sha8": "F425A441"
+    },
+    {
+      "path": "jyc-motion/scripts/film-screen.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\film-screen.mjs",
+      "bytes": 1999,
+      "sha256": "e8e6d6f1e25baff8a268f7b1212e884e5d006232f386b2e87c9bf1dbe4b4f76a",
+      "sha8": "E8E6D6F1"
+    },
+    {
+      "path": "jyc-motion/scripts/film-strands.py",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\film-strands.py",
+      "bytes": 14811,
+      "sha256": "f1e7b69c285d2427e09f737eec80ce9f64886c992a66f03037adaed3a917982f",
+      "sha8": "F1E7B69C"
+    },
+    {
+      "path": "jyc-motion/scripts/film-test.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\film-test.mjs",
+      "bytes": 8834,
+      "sha256": "7c3011c10731b6a14215634b1e76809a09cd163c903ae117cd869d7a358cb60c",
+      "sha8": "7C3011C1"
+    },
+    {
+      "path": "jyc-motion/scripts/film.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\film.cjs",
+      "bytes": 10951,
+      "sha256": "1d066e9e92b7f87b7c09b2cdc7933e41977c7ee63d0d98f0e0e66c8e6dd1f590",
+      "sha8": "1D066E9E"
+    },
+    {
+      "path": "jyc-motion/scripts/film_checks.py",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\film_checks.py",
+      "bytes": 12890,
+      "sha256": "79dba26e9aa9f58df616dd7e8ac9fc7f2a106a7be044bce8ec45c540c0504d0c",
+      "sha8": "79DBA26E"
+    },
+    {
       "path": "jyc-motion/scripts/gates.cjs",
       "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\gates.cjs",
       "bytes": 8494,
@@ -4735,9 +4847,9 @@
     {
       "path": "jyc-motion/scripts/motion.cjs",
       "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\motion.cjs",
-      "bytes": 2293,
-      "sha256": "2cc030bf2d925bc3a31b322e673e46ae6ff116d6073c42bd444ae1592105aeef",
-      "sha8": "2CC030BF"
+      "bytes": 2446,
+      "sha256": "e091d3d218fca0d2f3336d2ffe3420deb134654360802d7f3c01d2e9e2946763",
+      "sha8": "E091D3D2"
     },
     {
       "path": "jyc-motion/scripts/post.cjs",
@@ -4871,6 +4983,55 @@
       "bytes": 6506,
       "sha256": "9ef1e6e91ff2dc617b27ecf5e4b50a89615de5df8b9092d08f457ae5eb65d3be",
       "sha8": "9EF1E6E9"
+    },
+    {
+      "path": "jyc-motion/vendor/dsh-dev-kit-dafeiyu/assets/sprite-t0143/cleanup.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\vendor\\dsh-dev-kit-dafeiyu\\assets\\sprite-t0143\\cleanup.mjs",
+      "bytes": 20037,
+      "sha256": "b896925ef2c3320e1145b24f59e417206fe8eba8ef73313c2a6ecae6955efe05",
+      "sha8": "B896925E"
+    },
+    {
+      "path": "jyc-motion/vendor/dsh-dev-kit-dafeiyu/assets/sprite-t0143/lib/base.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\vendor\\dsh-dev-kit-dafeiyu\\assets\\sprite-t0143\\lib\\base.mjs",
+      "bytes": 7106,
+      "sha256": "1564dcb2bc1358b43ec7e0a49506fc2484e343bdd5e80b6611706207d9e861df",
+      "sha8": "1564DCB2"
+    },
+    {
+      "path": "jyc-motion/vendor/dsh-dev-kit-dafeiyu/assets/sprite-t0143/lib/masks.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\vendor\\dsh-dev-kit-dafeiyu\\assets\\sprite-t0143\\lib\\masks.mjs",
+      "bytes": 3952,
+      "sha256": "82958a976c88a9de7ef46966cbbac788e8df833fb58b6816ef69170a4c84d6c1",
+      "sha8": "82958A97"
+    },
+    {
+      "path": "jyc-motion/vendor/dsh-dev-kit-dafeiyu/assets/sprite-t0143/lib/upstream.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\vendor\\dsh-dev-kit-dafeiyu\\assets\\sprite-t0143\\lib\\upstream.mjs",
+      "bytes": 786,
+      "sha256": "467a805667a57fbe06203321e1cd5d8597dd76c59026f4af7c5c0c514459ff95",
+      "sha8": "467A8056"
+    },
+    {
+      "path": "jyc-motion/vendor/dsh-dev-kit-dafeiyu/assets/sprite-t0143/matte.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\vendor\\dsh-dev-kit-dafeiyu\\assets\\sprite-t0143\\matte.mjs",
+      "bytes": 15680,
+      "sha256": "454381d87f69785094f494b39d19dcbd54f71cd99c2402b21fb1e9bb89348734",
+      "sha8": "454381D8"
+    },
+    {
+      "path": "jyc-motion/vendor/dsh-dev-kit-dafeiyu/dist/bundle/sprite-t0143.mjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\vendor\\dsh-dev-kit-dafeiyu\\dist\\bundle\\sprite-t0143.mjs",
+      "bytes": 87140,
+      "sha256": "6136997117321f90f476ffc27db77b125229074934efce3c8f76fbecc6afed6a",
+      "sha8": "61369971"
+    },
+    {
+      "path": "jyc-motion/vendor/dsh-dev-kit-dafeiyu/sha256.json",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\vendor\\dsh-dev-kit-dafeiyu\\sha256.json",
+      "bytes": 643,
+      "sha256": "786975188e244d46710ea5e095b7d4ec211aa7bb587c36b75e58b00be2fffd4b",
+      "sha8": "78697518"
     },
     {
       "path": "projects/fixture/action.cjs",

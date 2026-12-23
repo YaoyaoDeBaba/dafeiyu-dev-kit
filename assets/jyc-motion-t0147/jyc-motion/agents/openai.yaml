@@ -1,5 +1,5 @@
 interface:
   display_name: "姜月初骨骼动画"
-  short_description: "骨骼分件、同帧量测、离线验收台与无损优化"
-  default_prompt: "使用 $jyc-motion 先复核原片与样板，在新批次制作指定角色动作，用统一验收台复核画面与接缝。"
+  short_description: "从视频采帧或姿势图分件绑骨，复核持械、徒手与动作接缝"
+  default_prompt: "使用 $jyc-motion 核对原片与样板，在新批次制作指定角色动作，按需要拆换武器并用离线验收台复核过渡帧、握点和接缝。"
   brand_color: "#B8422B"

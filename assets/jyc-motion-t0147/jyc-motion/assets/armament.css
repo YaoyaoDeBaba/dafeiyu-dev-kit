@@ -1,0 +1,20 @@
+#armory{display:flex;align-items:center;gap:5px;margin:0 auto 9px;width:100%;min-width:0}
+#armory button{font-size:14px;min-height:35px;min-width:0;white-space:nowrap;padding:4px 17px;gap:6px;font-weight:600;background:transparent;color:#42544f;border:1px solid #cbd1c7;border-radius:9px}
+#armory button[aria-pressed=true]{background:#214e49;color:#fff9ec;border-color:#214e49}
+#armory button#trails{margin-left:auto;color:#934529}
+#armory button#trails[aria-pressed=true]{background:#f7e6d3;border-color:#d9b58f;color:#873b22}
+#armory button#trails:disabled{background:#edece5;color:#969996;border-color:transparent;cursor:default}
+#armory button:hover:not(:disabled){box-shadow:0 0 0 2px #bdccb8}
+#armory output{font-size:13px;color:#65746b;margin:0 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#armory output[data-hit="true"]{color:#a24821;font-weight:700}
+#adjust[hidden]{display:none}
+#adjust{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:7px;width:min(306px,96%);padding:3px 6px;border:1px solid #e2e4da;border-radius:12px;background:#fffdf4eb;color:#264640;z-index:3;font-size:13px;box-shadow:0 2px 6px #143c3320;white-space:nowrap}
+#adjust button{padding:3px 10px;min-height:27px;font-size:inherit;color:#f9f5e9;background:#23584e;border-radius:8px}
+#angle{width:40%;min-width:38px;accent-color:#b64925;margin:0;touch-action:none}
+#degrees{min-width:31px;font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:740px),(max-height:520px){#adjust{bottom:4px;gap:4px;font-size:11px;width:min(244px,96%)}#adjust button{padding:2px 6px;min-height:24px}#angle{width:37%}}
+#left{background:#2f512d}
+@media(min-width:741px) and (min-height:521px){.stage{height:clamp(272px,calc(100svh - 418px),700px)}}
+@media(max-width:740px){#armory{gap:4px;margin-bottom:6px}#armory button{min-height:35px;flex:1;font-size:13px;padding:2px 7px}#armory button:first-child{flex:1.4}#armory output{display:none}.stage{height:clamp(206px,calc(100svh - 428px),106vw)}.stage.compare{height:clamp(255px,calc(100svh - 425px),159vw)}}
+@media(max-height:520px) and (orientation:landscape){#armory{gap:3px;margin:0 0 3px}#armory button{flex:1;padding:1px;font-size:11px;min-height:27px}#armory button:first-child{flex:1.5}#armory output{display:none}#armory button svg{display:none}.controls{padding:3px 4px}.time{margin-bottom:0}}
+@media(max-height:695px) and (orientation:portrait){#armory{margin-bottom:4px}#armory button{min-height:30px}.stage,.stage.compare{height:clamp(176px,calc(100svh - 376px),110vw)}}

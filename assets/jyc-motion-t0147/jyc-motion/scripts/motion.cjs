@@ -5,7 +5,8 @@ const E=require('./examples.cjs');
 const [cmd='help',a,b,...rest]=process.argv.slice(2);
 const usage='node motion.cjs <doctor|inventory|baseline|manifest|check|survey|sample|preflight|build|export|measure|inspect|regions|review|viewer|viewer-check|optimize|restore|replay|bench|verify|deliver|audit> [action] [batch]\nNew jyc/2 review desk (offline, never overwrites sources):\n  viewer <action> <batch> <tag>\n  viewer --delivery <action> <version> <tag>\n  viewer --file <project-relative.html> <tag>\n  viewer-check <tag>   Test work/viewers/<tag>/index.html and WebP variants\nSee SKILL.md and references/commands.md. Use a fresh batch for every build.';
 async function main(){
- if(['help','--help','-h'].includes(cmd))return console.log(usage+'\n  skin help    Offline wardrobe for T-0137-E (no video input)');
+ if(['help','--help','-h'].includes(cmd))return console.log(usage+'\n  skin help    Offline wardrobe for T-0137-E (no video input)\n  film help    Sampled dragon attack with interchangeable sword / halberd / bare hands');
+ if(cmd==='film')return require('./film.cjs').main(a,b,...rest);
  if(cmd==='skin')return require('./wardrobe.cjs').main(a,b,...rest);
  if(cmd==='viewer'){
    if(process.argv.length!==(a==='--delivery'?7:6))throw Error(usage);
