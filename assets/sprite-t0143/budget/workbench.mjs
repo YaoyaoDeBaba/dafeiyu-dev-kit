@@ -6,6 +6,7 @@ import {defaults,version} from './budget.mjs';
 import {loadRun} from './propose.mjs';
 import {runtimeSharp} from './sharp.mjs';
 import {cycle} from './movement.mjs';
+import {reviewCard,position} from './review.mjs';
 
 const requireThat=(p,error)=>{if(!p)throw Error(error)};
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -78,6 +79,18 @@ async function card(root,opt,sharp){
   masks.push(alphaBounds(data,w,h));frames.push(item.source);
   if(action==='walk')cells.push(data);
  }
+ const countReview=reviewCard({meta,summary:s,plan,map,verification:v,budget,reason:opt.reason});
+ let originalByInput=opt.originalByInput;
+ requireThat(originalByInput==null||typeof originalByInput==='object','ORIGINAL_MAP: expected an input-to-original map');
+ if(originalByInput==null&&Array.isArray(opt.originalFrames)){
+  requireThat(opt.originalFrames.length===map.length,'ORIGINAL_MAP: expected one original F per exported cell');
+  originalByInput=[];
+  map.forEach((item,g)=>{
+   const f=opt.originalFrames[g];
+   if(Number.isSafeInteger(f)&&f>=0)originalByInput[item.source]=f;
+  });
+ }
+ const positions=map.map((_,g)=>position(map,g,originalByInput));
  const file=part=>key+'/'+part;
  const files={sheet:file(s.sheet),meta:file(s.meta),csv:file('map.csv'),frames:file('frames'),proof:file('verification.json')};
  const proof=type=>{
@@ -96,9 +109,11 @@ async function card(root,opt,sharp){
  requireThat(prior===null||Number.isSafeInteger(prior)&&prior>0,'PRIOR');
  const issues=[...s.warnings];
  if(gait?.stalls)issues.push('GAIT_REVIEW');
- if(frameCount!==budget&&!opt.reason)issues.push('BUDGET_REVIEW');
+ if(frameCount!==budget&&!(typeof opt.reason==='string'&&opt.reason.trim()))issues.push('BUDGET_REVIEW');
+ for(const code of countReview.review)if(!issues.includes(code))issues.push(code);
  if(masks[0].h!==job.height)issues.push('FIRST_POSE');
  return {action,name:opt.name??key,meta,files,frames,masks,budget,prior,reason:opt.reason??'',marks,
+  countReview,positions,
   target:job.height,height:v.anchor.height,anchorError:v.anchor.error,checks,green:v.green,clear:v.clearBorder,
   warnings:issues,review:s.review??[],speed:plan.selected.speed,excluded:plan.loop?.excludedReturn,
   seam:plan.loop?.exportSeam?.ratio,duplicates:plan.selected.nearDuplicates,

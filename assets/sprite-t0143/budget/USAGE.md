@@ -32,7 +32,7 @@ node .\assets\sprite-t0143\budget\workbench.mjs "D:\art\本批交付"
 
 ### 配置示例
 
-可选 `验收配置.json` 放在动作父目录。`dir` 是子目录名，`name` 只影响标题。`hits` 填从 0 开始的原片帧号，每个都必须在映射中。`prior` 是旧版帧数，所有动作都提供后才汇总节省量。`reason` 用于解释帧数与预算不同。可指定相对父目录的 `deep`、`repeat`、`links[].path`。
+可选 `验收配置.json` 放在动作父目录。`dir` 是子目录名，`name` 只影响标题。`hits` 填从 0 开始的工具输入源帧号（I），每个都必须在导出映射中；工作台按钮显示对应成品格 G，并在提示中给出 `第 g+1 / N 格 · Gg · 输入 Ii · 原片 Ff`（无映射则“原片帧未知”）。`prior` 是旧版帧数，所有动作都提供后才汇总节省量。`reason` 用于解释帧数与预算不同（空白不算理由）。可指定相对父目录的 `deep`、`repeat`、`links[].path`。若原片经过裁段、去坏帧、转底或重排，在动作项提供 `originalByInput`（按输入帧 I 查原片帧 F 的数组/对象），或提供按成品格 G 排列的 `originalFrames`（工作台按 `map[g].source` 重建输入到原片的映射）；不提供时不会把 I 冒充 F。
 
 ```json
 {
@@ -47,6 +47,12 @@ node .\assets\sprite-t0143\budget\workbench.mjs "D:\art\本批交付"
 ```
 
 未给 `budget` 时按动作默认值。缺事件帧、路径越界、封存目录损坏、行列和像素不符时不生成页面，先修正数据。
+
+### 帧数与动作复核
+
+- 每个动作独立核对有效格数 N：必须是正的 6 的倍数且至少 6；T0143 新输出固定 6 列满格，`N === cols × rows === meta.frameCount === summary.count === plan.selected.count === map.length`，并与图集尺寸、逐格 RGBA 哈希和核验记录一致。任一不符直接拒绝出页（`FRAME_COUNT_6` / `SIX_COL_GRID` / `COUNT_MISMATCH` / `GRID_ORDER` / `SOURCE_ORDER` / `CELL_HASH`）。旧分片资产先按 `row0/col0` 还原整张再数，不逐片要求六倍数。
+- 计数条分栏显示“总量 = 6 × 行数 / 预算 / 差值”，定位以 1 为格序号、以 0 为 G/I/F 索引：例如“第 36 / 36 格 · G35 · 输入 I50 · 原片 F96”。`REPEAT_REVIEW` 只定位像素完全相同的格，`BUDGET_REVIEW` 只提示偏离预算未写理由，均需人工复核；两者不替代动作连贯性判断。
+- 攻击复看：原片 PTS 差 ≥ 5/24 秒只列时间断点；连续两步差异都不小于本段相邻差异中位数、隔格差异 ≤ 两步较小值的 60% 时提示回摆窗口，只作复看点定位。仍须正常速度通看、慢放逐格看接点，确认每击起落、顺序、首尾自然、无真触边和新增裁切。禁止复制、倒放、补空帧；缺必要过渡时报告受限区间。`budget/review.mjs` 的 `reviewAttack` 只做诊断，不自动选帧或放行；`deep` 核像素、`repeat` 核复现，都不能替代连贯性复看。
 
 ## 常规制作
 

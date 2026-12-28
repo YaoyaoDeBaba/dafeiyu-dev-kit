@@ -111,7 +111,7 @@ footer{color:var(--muted);margin:11px 0 0;gap:9px 19px;font-size:13px}footer .ri
 <section id="grid" aria-label="动作对照"></section>
 <section id="beats"></section>
 <div id="hint"><span class="legend ref" id="level"></span><span class="legend">当前轮廓</span><span>以每帧脚底为 0，按 Alpha ≥ 128 量高。屈膝、俯身会改变轮廓高度。</span></div>
-<footer><span>点角色暂停或继续。用方向键逐帧查看，格号与原片 F 号均从 0 开始。</span><div class="right" id="links"></div></footer>
+<footer><span>点角色暂停或继续。用方向键逐帧查看，格号 G 与输入 I 号均从 0 开始；原片 F 仅在映射可证时显示，否则标“原片帧未知”。</span><div class="right" id="links"></div></footer>
 </main>
 <template id="card">
 <article>
@@ -123,7 +123,7 @@ footer{color:var(--muted);margin:11px 0 0;gap:9px 19px;font-size:13px}footer .ri
  <div class="bar">
   <div class="rail"><output class="num"></output><button class="prev" title="上一格">‹</button><input type="range" min="0" value="0"><button class="next" title="下一格">›</button><output class="counter"></output></div>
   <div class="line readout"><span>当帧 <b class="current"></b></span><span class="tiny reference"></span></div>
-  <div class="fine"><span class="range"></span><span class="anchor"></span></div>
+  <div class="fine"><span class="position"></span><span class="range"></span><span class="anchor"></span></div>
   <div class="fine"><span class="cell"></span><b class="finding"></b></div>
   <details><summary><span class="verification"></span><span class="sum"></span></summary><div class="notes"></div></details>
   <div class="bottom"></div>
@@ -204,9 +204,11 @@ function paint(v,force=false){
  v.number.textContent=q.h+' px';v.number.setAttribute('y',-q.h-5*factor);
  v.find('.current').textContent=q.h+' px';
  v.plate.dataset.top=top;v.plate.dataset.bottom=bottom;
- v.find('.num').textContent='F'+pad(v.frames[i],3);
- v.find('.counter').textContent=pad(i)+' / '+pad(m.frameCount-1);
- v.range.value=i;v.range.setAttribute('aria-valuetext','第 '+i+' 格，原片 F'+v.frames[i]+'，当前轮廓 '+q.h+' px');
+ v.find('.num').textContent='I'+pad(v.frames[i],3);
+ v.find('.counter').textContent='第 '+(i+1)+' / '+m.frameCount+' 格';
+ const where=v.positions?.[i]??('G'+i+' · 输入 I'+v.frames[i]+' · 原片帧未知');
+ v.find('.position').textContent=where;
+ v.range.value=i;v.range.setAttribute('aria-valuetext',where+'，当前轮廓 '+q.h+' px');
  v.drawn=i;
  for(const b of v.markButtons)b.setAttribute('aria-pressed',String(+b.dataset.frame===i&&!v.playing));
 }
@@ -238,6 +240,7 @@ const meanings={
  LOOP_REVIEW_SEAM:'循环接缝与段内步幅差异较大。',
  GAIT_REVIEW:'鞋区位移不足或两脚难以分开，需逐对复核。',
  BUDGET_REVIEW:'帧数有调整，尚未填写原因。',
+ REPEAT_REVIEW:'存在像素完全相同的格子，需复核是否为有意停顿；禁止用重复帧补数量。',
  FIRST_POSE:'首格轮廓与站高不同，请核对姿态。',
  POSE_LOSS:'保留的动态不足，需复核动作关键姿势。',
  TIMING_DRIFT:'局部节奏偏差较大。',FAST_PLAYBACK:'播放明显加快。'
@@ -246,13 +249,15 @@ function describe(v){
  const {meta:m,frames:a,checks:c,files:b,find,marks,gait}=v;
  find('h2').textContent=v.name;
  const budget=find('.budget'),diff=a.length-v.budget;
- add(budget,'b',a.length+' 帧 / 预算 '+v.budget,diff>0?'bad':'good');
+ add(budget,'b',v.countReview?.label??(a.length+' 帧 = 6 × '+m.rows),diff>0?'bad':'good');
+ add(budget,'span','预算 '+v.budget+' 帧');
+ add(budget,'span','差值 '+(diff>0?'+':'')+diff+' 帧');
  budget.append(diff>0?' 超预算':diff<0?' 预算内':' 达标');
  find('.mode').textContent=m.loop?'循环':'单次';find('.duration').textContent=+(a.length/m.fps).toFixed(3)+' s';find('.fps').textContent=m.fps+' fps';
  find('.reference').textContent='站高 '+v.height+' · 首格 '+v.masks[0].h+' px';
- find('.range').textContent='原片 F'+a[0]+' – F'+a.at(-1);find('.anchor').textContent='锚点 '+m.anchorX+' / '+m.anchorY;
+ find('.range').textContent='输入 I'+a[0]+' – I'+a.at(-1);find('.anchor').textContent='锚点 '+m.anchorX+' / '+m.anchorY;
  find('.cell').textContent=m.cols+'×'+m.rows+' 格 · '+m.cellWidth+'×'+m.cellHeight+' px';
- const status=gait?'停顿候选 '+gait.stalls+' / '+a.length:marks.length?'命中点 '+marks.length:m.loop?'接缝 F'+a.at(-1)+' → F'+a[0]:'单次播放';
+ const status=gait?'停顿候选 '+gait.stalls+' / '+a.length:marks.length?'命中点 '+marks.length:m.loop?'接缝 I'+a.at(-1)+' → I'+a[0]:'单次播放';
  find('.finding').textContent=status;if(gait?.stalls)find('.finding').style.color='#aa2929';
  const verified=find('.verification'),check=(n,q)=>n+(q===true?' ✓':q===false?' 失败':' 未验');
  verified.textContent=check('deep',c.deep)+'　'+check('repeat',c.repeat);
@@ -260,6 +265,7 @@ function describe(v){
  const warn=find('.sum');warn.textContent='警告 '+v.warnings.length+' 项';if(v.warnings.length)warn.classList.add('warn');
  const notes=find('.notes'),note=(s,cl)=>add(notes,'p',s,cl);
  note((v.prior?'原版 '+v.prior+' 帧 · ':'')+'默认预算 '+v.budget+' 帧 · 实际 '+a.length+' 帧'+(v.reason?'。'+v.reason:''));
+ if(v.countReview)note('有效格数 '+v.countReview.n+' 帧 = 6 × '+v.countReview.rows+'，预算 '+v.countReview.budget+' 帧，差值 '+(v.countReview.diff>0?'+':'')+v.countReview.diff+' 帧（24 fps 下每 6 格为 0.25 s）。');
  note('原片速度 '+v.speed+'× · 近重复 '+v.duplicates+' 对'+(v.excluded!=null?' · 返程 F'+v.excluded+' 不重复入图。':''));
  if(m.loop&&v.seam!=null)note('接缝变化量为段内中位数的 '+v.seam+' 倍。用上一格、下一格跨越首尾检查。');
  if(gait)note('含首尾共 '+a.length+' 对，脚区难分 '+gait.ambiguous+' 对。'+(gait.min!=null?'最小鞋底位移读数 '+gait.min+' px。':'')+(gait.failures.length?'复核 '+gait.failures.map(x=>'F'+x.join('→F')).join('、'):''));
@@ -267,6 +273,7 @@ function describe(v){
  note('锚点误差 '+v.anchorError.join(' / ')+' px · 残绿 '+v.green+' · 未触边 '+v.clear+' / '+a.length+'。');
  for(const w of v.warnings){const p=note('');add(p,'strong',w+' ','warn');p.append(meanings[w]||'请查看插件读数。')}
  if(v.review.length)note('待复核原片帧 '+v.review.map(i=>'F'+i).join('、')+'。');
+ if(v.countReview?.repeats?.length)note('重复像素格 '+v.countReview.repeats.map(p=>'G'+p[0]+' = G'+p[1]).join('、')+'。逐格复核，不把有意停顿自动判为违规。','warn');
  note('PNG '+v.sha8+' · 目录树 '+v.tree8);
  const proof=add(notes,'div','','right');
  for(const [key,text] of [['proof','导出校验'],['deep','deep'],['repeat','repeat']])if(b[key])link(proof,text,b[key]);
@@ -276,11 +283,11 @@ function describe(v){
   const group=add(row,'strong',v.name+' · 命中定位');
   const btns=add(row,'div','','buttons');
   for(const [n,i] of marks.entries()){
-   const btn=add(btns,'button','F'+a[i]);btn.dataset.frame=i;btn.title='第 '+(n+1)+' 次，输出格 '+i;
+   const btn=add(btns,'button','G'+pad(i));btn.dataset.frame=i;btn.title='第 '+(n+1)+' 次命中，'+(v.positions?.[i]??('G'+i+' · 输入 I'+a[i]+' · 原片帧未知'));
    btn.onclick=()=>{if(el('grid').classList.contains('focus')&&!v.article.classList.contains('large'))zoom(v);seek(v,i)};
    v.markButtons.push(btn);
   }
-  add(row,'p','点击原片帧号定位到对应输出格。');
+  add(row,'p','点击命中格号定位到对应输出格。');
  }
 }
 
