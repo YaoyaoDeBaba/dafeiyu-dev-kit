@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src blob: data:">
+<title>逐式 · 动作与换装验收</title>
+<style>
+:root{--ink:#203232;--muted:#657675;--stroke:#d6dcd6;--paper:#f6f6f0;--red:#b84328;--teal:#14685d;--white:#fffefa}
+*{box-sizing:border-box}body{color:var(--ink);background:var(--paper);margin:0;font:14px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+button,select,input{font:inherit;color:inherit}button,select{background:var(--white);border:1px solid var(--stroke);border-radius:7px;cursor:pointer;min-height:34px;padding:5px 11px}
+button:hover:not(:disabled),select:hover{border-color:var(--teal)}button:disabled{opacity:.48;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ea9955}
+button[aria-pressed=true],.solid{background:var(--teal);border-color:var(--teal);color:white}
+header{background:#152e2e;color:#f5f4e9}.wrap{margin:auto;max-width:1530px;padding:0 clamp(14px,3.4vw,64px)}
+header .wrap,.row,.group,.heading,.caption,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header .wrap{min-height:65px;gap:15px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:9px;font:700 21px serif;letter-spacing:3px}
+.mark{display:grid;place-items:center;background:#d7613b;width:29px;height:31px;clip-path:polygon(16% 0,100% 0,85% 100%,0 100%)}
+header small{letter-spacing:1px;color:#b6cbc5}.spacer{flex:1}
+header button{background:transparent;border-color:#47605e;color:#f4f1e7}header button:hover{background:#28534e}
+.heading{padding:19px 0 14px;gap:16px}h1,h2,h3,p{margin:0}h1{font:700 clamp(21px,2vw,30px)/1.25 "Songti SC","SimSun",serif;letter-spacing:.8px}
+h2{font-size:16px}p,.small,small{color:var(--muted);font-size:12px}
+.mono,.num{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+.num{font-size:21px;margin-right:4px;color:var(--teal)}.metrics{display:flex;gap:22px;align-items:center}
+.group{gap:5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pane,section{border:1px solid var(--stroke);border-radius:12px;background:var(--white);overflow:hidden}
+.caption{padding:9px 14px;border-bottom:1px solid var(--stroke)}.caption select{border:none;background:transparent;font-weight:600;padding:0;min-height:26px;max-width:80%}
+.pane .letter{color:var(--teal);font:700 12px monospace;background:#e3efea;border-radius:4px;padding:2px 6px}
+.scene{display:block;width:100%;height:clamp(300px,43vh,610px);object-fit:contain;
+background:radial-gradient(ellipse at 50% 41%,#fffef9 25%,#ecece2 100%);cursor:zoom-in}
+.dark .scene{background:#222b33}.alpha .scene{background:conic-gradient(#c9cecc 25%,#e5e8e6 0 50%,#c9cecc 0 75%,#e5e8e6 0);background-size:22px 22px}
+.zoom .scene{cursor:zoom-out}.meta{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:7px 14px;border-top:1px solid var(--stroke);font-size:12px;color:var(--muted)}
+#timeline{margin:12px 0}.controls{padding:12px 15px;gap:9px}.controls button{min-width:37px}
+#frame{color:var(--red);font-weight:700;font-size:20px;min-width:62px}#cue{font-size:12px;font-weight:700;color:var(--red)}
+#track{display:flex;gap:2px;margin:0 16px;height:30px}#track button{min-height:0;min-width:0;padding:0;border:0;border-radius:3px;background:#dbe4df;color:#48645e;font:11px monospace;overflow:hidden}
+#track button:nth-child(even){background:#cbd9d2}#track button.hit{color:#fff;background:#ce7048}
+#track button.now{background:#145c53;color:#fff;outline:2px solid var(--ink);outline-offset:1px}
+#seek{display:block;accent-color:var(--teal);width:calc(100% - 28px);margin:8px 14px 4px;cursor:pointer}
+#events{padding:3px 16px 12px}#events button,.mini{font-size:12px;padding:2px 8px;min-height:28px}
+#events .hit{color:var(--red);background:#fef3e9;border-color:#f2d4c0}
+details{margin:12px 0;border:1px solid var(--stroke);border-radius:10px;background:var(--white)}
+summary{padding:12px 16px;cursor:pointer;font-weight:600}summary small{font-weight:400;margin-left:8px}
+.body{padding:0 16px 15px}.body p{max-width:1000px;margin-top:8px;line-height:1.8}
+#differences{margin-top:9px}#differences button.changed{background:#dbefe6}
+#notice{color:var(--red);font-weight:600}.hint{padding:10px 0 24px;color:var(--muted);font-size:12px}
+input[type=number]{width:70px;border:1px solid var(--stroke);border-radius:6px;padding:5px 8px}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#f4f4eff5;z-index:4;letter-spacing:1px}
+.fitter{display:grid;grid-template-columns:minmax(220px,1fr) minmax(260px,1fr);gap:14px;margin:12px 0}
+.fitter canvas{display:block;width:100%;max-height:440px;object-fit:contain;background:#efede5;cursor:crosshair;border-radius:8px;touch-action:manipulation}
+#fitPreview{cursor:default}#fitControls{display:grid;align-content:start;gap:10px}
+#fitControls label{display:inline-grid;gap:3px;font-size:12px;color:var(--muted)}
+#fitControls input[type=number]{width:88px}#fitForm input:not([type=checkbox]){min-width:0;max-width:100%}
+#fitForm input[type=text]{background:var(--white);border:1px solid var(--stroke);border-radius:7px;padding:6px 10px}
+#fitStatus{color:var(--teal);font-size:13px;font-weight:600;white-space:pre-line}
+#fitStatus.bad{color:var(--red)}#fitList button[aria-pressed=true]{background:var(--teal);color:#fff}
+#fitList,#fitEditor{margin:12px 0 0}#fitList button{min-height:28px}
+#fitForm .lead{font-weight:600;min-width:74px}#fitForm .row{row-gap:9px}
+#fitPhotoText{overflow-wrap:anywhere}.fitter>*{min-width:0}#fitControls{grid-template-columns:minmax(0,1fr)}
+@media(max-width:680px){.fitter{grid-template-columns:minmax(0,1fr)}#fitForm .row input[type=file]{width:100%}}
+[hidden]{display:none!important}
+@media(max-width:800px){header small,.metrics{display:none}.heading{gap:9px}.heading .spacer,.controls .spacer{display:none}.scene{height:33vw;min-height:175px}.grid{gap:6px}.caption,.meta{padding:6px;gap:4px}.caption select{font-size:12px;max-width:100%}.caption .letter,.caption small{display:none}.meta{font-size:10px;flex-wrap:wrap}.controls{padding:9px;gap:5px}button,select{font-size:12px;padding:4px 7px}header .wrap{gap:8px}.brand{font-size:17px}.mark{width:23px;height:26px}#events{gap:5px}#track{gap:1px}#track button{font-size:0}.hint{font-size:11px}}
+</style></head>
+<body><div id="loading">读取本地动作与图层…</div>
+<header><div class="wrap"><div class="brand"><span class="mark">斩</span>逐式</div><small>动作与换装验收　/　离线工作台</small>
+<div class="spacer"></div><button id="save">导出动作表</button><button id="card">导出姿势卡</button><button id="framePng">导出右图 PNG</button></div></header>
+<main class="wrap">
+<div class="heading"><h1 id="title"></h1><div class="metrics" id="metrics"></div><div class="spacer"></div>
+<div class="group"><button id="focus">第一刀</button><button id="all">全段</button></div>
+<select id="mode" aria-label="播放方式"><option value="dense">逐时刻回放</option><option value="held">关键姿势停留</option></select></div>
+<div class="grid" id="panes">
+<div class="pane"><div class="caption"><span class="letter">A</span><select id="a" aria-label="左侧内容"></select><div class="spacer"></div><small id="typeA"></small></div><canvas class="scene" id="ca"></canvas><div class="meta" id="metaA"></div></div>
+<div class="pane"><div class="caption"><span class="letter">B</span><select id="b" aria-label="右侧内容"></select><div class="spacer"></div><small id="typeB"></small></div><canvas class="scene" id="cb"></canvas><div class="meta" id="metaB"></div></div>
+</div>
+<section id="timeline"><div class="controls">
+<button id="play" class="solid">播放</button><button id="prev" title="上一时刻">◀</button><button id="next" title="下一时刻">▶</button>
+<select id="speed" aria-label="倍速"><option value="0.25">¼ 倍</option><option value="0.5">½ 倍</option><option value="1" selected>原速</option><option value="1.5">1.5 倍</option></select>
+<span id="frame" class="mono"></span><span class="small mono" id="time"></span><span id="cue"></span><div class="spacer"></div>
+<button id="guide" aria-pressed="false">关节</button><button id="sword" aria-pressed="true" title="切换可拆武器。原工程与姿势卡保留原始遮挡。">外挂武器</button><button id="zoom" aria-pressed="false">近看握点</button>
+<select id="bg" aria-label="背景"><option value="">纸色</option><option value="dark">深色</option><option value="alpha">透明格</option></select>
+</div><div id="track"></div><input id="seek" type="range" min="0" value="0" step="1" aria-label="时间轴"><div class="row" id="events"></div></section>
+<details id="audit" open><summary>姿势复核 <small id="stats"></small></summary>
+<div class="body"><div class="row" id="correction"><span id="pickInfo"></span><select id="pick" aria-label="整图姿势"></select><button id="apply">采用当前姿势</button><button id="undo">撤销本帧改选</button><button id="export">保存改选记录</button></div>
+<div id="differences" class="row"></div><p id="reason"></p><p id="notice" role="status"></p></div></details>
+<details><summary>节奏编辑 <small id="duration"></small></summary><div class="body">
+<div class="row"><strong id="exposure"></strong><label> 停留 <input id="ticks" type="number" min="1" max="4096" step="1"> 拍</label><button id="retime">应用并暂停</button><button id="reset">还原节奏</button></div>
+<p>每拍等于 1 / <span id="fps"></span> 秒。改变停留长度会同步移动后续命中和换手事件。逐时刻回放会按新时长采样，关键姿势停留只显示该格首帧。导出的动作表可直接用于下一次换装。</p></div></details>
+<details id="repairs" hidden><summary>补图建议 <small id="repairCount"></small></summary><div class="body">
+<p id="repairNote"></p><div class="row" id="repairKeys"></div>
+<div class="row" id="repairCards" style="margin-top:9px"></div>
+<p>按默认装握点、脚底和关节推算相似度。先检查能否换用已有图，仍缺的相近姿势才合并。每组点 F 看动作，再下载底稿。手动改选单列，未检查服装纹理和遮挡。重绑后仍需逐帧复查。</p></div></details>
+<details id="fitForm"><summary>新装试绘与标点 <small>导出单格、双格或四格姿势卡 · 读入透明 PNG 后点选绑定</small></summary>
+<div class="body">
+<div class="row"><label class="lead" for="fitFrames">1　出图</label><input id="fitFrames" type="text" size="21" placeholder="如 57 59 61 63"><button id="fitFill">从当前格填入</button><button id="fitCard">下载这组姿势</button></div>
+<p>按从左到右、从上到下的顺序填 1、2 或 4 个 F 编号。用姿势卡、目标原画和已定稿的第一张图指导绘制。出图时保留间距与透明通道，武器可单独画。此页不会联网生图。</p>
+<div class="row" style="margin-top:12px"><label class="lead" for="fitFile">2　读图</label><input id="fitFile" type="file" accept=".png,image/png"><button id="fitAdd">按上述顺序加入</button><button id="fitExample">载入现有格图标注</button></div>
+<div id="fitList" class="row"></div>
+<div id="fitEditor" hidden>
+<div class="fitter"><div><canvas id="fitPhoto" aria-label="在原图上点击标点"></canvas><p id="fitPhotoText"></p></div>
+<div id="fitControls">
+<div class="row"><span class="lead">3　定位</span><select id="fitPoint" aria-label="标记位置"><option value="belt">腰部中心</option><option value="grip">握点</option><option value="soleA">脚底 A</option><option value="soleB">脚底 B</option><option value="eye">眼线中心</option></select><button id="fitErase">清除此点</button><button id="fitAuto">按腰脚定高</button></div>
+<div class="row"><label>缩放<input type="number" id="fitScale" step=".005" min=".001" max="20"></label><label>水平偏移<input type="number" id="fitX" step="1"></label><label>垂直偏移<input type="number" id="fitY" step="1"></label><label><input id="fitGhost" type="checkbox" checked>叠底稿关节</label></div>
+<canvas id="fitPreview" aria-label="当前姿势在原动作中的位置"></canvas>
+<div class="row"><button id="fitNext">下一张</button><button id="fitRemove">移除这一格</button></div>
+</div></div>
+<p>先点腰，再点握点和双脚，标点可以重选。按腰脚定高以更低的一脚估算比例，腾空或屈腿时请手调。细线为原动作的腰线与足底。要在整段试播，每个握持通道至少需要一格。</p>
+<div class="row" style="margin-top:10px"><label class="lead" for="fitName">4　试装</label><input type="text" id="fitName" maxlength="48" size="15" value="新装草稿"><label id="fitProps"><input id="fitSlots" type="checkbox" checked>沿用首套挂件</label><button id="fitPlay" class="solid">装到右侧试播</button><button id="fitSave">下载服装配置</button></div>
+</div>
+<p id="fitStatus" role="status">只在本页处理选中的文件。保留原 PNG 和导出的配置，关闭页面前请下载改动。</p>
+</div></details>
+<details><summary>素材来源与验收范围</summary><div class="body"><p id="origin"></p><p>候选预览供对照和修正。导出动作表不包含美术。需按握点、脚底、转身轮廓和前后遮挡人工确认。右图 PNG 保留透明背景与当前关节、缩放设置。</p></div></details>
+<div class="hint">空格 播放或暂停　·　← → 逐拍　·　单击画面查看握点　·　橙色标记命中　·　所有数据均在本地处理</div>
+</main>
+<script id="data" type="application/json">__PAYLOAD__</script><script>__REFERENCE__</script><script>__PLAYER__</script><script>__DESK__</script></body></html>

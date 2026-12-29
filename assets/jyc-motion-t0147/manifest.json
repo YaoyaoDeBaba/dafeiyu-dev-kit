@@ -1,7 +1,7 @@
 {
   "id": "A3",
   "kind": "portable",
-  "version": "1.2.0+T0153.R3c.S1",
+  "version": "1.3.0+T0153.R3c.Take1",
   "created": "2026-12-22T11:20:13.534Z",
   "root": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3",
   "entry": "jyc-motion/scripts/motion.cjs",
@@ -4476,9 +4476,9 @@
     {
       "path": "jyc-motion/SKILL.md",
       "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\SKILL.md",
-      "bytes": 8881,
-      "sha256": "3943ebd24cae19765a63f008d434efbbaf11ec0b99da43e9ba878f476c9c0e8a",
-      "sha8": "3943EBD2"
+      "bytes": 9500,
+      "sha256": "2da8bd4998eb076fc415f0cc2cef870397b92657fe6233bfcc586d8d7983c304",
+      "sha8": "2DA8BD49"
     },
     {
       "path": "jyc-motion/agents/openai.yaml",
@@ -4847,9 +4847,9 @@
     {
       "path": "jyc-motion/scripts/motion.cjs",
       "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\motion.cjs",
-      "bytes": 2446,
-      "sha256": "e091d3d218fca0d2f3336d2ffe3420deb134654360802d7f3c01d2e9e2946763",
-      "sha8": "E091D3D2"
+      "bytes": 2580,
+      "sha256": "e6067363ff739ba481e9c15fa0fefbbd68077ca1e759dc3491722fab4f5c88d3",
+      "sha8": "E6067363"
     },
     {
       "path": "jyc-motion/scripts/post.cjs",
@@ -4903,9 +4903,9 @@
     {
       "path": "jyc-motion/scripts/skin-desk.cjs",
       "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\skin-desk.cjs",
-      "bytes": 8015,
-      "sha256": "29dfdb03aee753cd43108eae716b51224852e6d9e3b27732575b374b5a1a9408",
-      "sha8": "29DFDB03"
+      "bytes": 8086,
+      "sha256": "2a777c60fac89868fded0ddd051ca8dd7193edf4200c6369efc380654ac5e6f9",
+      "sha8": "2A777C60"
     },
     {
       "path": "jyc-motion/scripts/skin-export.cjs",
@@ -5214,7 +5214,91 @@
       "bytes": 6032,
       "sha256": "909ec2218dbde9f2a11aaafc030890b642cf64fd0c69023a98f09a4768dd70f8",
       "sha8": "909EC221"
+    },
+    {
+      "path": "jyc-motion/references/take.md",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\references\\take.md",
+      "bytes": 9555,
+      "sha256": "06ba4bcbec269995d707dded310ccd316d94075a8ffa4ab1288001e545f249dc",
+      "sha8": "06BA4BCB"
+    },
+    {
+      "path": "jyc-motion/assets/take-view.html",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\take-view.html",
+      "bytes": 13940,
+      "sha256": "160184d93af238928cb96f091756ce762c8d9f66011c0f23ba5b95dc4aa1c11b",
+      "sha8": "160184D9"
+    },
+    {
+      "path": "jyc-motion/assets/take-player.js",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\take-player.js",
+      "bytes": 5709,
+      "sha256": "9ae56c28c4c3bdf417bc9ea65a36bcc765fafed4106d2a7209f4bcc3c5c77f4c",
+      "sha8": "9AE56C28"
+    },
+    {
+      "path": "jyc-motion/assets/take-desk.js",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\take-desk.js",
+      "bytes": 20273,
+      "sha256": "d32400174d9dac1e2ffe396d5941574213871039c88ed35a527aec8c084a0a25",
+      "sha8": "D3240017"
+    },
+    {
+      "path": "jyc-motion/scripts/take.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\take.cjs",
+      "bytes": 12764,
+      "sha256": "b3c6d2164b2c79ec9ca497f6c34a2e334d1411695ecb9a8cff2ef2bd93b2099a",
+      "sha8": "B3C6D216"
+    },
+    {
+      "path": "jyc-motion/scripts/take-bind.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\take-bind.cjs",
+      "bytes": 7757,
+      "sha256": "92c324d057f91658f54bac3b4dcf9f263b67f3fda209266bc7683368bbeb11be",
+      "sha8": "92C324D0"
+    },
+    {
+      "path": "jyc-motion/scripts/take-core.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\take-core.cjs",
+      "bytes": 9021,
+      "sha256": "6626bb36b740bef04103f51f24ee3fed8514a28815099a3e87e1c858e05f1b7e",
+      "sha8": "6626BB36"
+    },
+    {
+      "path": "jyc-motion/scripts/take-rig.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\scripts\\take-rig.cjs",
+      "bytes": 4717,
+      "sha256": "507a0efa9144d48ff166c90b6e335453045da84ba1fc9d26a4af3ded3088fe52",
+      "sha8": "507A0EFA"
+    },
+    {
+      "path": "jyc-motion/assets/take-fitter.js",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\take-fitter.js",
+      "bytes": 10417,
+      "sha256": "25dfd00aa5f0107296eab8d6eda1b5ccf16e696150defe3fbaa2b6850dd3ce74",
+      "sha8": "25DFD00A"
+    },
+    {
+      "path": "jyc-motion/assets/take-match.cjs",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\take-match.cjs",
+      "bytes": 4924,
+      "sha256": "0b254da65c1a4e41bf9abf5cc9eeb9c41ac6144f537350af1dc4cd46a3ab9de7",
+      "sha8": "0B254DA6"
+    },
+    {
+      "path": "jyc-motion/assets/take-stage.html",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\take-stage.html",
+      "bytes": 11065,
+      "sha256": "45bb751646378e940ca81c7c3e910f343e13545338686ca9551f1341cab0b637",
+      "sha8": "45BB7516"
+    },
+    {
+      "path": "jyc-motion/assets/take-stage.js",
+      "absolute": "E:\\2-3本地服\\_镜像\\骨骼动画-T0147\\releases\\A3\\jyc-motion\\assets\\take-stage.js",
+      "bytes": 7730,
+      "sha256": "8e9558aa0b15017fe074854b92f934fda3bd398a017545b8ff1f9c3b0ad63817",
+      "sha8": "8E9558AA"
     }
   ],
-  "updated": "2026-12-24"
+  "updated": "2026-12-29"
 }

@@ -7,12 +7,12 @@ import {alignmentBoard,coordinateBoard} from './lib/boards.mjs';
 import {prepareMatte,keyFrame} from './matte.mjs';
 import {prepareCleanup,cleanFrame} from './cleanup.mjs';
 import {calibrate,readReference} from './calibrate.mjs';
-import {sketch,schedule} from './timeline.mjs';
+import {sketch,schedule,decisionTrace} from './timeline.mjs';
 import {writeSheet,nativeName} from './export.mjs';
 import {verifyRun,seal} from './verify.mjs';
 
 const schema=['input','name','mode','count','start','end','fps','events','reference','landmarks','edge','watermark','ground','height',
-  'heightFrom','padding','cellHeight','sourceSHA256'];
+  'heightFrom','padding','cellHeight','sourceSHA256','exclude','avoid','review'];
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 function keys(x,list,field){
   ensure(object(x),'Expected an object for '+field);
@@ -30,6 +30,17 @@ export function normalize(raw,base=process.cwd()){
     height:raw.height??null,heightFrom:raw.heightFrom??'auto',padding:raw.padding??5};
   ensure(v.name.length<=77,'Asset stem is too long');
   ensure(Array.isArray(v.events)&&v.events.every(Number.isInteger)&&new Set(v.events).size===v.events.length,'Use distinct integer source event indices');
+  if(raw.exclude!==undefined){
+    ensure(v.mode==='attack'&&raw.sourceSHA256&&Array.isArray(raw.exclude)&&raw.exclude.every(x=>Number.isInteger(x)&&x>=0&&!v.events.includes(x))
+      &&new Set(raw.exclude).size===raw.exclude.length,'Exclusions require a pinned attack, distinct indices and no locked event conflicts','EXCLUDE');
+    if(raw.exclude.length)v.exclude=[...raw.exclude].sort((a,b)=>a-b);
+  }
+  if(raw.avoid!==undefined){
+    ensure(v.mode==='attack'&&raw.sourceSHA256&&Array.isArray(raw.avoid)&&new Set(raw.avoid).size===raw.avoid.length
+      &&raw.avoid.every(x=>Number.isSafeInteger(x)&&x>=0&&!v.events.includes(x)&&!v.exclude?.includes(x)),
+      'Avoid requires pinned attack frames distinct from excluded and locked inputs','AVOID');
+    if(raw.avoid.length)v.avoid=[...raw.avoid].sort((a,b)=>a-b);
+  }
   ensure(['attack','loop','once'].includes(v.mode)&&v.fps===24,'Use mode attack, once or loop and 24 fps');
   ensure(v.count==null||Number.isInteger(v.count)&&v.count>0&&v.count%6===0,'Frame count must be a positive multiple of six','COUNT');
   ensure(typeof v.watermark==='boolean'&&['natural','hard'].includes(v.edge),'Use boolean watermark and natural or hard edge');
@@ -45,6 +56,15 @@ export function normalize(raw,base=process.cwd()){
   if(raw.sourceSHA256!=null){
     ensure(/^[a-f\d]{64}$/i.test(raw.sourceSHA256),'Bad source SHA256','CONFIG');
     v.sourceSHA256=raw.sourceSHA256.toLowerCase();
+  }
+  if(raw.review!==undefined){
+    keys(raw.review,['expectedHits','hits','originalByInput'],'review');
+    const {expectedHits,hits,originalByInput}=raw.review;
+    ensure(v.mode==='attack'&&v.sourceSHA256&&Number.isInteger(expectedHits)&&expectedHits>=1&&expectedHits<=64&&
+      Array.isArray(hits)&&hits.every((h,i)=>v.events.includes(h)&&(!i||h>hits[i-1])),'Review requires a pinned attack and sorted marked hits within events','REVIEW');
+    if(originalByInput!=null)ensure(Array.isArray(originalByInput)&&originalByInput.every(f=>f===null||Number.isSafeInteger(f)&&f>=0),
+      'Invalid original frame table','REVIEW');
+    v.review={expectedHits,hits,originalByInput:originalByInput??null};
   }
   if(raw.reference!=null){
     const r=typeof raw.reference==='string'?{meta:raw.reference}:raw.reference;
@@ -105,6 +125,9 @@ export async function openSource(job){
 }
 
 export const warningsText={
+  MANUAL_AVOID:'部分画面禁止选取，原有时长保留。检查相邻姿势、关键时刻与跳步。',
+  MANUAL_EXCLUSION:'已排除人工标记的输入帧，原 PTS 保留。请复查删段交界与速度。',
+  HIT_COUNT_REVIEW:'人工标记的命中数量与预期不一致，请复查缺招、额外动作与保留标记。',
   SOURCE_EDGE:'原片帧边可见内容，核对刀光或刀尖是否已被原片截断。',
   REGION_REVIEW:'可见的低置信区域已保留，按 clean.json 的 review 框核对。',
   WATERMARK_REVIEW:'有未确认角标，已保留相应像素。',
@@ -124,9 +147,9 @@ export const warningsText={
   POSE_SUPPORT_REVIEW:'可比站姿较少或模板跨度有限。',GROUND_UNCHECKED:'地线未参与交叉验证。',
   FEATURE_HEIGHT_REVIEW:'特征间距与头脚跨度存在分歧。'
 };
-async function previewSource(out,part,plan){
+async function previewSource(out,part,plan,job){
   const chosen=sampleEven(plan.selected.source,12);
-  const items=chosen.map(i=>({image:part[i-part[0].index],label:'F'+pad(i,3)+'     '+plan.selected.pts[plan.selected.source.indexOf(i)].toFixed(3)+' s'}));
+  const items=chosen.map(i=>({image:part[i-part[0].index],label:(job.review?'I':'F')+pad(i,3)+'     '+plan.selected.pts[plan.selected.source.indexOf(i)].toFixed(3)+' s'}));
   await save(out+'/source-preview.png',await grid(items,{cols:Math.min(4,items.length),w:292,h:215,
     header:'原片取样    /    '+plan.selected.count+' 格   ·   '+plan.fps+' fps   ·   '+plan.mode,
     footer:'仅作索引。原片按显示时间解码，完整帧号与时间戳见 plan.json。'}));
@@ -135,11 +158,11 @@ async function previewOutput(out,product,cal,job,plan){
   const {map,layout}=product;
   const first=await read(out+'/'+map[0].file);
   await save(out+'/coordinates.png',await coordinateBoard(first,layout,cal));
-  const contact=map.map(row=>({image:()=>read(out+'/'+row.file),label:pad(row.output,2)+'   /   F'+pad(row.source,3)+(row.inputContact.length?'    ·  触边':''),
+  const contact=map.map(row=>({image:()=>read(out+'/'+row.file),label:pad(row.output,2)+(job.review?'   /   I':'   /   F')+pad(row.source,3)+(row.inputContact.length?'    ·  触边':''),
     color:row.inputContact.length?'#fac27d':null}));
   await save(out+'/preview.png',await grid(contact,{cols:6,w:238,h:181,label:28,gap:5,
     header:job.name+'    /    '+plan.selected.count+' 帧    ·    24 fps    ·    '+plan.selected.seconds+' s',
-    footer:'每格为输出序号 / 原片帧号。橙色文字标记原片边缘可见内容，新增留白不会补画。'}));
+    footer:'每格为输出序号 / '+(job.review?'输入序号。原片映射见 trace.json。':'原片帧号。')+'橙色文字标记原片边缘可见内容，新增留白不会补画。'}));
 }
 function report(summary,plan,layout,cal,scene,reports){
   const q=plan.selected;
@@ -156,7 +179,7 @@ function report(summary,plan,layout,cal,scene,reports){
     '## 数值',
     '',
     '|项目|结果|','|---|---|',
-    '|时间|F'+plan.range.first+' 至 F'+plan.range.last+'，'+plan.range.frames+' → '+q.count+' 帧，目标 '+q.seconds+' s，倍率 '+q.speed+'× |',
+    '|时间|'+(plan.reviewed?'I':'F')+plan.range.first+' 至 '+(plan.reviewed?'I':'F')+plan.range.last+'，'+plan.range.frames+' → '+q.count+' 帧，目标 '+q.seconds+' s，倍率 '+q.speed+'× |',
     '|采样|最大间隔 '+q.maxGap+' 帧，运动量保留 '+round(q.motionRetained*100,2)+'%，近重复 '+q.nearDuplicates+' 对|',
     '|标定|'+cal.confidence+'，原片人中 '+cal.source.x+'，脚底 '+cal.source.y+'，标准身高 '+cal.source.heightPx+'，整段缩放 '+cal.target.percent+'%|',
     '|清理|地线 '+(scene.cleanup.ground??'未定')+'，删除分离区域 '+sum(reports.map(r=>r.parts.deleted??0))+'，实体回填 '+sum(reports.map(r=>r.counters.filled))+' 像素次|',
@@ -169,7 +192,7 @@ function report(summary,plan,layout,cal,scene,reports){
     '原片触边帧　'+(summary.inputContact.join('、')||'无'),
     '',
     '## 证据','',
-    'preview.png 查看选帧，alignment.png 查看语义定位，coordinates.png 查看坐标变换。map.csv 给出零起点行列和原帧号，native 保留抠图后的原分辨率，frames 为成品格。clean.json 记录各区域依据和删除的 Alpha 总量。verification.json 给出像素复检。未使用训练标签，自动统计不代表真实精确率。'
+    'preview.png 查看选帧，alignment.png 查看语义定位，coordinates.png 查看坐标变换。map.csv 给出零起点行列和'+(plan.reviewed?'输入序号，trace.json 给出成品格、输入帧、已知原片帧和人工决定':'原帧号')+'，native 保留抠图后的原分辨率，frames 为成品格。clean.json 记录各区域依据和删除的 Alpha 总量。verification.json 给出像素复检。未使用训练标签，自动统计不代表真实精确率。'
   ].join('\n')+'\n';
 }
 
@@ -190,7 +213,8 @@ export async function produce(raw,dest,{analysis=false,opened=null,log=()=>{}}={
     stage='sampling';
     const plan=schedule(sketches,source,job);
     dump('plan',plan);
-    await previewSource(out,part,plan);
+    if(job.review)dump('trace',decisionTrace(job,plan,source));
+    await previewSource(out,part,plan,job);
     log({stage,input:source.n,choice:plan.selected.count,preferred:plan.preferred,warnings:plan.warnings});
     if(!analysis&&plan.loop&&!plan.loop.valid)ensure(false,warningsText.LOOP_UNSAFE,'LOOP_UNSAFE');
     stage='matte';

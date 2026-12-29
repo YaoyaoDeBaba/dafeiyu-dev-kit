@@ -8,6 +8,7 @@ import {verifyRun,compareRuns,checkSeal} from './verify.mjs';
 const usage=[
   'sprite-T0143    offline video to PNG sheets',
   '  node cli.mjs doctor',
+  '  node cli.mjs intent --job intent.json --out runs/review1',
   '  node cli.mjs analyze --input clip.mp4 --out runs/analysis1',
   '  node cli.mjs run --job job.json --out runs/attack1',
   '  node cli.mjs run --input clip.mp4 --mode attack --reference idle.meta.json --height 322 --name Test --out runs/test1',
@@ -62,7 +63,7 @@ export async function main(args=process.argv.slice(2)){
   ensure(positionals.length===1,'Unexpected positional argument','ARGS');
   const log=v.verbose?o=>console.error(JSON.stringify(o)):()=>{};
   const allowed={doctor:[],run:str.filter(k=>k!=='run').concat('no-watermark'),analyze:str.filter(k=>k!=='run').concat('no-watermark'),
-    batch:['out','job','analysis'],verify:['run','deep'],repeat:['run','out']};
+    intent:['job','out'],batch:['out','job','analysis'],verify:['run','deep'],repeat:['run','out']};
   ensure(Object.hasOwn(allowed,cmd),'Unknown command: '+cmd,'ARGS');
   for(const k of Object.keys(v))ensure(k==='verbose'||allowed[cmd].includes(k),'--'+k+' is not valid for '+cmd,'ARGS');
   if(cmd==='doctor')return print(doctor());
@@ -75,6 +76,10 @@ export async function main(args=process.argv.slice(2)){
     return print(r);
   }
   const out=required(v.out,'out');
+  if(cmd==='intent'){
+    const {runIntent}=await import('./intent-job.mjs');
+    return print(await runIntent(required(v.job,'job'),out));
+  }
   if(cmd==='repeat'){
     const dir=local(required(v.run,'run')),previous=await verifyRun(dir);
     const built=await produce(json(dir+'/job.json'),out,{log});

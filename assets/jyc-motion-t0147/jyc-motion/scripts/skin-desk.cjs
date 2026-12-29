@@ -39,7 +39,7 @@ function layout(){
  s=sub(s,'</style>','#paperRef{object-fit:fill}#reference{z-index:1}.clean #paperRef{display:none}#left{background:#f5f1e8}#left.clean{background-color:#e3e7e2;background-image:conic-gradient(#cbd2cd 25%,transparent 0 50%,#cbd2cd 0 75%,transparent 0);background-size:26px 26px}.tools{flex-wrap:wrap}.tools button{padding-inline:8px}.tools button[hidden]{display:none}@media(max-width:1080px){.tools svg{display:none}.tools button{padding-inline:4px;white-space:nowrap;font-size:12px}}@media(max-width:520px){.tools button{padding-inline:2px;font-size:11px}}@media(orientation:landscape)and (max-height:520px){.tools button{flex:1 1 27%;min-height:25px}.brand .title{gap:6px}.brand h1{font-size:18px;white-space:nowrap;letter-spacing:0}.title .subtitle{white-space:nowrap;font-size:11px}.brand{gap:4px}}@media(max-width:366px)and (orientation:portrait){.brand .title{gap:8px}.brand h1{font-size:22px;letter-spacing:.01em;white-space:nowrap}.title .subtitle{white-space:nowrap;font-size:12px}}'+'</style>');
  return s.replaceAll('原片','默认').replaceAll('默认对照','对照');
 }
-function compile(dir){
+function compile(dir,options={}){
  const rig=json(file(dir,'jyc-attack.json')),source=json(file(dir,'attack-source.json')),skinFile=file(dir,'skin.json');
  const skin=fs.existsSync(skinFile)?json(skinFile):null;
  const [w,h]=rig.display;
@@ -73,6 +73,7 @@ function compile(dir){
  };
  const fields={CHARACTER:desk.character,TITLE:model.title,SUBTITLE:model.subtitle,LABEL:skin?'龙铠':'默认',RANGE:'24 fps  /  '+(keyed?Object.keys(skin.views).length+' 套拆件':model.keys.length+' 姿势'),W:w,H:h,DURATION:+(model.frames/24).toFixed(2),FPS:24,END:model.frames-1,
    ENGINE:scripts.map(sourceCode).join('\n;\n'),STAGE:asset('paper.js'),CONTROLLER:controller(),DATA:JSON.stringify(bundle).replaceAll('<','\\u003c')};
+ if(options.dataOnly)return {bundle,engine:fields.ENGINE};
  return {html:layout().replace(/__([A-Z]+)__/g,(_,k)=>{assert(Object.hasOwn(fields,k),k);return fields[k]}),desk,engine:fields.ENGINE};
 }
 module.exports={compile,labels};

@@ -1,4 +1,4 @@
-export const TASKS = ['run', 'analyze', 'batch', 'batchAnalyze'] as const
+export const TASKS = ['run', 'analyze', 'batch', 'batchAnalyze', 'intent'] as const
 export const MODES = ['attack', 'once', 'loop'] as const
 export const CHECKS = ['check', 'deep', 'repeat'] as const
 export const TOPICS = ['workflow', 'params'] as const

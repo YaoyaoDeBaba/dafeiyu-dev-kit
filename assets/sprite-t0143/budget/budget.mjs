@@ -15,14 +15,15 @@ export function limits(action,requested,reason){
 // Monotone subsequence of approved frames. The cost follows the distributed
 // planner's exposure targets. A hard edge never jumps over a protected event.
 // Every original crop boundary must be attained to preserve the editor cell.
-export function select({frames,count,required,ideal,coverage,edge,loop}){
+export function select({frames,count,required,ideal,coverage,edge,loop,clockFrames=frames,clockIdeal=ideal}){
   const n=frames.length,end=n-1,must=new Set([frames[0],frames[end],...required]);
   requireThat(count<=n,'NO_PADDING: insufficient approved frames');
   requireThat([...must].every(v=>frames.includes(v)),'EVENT_RANGE: missing approved frame');
   requireThat(must.size<=count,'EVENT_BUDGET: keep events, try '+(6*Math.ceil(must.size/6))+' or more');
   if(loop)requireThat(Number.isFinite(edge(end,0)),'SEAM: choose another verified cycle');
-  const span=frames[end]-frames[0],clock=i=>(frames[i]-frames[0])*(count-1)/span;
-  const target=ideal?.length===count?ideal:Array.from({length:count},(_,k)=>frames[0]+span*k/(count-1));
+  requireThat(clockFrames.length===n&&clockFrames.every((v,i)=>Number.isFinite(v)&&(!i||v>clockFrames[i-1])),'CLOCK: invalid sample order');
+  const span=clockFrames[end]-clockFrames[0],clock=i=>(clockFrames[i]-clockFrames[0])*(count-1)/span;
+  const target=clockIdeal?.length===count?clockIdeal:Array.from({length:count},(_,k)=>clockFrames[0]+span*k/(count-1));
   const unit=span/(count-1);
   const start={idx:0,covered:coverage[0],cost:0,prev:null};
   let states=new Map([[start.covered,start]]);
@@ -36,7 +37,7 @@ export function select({frames,count,required,ideal,coverage,edge,loop}){
         if((k<count-1||j===end)&&drift>=-3.5){
           const through=edge(i,j);
           if(Number.isFinite(through)){
-            const d=(frames[j]-target[k])/unit;
+            const d=(clockFrames[j]-target[k])/unit;
             const cost=state.cost+through+d*d+(loop?.8:.14)*drift**2+
               8*Math.max(0,Math.abs(drift)-1.45)**2+.2*(clock(j)-clock(i)-1)**2;
             const covered=state.covered|coverage[j],key=16*j+covered;
@@ -72,12 +73,20 @@ export function suggest({action,count,reason,keep=[],job,plan,layout,map,clean,c
   // the end of the clip or discarding a marked contact.
   const traveled=[0];
   for(const sample of plan.motion.slice(1))traveled.push(traveled.at(-1)+sample.value);
+  // Input I has gaps after cutting. Motion and budget clocks run on the
+  // surviving timeline. A drawing marked avoid is still part of that clock.
+  const indices=new Map(plan.motion.map((q,j)=>[q.index??plan.range.first+j,j]));
+  const clock=f=>{
+    const pos=indices.get(f);
+    requireThat(pos!==undefined,'CLOCK: input absent from edited timeline');
+    return plan.excluded?.length?plan.motion[pos].editedPts:f;
+  };
   requireThat(!walk||Array.isArray(cells)&&cells.length===n&&cells.every(v=>Buffer.isBuffer(v)&&v.length===layout.cellWidth*layout.cellHeight*4),'WALK: need all straight RGBA8 cells');
   const edge=(i,j)=>{
     if(!walk){
       if(loop)return 0;
       if(memo.has(i*n+j))return memo.get(i*n+j);
-      const a=frames[i]-frames[0],b=frames[j]-frames[0],pathLength=traveled[b]-traveled[a];
+      const a=indices.get(frames[i]),b=indices.get(frames[j]),pathLength=traveled[b]-traveled[a];
       let loss=0;
       for(let k=a+1;k<b;k++){
         const near=Math.min(traveled[k]-traveled[a],traveled[b]-traveled[k]);
@@ -95,7 +104,8 @@ export function suggest({action,count,reason,keep=[],job,plan,layout,map,clean,c
     }
     return memo.get(key);
   };
-  const picks=select({frames,count:policy.count,required:protectedFrames,ideal:candidate?.source,coverage,edge,loop});
+  const picks=select({frames,count:policy.count,required:protectedFrames,clockFrames:frames.map(clock),
+    clockIdeal:candidate?.source.map(clock),coverage,edge,loop});
   const source=picks.map(i=>frames[i]);
   const gait=walk?cycle(picks.map(i=>cells[i]),source,layout,job.height):null;
   requireThat(!walk||gait.stalls===0,'WALK: unresolved gait');

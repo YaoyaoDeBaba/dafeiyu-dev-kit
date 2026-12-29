@@ -155,7 +155,8 @@ function solve(M,k,strength,extra,loop=false) {
   }
   picks.reverse();
   ensure([...mandatory].every(j=>picks.includes(j)),'Required event omitted','TIMELINE');
-  return {count:k,source:picks.map(j=>s[j].index),pts:picks.map(j=>s[j].pts),objective:round(prev.at(-1)),
+  return {count:k,source:picks.map(j=>s[j].index),pts:picks.map(j=>s[j].sourcePts??s[j].pts),objective:round(prev.at(-1)),
+    ...(s[0].sourcePts!=null?{editedPts:picks.map(j=>s[j].pts)}:{}),
     mandatory:[...mandatory].sort((a,b)=>a-b).map(j=>s[j].index),
     ...metrics(M,picks,strength)};
 }
@@ -278,19 +279,58 @@ export function schedule(sketches,meta,options={}) {
     else warnings.push('LOOP_UNSAFE');
     if(loop.confidence==='medium')warnings.push('SINGLE_CYCLE_ONLY');
   }
+  // Apply only explicit user exclusions. Keep original input ids and PTS so
+  // every selected cell remains traceable, including across a removed swing.
+  let removedSeconds=0;
+  if(options.exclude?.length){
+    const excluded=new Set(options.exclude);
+    ensure(mode==='attack'&&meta.sha256&&options.sourceSHA256===meta.sha256&&Array.isArray(options.exclude)
+      &&excluded.size===options.exclude.length&&options.exclude.every(i=>Number.isInteger(i)&&i>=part[0].index&&i<=part.at(-1).index&&!events.includes(i)),
+      'Cannot exclude events, frames outside the window or unpinned inputs','EXCLUDE');
+    // Removing a segment must also remove its dwell from the optimizer;
+    // otherwise it spends the saved frame budget on the two cut boundaries.
+    part=part.flatMap(frame=>{
+      if(excluded.has(frame.index)){
+        removedSeconds+=Math.min(meta.pts[frame.index+1]??meta.duration,end??meta.duration)-frame.pts;
+        return [];
+      }
+      return [{...frame,sourcePts:frame.pts,pts:round(frame.pts-removedSeconds,6)}];
+    });
+    ensure(part.length>=6,'Fewer than six frames remain after exclusions','COUNT');
+    warnings.push('MANUAL_EXCLUSION');
+  }
   const first=part[0].index,last=part.at(-1).index,n=part.length;
-  const duration=Math.min(meta.pts[last+1]??meta.duration,end??meta.duration)-part[0].pts;
+  const duration=Math.min(meta.pts[last+1]??meta.duration,end??meta.duration)-part[0].pts-
+    (part.at(-1).sourcePts!=null?part.at(-1).sourcePts-part.at(-1).pts:0);
   const target=duration*fps;
+  // A bad drawing is unavailable for sampling, but its time is still part of
+  // the performance. Keep it in the motion record and the loss diagnostics.
+  const skip=new Set(options.avoid??[]);
+  if(skip.size){
+    ensure(mode==='attack'&&meta.sha256&&options.sourceSHA256===meta.sha256&&Array.isArray(options.avoid)
+      &&skip.size===options.avoid.length&&options.avoid.every(i=>Number.isInteger(i)&&i>first&&i<last
+        &&!events.includes(i)&&!options.exclude?.includes(i)),
+      'Avoided images must be interior, distinct, pinned, non-excluded and unlocked','AVOID');
+    warnings.push('MANUAL_AVOID');
+  }
+  const available=skip.size?part.filter(s=>!skip.has(s.index)):part;
+  const limit=available.length;
+  ensure(limit>=6,'Fewer than six usable frames','COUNT');
   const extra=events.map(i=>{
-    ensure(Number.isInteger(i)&&i>=first&&i<=last,'Event outside window: '+i,'EVENT_RANGE');return i-first;
+    const j=available.findIndex(x=>x.index===i);
+    ensure(j!==-1,'Event outside window: '+i,'EVENT_RANGE');return j;
   });
   const M=measure(part), strength=importance(M);
-  if(count)ensure(count<=n,'Frame count exceeds source. Do not pad with duplicates.','COUNT');
-  const nearest=Math.min(Math.floor(n/6)*6,Math.max(6,Math.round(target/6)*6));
-  const budgets=[...new Set([...standard.filter(x=>x<=n),...(count?[count]:[]),nearest])].sort((a,b)=>a-b);
-  const minimum=new Set([0,n-1,...extra]).size;
+  const selectable=skip.size?measure(available):M;
+  const usable=skip.size?importance(selectable):strength;
+  const fullIndex=skip.size?new Map(part.map((s,i)=>[s.index,i])):null;
+  if(count)ensure(count<=limit,'Frame count exceeds source. Do not pad with duplicates.','COUNT');
+  const nearest=Math.min(Math.floor(limit/6)*6,Math.max(6,Math.round(target/6)*6));
+  const budgets=[...new Set([...standard.filter(x=>x<=limit),...(count?[count]:[]),nearest])].sort((a,b)=>a-b);
+  const minimum=new Set([0,limit-1,...extra]).size;
   const candidates=budgets.filter(k=>k>=minimum).map(k=>{
-    const r=solve(M,k,strength,extra,mode==='loop');
+    const r=solve(selectable,k,usable,extra,mode==='loop');
+    if(skip.size)Object.assign(r,metrics(M,r.source.map(i=>fullIndex.get(i)),strength));
     const speed=target/k;
     const flags=[];
     if(mode==='loop'&&Math.abs(speed-1)>.115)flags.push('LOOP_SPEED');
@@ -315,10 +355,30 @@ export function schedule(sketches,meta,options={}) {
     if(meta.delta?.sd>dt*.12)warnings.push('VFR_CHECK_PHASE');
   }
   if(strength.high===3&&strength.scale<=1.66&&selected.step.max<.5)warnings.push('LITTLE_MOTION');
+  if(options.review&&options.review.hits.length!==options.review.expectedHits)warnings.push('HIT_COUNT_REVIEW');
   warnings.push(...selected.flags);
   return {mode,fps,range:{first,last,duration:round(duration,6),frames:n},loop,
-    motion:M.motion.map(compact),adjacent:stats(M.motion.slice(1).map(x=>x.value)),thresholds:compact({scale:strength.scale,dup:strength.dup,high:strength.high,spike:strength.spike}),
+    ...(options.review?{reviewed:true}:{}),
+    ...(skip.size?{avoided:options.avoid,usableFrames:limit}:{}),
+    ...(options.exclude?.length?{excluded:options.exclude,removedSeconds:round(removedSeconds,6)}:{}),
+    motion:M.motion.map((m,i)=>part[i].sourcePts==null?compact(m):{...compact(m),editedPts:m.pts,pts:part[i].sourcePts}),
+    adjacent:stats(M.motion.slice(1).map(x=>x.value)),thresholds:compact({scale:strength.scale,dup:strength.dup,high:strength.high,spike:strength.spike}),
     lowMotionPairs:M.motion.slice(1).filter(x=>x.value<strength.dup).length,
     landmarks:strength.peaks,explicitEvents:events,candidates,preferred:preferred.count,selected,warnings};
 }
 export function planTimeline(frames,meta,options){return schedule(frames.map(sketch),meta,options);}
+
+// This sidecar does not change editor metadata. Unknown original indices are
+// deliberately null. Input PTS and edited PTS are distinct from output time.
+export function decisionTrace(job,plan,source){
+  const {hits,expectedHits,originalByInput}=job.review;
+  ensure(plan.reviewed&&source.sha256===job.sourceSHA256&&(!originalByInput||originalByInput.length===source.n),
+    'Review data does not match the decoded input','REVIEW');
+  const {selected}=plan;
+  const inputs=selected.source.map((i,g)=>({
+    g,i,f:originalByInput?.[i]??null,pts:source.pts[i],editedPts:selected.editedPts?.[g]??source.pts[i],
+    outputSeconds:round(g/plan.fps,6),decision:hits.includes(i)?'hit':job.events.includes(i)?'keep':'sampled'
+  }));
+  return {schema:'dafeiyu/trace-1',sourceSHA256:source.sha256,expectedHits,hits,excluded:job.exclude??[],
+    ...(job.avoid?.length?{avoided:job.avoid}:{}),inputs};
+}

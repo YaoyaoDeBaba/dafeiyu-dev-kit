@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' file:;base-uri 'none';object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' file: data:;base-uri 'none';object-src 'none'">
 <title>序列帧验收工作台</title>
 <style>
 *{box-sizing:border-box}
@@ -82,6 +82,21 @@ footer{color:var(--muted);margin:11px 0 0;gap:9px 19px;font-size:13px}footer .ri
 @media(max-width:975px){#grid:not(.focus){grid-template-columns:repeat(min(2,var(--cols)),minmax(0,1fr))}.nav{gap:9px}.heading{gap:9px}h1{font-size:29px}header{gap:12px}}
 @media(max-width:690px){main{width:min(95%,470px);padding-top:15px}#grid:not(.focus){grid-template-columns:minmax(0,1fr);gap:13px}.heading{gap:8px 12px}.heading p{font-size:13px}.transport{gap:6px}button,select{padding:6px 10px}.nav button{padding:5px 8px}.nav{padding:11px 0}.head,.bar{padding-inline:14px}.fine,.bottom,.stats,summary{font-size:13px}.events{padding:12px}.zoom{display:none}.events button{padding:6px 10px}}
 @media(max-width:365px){.head,.bar{padding-inline:9px}.fine,.bottom,.stats,summary{font-size:12px}.nav button{padding:5px 6px}.rail{gap:4px}.readout b{font-size:14px}.swatch{display:none}#play{min-width:85px}}
+.timing{font-size:13px;color:#35584d;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.timing:empty,.problems:empty{display:none}
+.timing b{color:#a04222}
+.problems{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:#91381d;margin:9px 0}
+.problems button{border-color:#e4bda2;color:#92351e;background:#fff8f2;padding:4px 9px;font-size:12px}
+.problems button[aria-pressed=true]{background:#a0431c;color:white}
+.compare{display:grid;grid-template-columns:1fr 1fr}
+.compare .stage{min-width:0}
+.original{min-width:0;display:flex;position:relative;align-items:center;background:#152e2e;justify-content:center}
+.original img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+.original span,.sample{position:absolute;top:8px;left:10px;background:#162e2ce0;color:white;font-size:12px;padding:3px 9px;border-radius:5px}
+.compare .plate{max-height:min(48vh,415px);width:auto;height:min(35vw,410px,47vh)}
+.compare .stage{overflow:hidden}
+@media(max-width:820px){.compare .plate{height:35vw}.original span,.sample{top:3px;left:4px;font-size:10px;padding:2px 4px}}
+@media(max-width:580px){.compare .plate{height:36vw}.compare .original{background:#174832}.problems{gap:4px}.problems button{padding:4px 6px}}
 </style>
 </head>
 <body data-bg="paper" data-ruler="on" data-anchor="off">
@@ -125,6 +140,7 @@ footer{color:var(--muted);margin:11px 0 0;gap:9px 19px;font-size:13px}footer .ri
   <div class="line readout"><span>当帧 <b class="current"></b></span><span class="tiny reference"></span></div>
   <div class="fine"><span class="position"></span><span class="range"></span><span class="anchor"></span></div>
   <div class="fine"><span class="cell"></span><b class="finding"></b></div>
+  <div class="timing"></div><div class="problems"></div>
   <details><summary><span class="verification"></span><span class="sum"></span></summary><div class="notes"></div></details>
   <div class="bottom"></div>
  </div>
@@ -208,6 +224,13 @@ function paint(v,force=false){
  v.find('.counter').textContent='第 '+(i+1)+' / '+m.frameCount+' 格';
  const where=v.positions?.[i]??('G'+i+' · 输入 I'+v.frames[i]+' · 原片帧未知');
  v.find('.position').textContent=where;
+ if(v.sourceImage)v.sourceImage.src=v.examples[i];
+ if(v.trace){
+  const q=v.trace.inputs[i],fmt=t=>t.toFixed(3)+' s';
+  v.find('.timing').textContent='输入 PTS '+fmt(q.pts)+'　剪后 '+fmt(q.editedPts)+'　成品 '+fmt(q.outputSeconds)+'　'+({hit:'标记命中',keep:'保留',sampled:'程序采样'}[q.decision]||'');
+  if(v.contacts.includes(i))add(v.find('.timing'),'b','原片触边');
+  if(v.gaps.includes(i))add(v.find('.timing'),'b','距上格 '+Math.round((q.editedPts-v.trace.inputs[i-1].editedPts)*1000)+' ms');
+ }
  v.range.value=i;v.range.setAttribute('aria-valuetext',where+'，当前轮廓 '+q.h+' px');
  v.drawn=i;
  for(const b of v.markButtons)b.setAttribute('aria-pressed',String(+b.dataset.frame===i&&!v.playing));
@@ -233,6 +256,10 @@ function zoom(v){
  if(!was){v.article.classList.add('large');v.find('.zoom').textContent='恢复对照'}
 }
 const meanings={
+ MANUAL_EXCLUSION:'已剪去手工排除的时段。请检查接缝。',
+ MANUAL_AVOID:'已保留禁用画面的时长。请检查长间隔和必要过渡。',
+ HIT_COUNT_REVIEW:'标记的命中次数和预期有差异。',
+ SOURCE_EDGE:'原片有前景触边。检查是否缺少武器、身体或特效。',
  SINGLE_CYCLE_ONLY:'只检测到一个完整循环，需检查首尾衔接。',
  LOOP_SPEED:'按 24 fps 播放时，节奏与原片有变化。',
  MANUAL_REFERENCE:'采用手工标定的站姿参考。',
@@ -270,7 +297,7 @@ function describe(v){
  if(m.loop&&v.seam!=null)note('接缝变化量为段内中位数的 '+v.seam+' 倍。用上一格、下一格跨越首尾检查。');
  if(gait)note('含首尾共 '+a.length+' 对，脚区难分 '+gait.ambiguous+' 对。'+(gait.min!=null?'最小鞋底位移读数 '+gait.min+' px。':'')+(gait.failures.length?'复核 '+gait.failures.map(x=>'F'+x.join('→F')).join('、'):''));
  note('目标 '+v.target+' px · 首格 '+v.masks[0].h+' px · 轮廓范围 '+Math.min(...v.masks.map(q=>q.h))+' – '+Math.max(...v.masks.map(q=>q.h))+' px。');
- note('锚点误差 '+v.anchorError.join(' / ')+' px · 残绿 '+v.green+' · 未触边 '+v.clear+' / '+a.length+'。');
+ note('锚点误差 '+v.anchorError.join(' / ')+' px · 残绿 '+v.green+' · 成品格留白 '+v.clear+' / '+a.length+' · 所选原片触边 '+v.contacts.length+' 格。');
  for(const w of v.warnings){const p=note('');add(p,'strong',w+' ','warn');p.append(meanings[w]||'请查看插件读数。')}
  if(v.review.length)note('待复核原片帧 '+v.review.map(i=>'F'+i).join('、')+'。');
  if(v.countReview?.repeats?.length)note('重复像素格 '+v.countReview.repeats.map(p=>'G'+p[0]+' = G'+p[1]).join('、')+'。逐格复核，不把有意停顿自动判为违规。','warn');
@@ -278,16 +305,38 @@ function describe(v){
  const proof=add(notes,'div','','right');
  for(const [key,text] of [['proof','导出校验'],['deep','deep'],['repeat','repeat']])if(b[key])link(proof,text,b[key]);
  for(const [key,label] of [['sheet','图集 PNG'],['meta','Meta'],['frames','散帧'],['csv','映射']])link(find('.bottom'),label,b[key]+(key==='frames'?'/':''));
+ if(b.trace)link(find('.bottom'),'选帧记录',b.trace);
+ if(v.examples){
+  const stage=find('.stage'),wrap=document.createElement('div');wrap.className='compare';
+  stage.before(wrap);
+  const source=add(wrap,'div','','original');
+  v.sourceImage=add(source,'img','');v.sourceImage.alt='对应输入缩略图';
+  add(source,'span','输入 · 缩略图');wrap.append(stage);add(stage,'span','图集 · 24 fps','sample');
+ }
+ function issueButtons(title,indices,label){
+  if(!indices?.length)return;
+  const row=find('.problems');add(row,'strong',title);
+  for(const i of indices){
+    const btn=add(row,'button',label(i));btn.title=v.positions[i];btn.dataset.frame=i;
+    btn.onclick=()=>seek(v,i);v.markButtons.push(btn);
+  }
+ }
+ issueButtons('原片触边',v.contacts,i=>'I'+a[i]);
+ issueButtons('剪后长间隔',v.gaps,i=>'I'+a[i-1]+' → '+a[i]);
+ if(v.trace){
+  const cut=v.trace.excluded||[];
+  issueButtons('剪接处',a.flatMap((x,i)=>i&&cut.some(f=>a[i-1]<f&&f<x)?[i]:[]),i=>'I'+a[i-1]+' → '+a[i]);
+ }
  if(marks.length){
-  const row=add(el('beats'),'div','','events');
+  const row=add(v.trace?find('.bar'):el('beats'),'div','','events');
   const group=add(row,'strong',v.name+' · 命中定位');
   const btns=add(row,'div','','buttons');
   for(const [n,i] of marks.entries()){
-   const btn=add(btns,'button','G'+pad(i));btn.dataset.frame=i;btn.title='第 '+(n+1)+' 次命中，'+(v.positions?.[i]??('G'+i+' · 输入 I'+a[i]+' · 原片帧未知'));
+   const btn=add(btns,'button','G'+pad(i)+(v.trace?' / I'+a[i]:''));btn.dataset.frame=i;btn.title='第 '+(n+1)+' 次命中，'+(v.positions?.[i]??('G'+i+' · 输入 I'+a[i]+' · 原片帧未知'));
    btn.onclick=()=>{if(el('grid').classList.contains('focus')&&!v.article.classList.contains('large'))zoom(v);seek(v,i)};
    v.markButtons.push(btn);
   }
-  add(row,'p','点击命中格号定位到对应输出格。');
+  if(!v.trace)add(row,'p','点击命中格号定位到对应输出格。');
  }
 }
 

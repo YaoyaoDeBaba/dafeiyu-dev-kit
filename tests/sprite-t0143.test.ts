@@ -11,6 +11,8 @@ import { createRunner, command } from '../src/sprite-t0143/service.js'
 import { installBundledSkills } from '../src/sprite/skill.js'
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
+// The suite imports the published JS/CJS assets directly, not TS stubs.
+await import(new URL('../../tests/take-intent.test.mjs', import.meta.url).href)
 const assets = path.join(project, 'assets', 'sprite-t0143')
 const fake = () => mkdtempSync(path.join(os.tmpdir(), 'sprite-t0143-test-'))
 function cleanup(dir: string) {
@@ -86,11 +88,16 @@ test('T0143 指南按需读，原安装器只铺原技能', async () => {
 
 test('T0143 参数白名单，路径只作 argv，任务及输出隔离', () => {
   const source = path.join(project, 'a & b 视频.mp4'), job = path.join(project, 'x.json')
+  assert.equal(command('run',{source})[0],'run')
+  assert.equal(command('run',{source:job})[0],'run')
   const a = command('run', {source,reference:job,mode:'once',height:322,count:24,end:4,cellHeight:385})
   assert.deepEqual(a.slice(3),['--reference='+job,'--mode=once','--end=4','--height=322','--count=24','--cell-height=385'])
   assert.equal(a[1], '--input=' + source)
   assert.notEqual(a[2], command('run', {source})[2])
   assert.equal(command('run', {source:job, task:'batchAnalyze'}).at(-1),'--analysis')
+  assert.equal(command('run', {source:job, task:'intent'})[0],'intent')
+  assert.throws(()=>command('run',{source,task:'intent'}))
+  assert.throws(()=>command('run',{source:job,task:'intent',count:6}))
   assert.equal(command('verify', {run:project,mode:'repeat'})[0], 'repeat')
   for (const invalid of [{source,task:'exec'},{source,count:7},{source,mode:'loopx'},{source:'relative.mp4'},
     {source:job,task:'batch',mode:'attack'},{source,task:'batch'},{source,height:0},{source:job,reference:job}]) {
@@ -137,6 +144,19 @@ test('T0143 实际制作、批量分析、复跑、验证和越界拒绝', {skip
     execFileSync('ffmpeg',['-v','error','-nostdin','-n','-f','rawvideo','-pix_fmt','rgb24','-s',w+'x'+h,'-r','24',
       '-i','pipe:0','-c:v','ffv1','-pix_fmt','bgra','-threads','2',source],{input:buf,windowsHide:true})
     const job={input:path.basename(source),name:'Demo',mode:'once',height:128,landmarks:{frame:0,x:157,top:49,sole:274}}
+    writeFileSync(spec,JSON.stringify({input:job.input,expectedHits:1,scanEdges:true}))
+    const review=await run({source:spec,task:'intent'})
+    assert.equal(review.status,'REVIEW_REQUIRED')
+    assert.equal(review.total,n)
+    assert.ok(existsSync(review.page))
+    const table=JSON.parse(readFileSync(path.join(path.dirname(review.page),'thumbs.json'),'utf8'))
+    assert.equal(table.thumbnails.length,n)
+    assert.match(table.thumbnails[0],/^data:image\/webp;base64,/)
+    const intent=JSON.parse(readFileSync(path.join(path.dirname(review.page),'intent.json'),'utf8'))
+    assert.deepEqual(intent.review.edgeContacts,[])
+    assert.equal(intent.recipe.input,source)
+    assert.equal(intent.recipe.name,'attack_'+table.sourceSHA256.slice(0,12))
+    assert.doesNotMatch(readFileSync(review.page,'utf8'),/fetch\(|<script src=/)
     writeFileSync(spec,JSON.stringify(job))
     const prod=await run({source:spec})
     assert.equal(prod.status,'READY')

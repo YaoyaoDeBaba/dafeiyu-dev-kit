@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:">
+<title>逐式 · 动作连播</title>
+<style>
+:root{--ink:#183332;--mute:#57716d;--edge:#bdc9c0;--jade:#125d55;--fire:#b34123;--paper:#f6f5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 "Microsoft Yahei","PingFang SC",sans-serif}
+main{max-width:1780px;min-height:100svh;margin:auto;display:flex;flex-direction:column;padding:clamp(10px,2.4vh,22px) clamp(12px,3.4vw,64px) 12px}
+button,input,select{color:inherit;font:inherit;accent-color:var(--jade)}
+button,select{background:#fffef9;border:1px solid var(--edge);border-radius:7px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+button:hover,select:hover{border-color:var(--jade);background:#eef5f0}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d76c37;outline-offset:2px}
+button:disabled{cursor:progress;opacity:.54}button[aria-pressed=true],button.primary{color:white;background:var(--jade);border-color:var(--jade)}
+button.primary{min-width:88px}button[data-accent=warm][aria-pressed=true]{background:var(--fire);border-color:var(--fire)}
+button[aria-pressed=true] kbd{background:#ffffff26;color:white;border-color:#ffffff30}
+kbd{display:inline-block;font:12px/18px Consolas,monospace;width:20px;border:1px solid #cdd5cd;color:var(--mute);background:#f4f6f1;border-radius:4px;margin-right:9px}
+select{padding:8px}h1,h2,p,figure{margin:0}h1{font:600 clamp(21px,2vw,32px)/1.35 "Songti SC","SimSun",serif;letter-spacing:.06em}
+section,header,nav,.line,.transport,.box,.switch,.marks{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.spacer{flex:1}header{gap:16px;padding-bottom:15px}header p{font-size:12px;color:var(--mute)}
+.stamp{display:inline-grid;place-items:center;line-height:1;background:#bd4b2e;color:#fff6df;width:31px;height:34px;transform:skew(-7deg);font:700 22px serif}
+.switch{gap:0;display:inline-flex}.switch button{border-radius:0;position:relative}.switch button+button{margin-left:-1px}
+.switch button:first-child{border-radius:7px 0 0 7px}.switch button:last-child{border-radius:0 7px 7px 0}.switch [aria-pressed=true]{z-index:1}
+#stage{display:flex;overflow:hidden;align-items:stretch;position:relative;isolation:isolate;background:#e9ede4;border:1px solid #bec9bf;border-radius:13px;flex:1 1 auto;min-height:360px}
+.wall{z-index:-2;position:absolute;width:100%;height:100%;inset:0}
+figure{flex:1;position:relative;min-width:0;overflow:hidden}
+figure+figure{border-left:1px solid #9caea358}
+canvas{width:100%;height:100%;position:absolute;object-fit:contain;left:0;top:0}
+figcaption{position:absolute;top:clamp(10px,1.6vw,24px);left:clamp(12px,1.7vw,31px);font:600 clamp(16px,1.4vw,24px) serif;letter-spacing:.08em;z-index:1}
+figcaption b{font:600 13px Consolas,monospace;background:var(--jade);color:white;display:inline-grid;width:23px;height:23px;place-items:center;margin-right:9px;vertical-align:2px;border-radius:4px}
+#look1 b{background:#ad4428}
+.under{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;letter-spacing:.04em;color:#45615d;border-radius:5px;background:#fbfaf4b3;padding:4px 12px}
+#loading{position:absolute;inset:0;display:grid;place-content:center;color:#294942;background:#f0f1ebde;text-align:center;gap:13px}
+#loading:before{content:"";margin:auto;width:23px;height:23px;border:3px solid #c7d7cd;border-top-color:#a5452c;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+.console{background:#fffefa;border:1px solid #d3dbd3;border-radius:12px;padding:13px 19px 10px;margin-top:12px}
+.transport{gap:9px}.transport strong,#clock{font:600 14px Consolas,"Microsoft Yahei",monospace}.box strong{font-size:16px}
+#action{font-family:"Microsoft Yahei",sans-serif}
+.line{margin:12px 0 8px;gap:15px}.rail{position:relative;flex:1;min-width:130px;height:25px;display:flex;align-items:center}
+#bar{width:100%;margin:0;cursor:pointer}#hits{position:absolute;inset:0;pointer-events:none}#hits i{position:absolute;top:0;width:2px;height:25px;background:#dc6536;border-radius:2px}
+#hits i.fired{background:var(--fire);box-shadow:0 0 0 2px #ffe0b955}#frame{font:600 19px Consolas,monospace;color:var(--fire);min-width:38px}
+.marks{gap:6px}.marks button{font:12px/1.3 "Microsoft Yahei",sans-serif;padding:5px 10px;min-height:26px}
+.marks .hit{color:#923b23;border-color:#f1cbb6;background:#fff5ed}
+.marks .past{color:#fff;background:#a13b1e;border-color:#a13b1e}
+#events{flex:1 1 210px}.faint,footer{font-size:12px;color:var(--mute)}
+footer{margin-top:10px;text-align:center}#status{color:#884226}#stage[data-paper=plain]{background:#fdfcf7}#stage[data-paper=night]{background:#1d2c30}#stage[data-paper=night] figcaption{color:#f3f0e5}
+#stage:not([data-paper=ink]) .wall{display:none}[hidden]{display:none!important}
+@media(max-width:960px){main{padding:12px}.transport,.box,header{gap:8px}button,select{padding:7px 9px;font-size:13px}#stage{min-height:285px}.console{padding:10px 12px}.under{font-size:11px}header p,.stamp,.keys{display:none}header{padding-bottom:10px}.console .spacer{display:none}.transport{row-gap:10px}.marks button{font-size:11px}.marks{gap:4px}kbd{margin-right:6px}}
+@media(max-width:650px){.box{gap:5px}header{gap:8px}#stage{min-height:235px;max-height:73vw}main{min-height:0}nav{gap:6px}.under{bottom:4px;letter-spacing:0;padding:3px 6px;font-size:10px}figcaption{font-size:14px}figcaption b{width:17px;height:17px;font-size:10px;margin-right:5px}h1{font-size:21px}button,select{padding:6px 8px;font-size:12px}button.primary{min-width:58px}#clock{font-size:12px}#status{flex-basis:100%}footer{line-height:1.85}.console .switch{display:none}header .spacer{display:none}header .switch{margin-left:auto}.transport{font-size:12px}.line{gap:8px}}
+</style></head>
+<body><main><header><div class="box"><span class="stamp">式</span><h1 id="name"></h1></div><span class="spacer"></span>
+<div class="switch" aria-label="外观"><button id="pair" aria-pressed="true">双装对照</button><button id="base">默认装</button><button id="alt">换装</button></div>
+<select id="paper" aria-label="场景背景"><option value="ink">远山</option><option value="plain">浅底</option><option value="night">深底</option></select></header>
+<div id="stage" data-paper="ink">
+<svg aria-hidden="true" class="wall" viewBox="0 0 1600 690" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e9ece2"/><stop offset=".6" stop-color="#faf7eb"/><stop offset="1" stop-color="#eee8d9"/></linearGradient>
+<linearGradient id="ink" x2="0" y2="1"><stop stop-color="#88a59c"/><stop offset=".97" stop-color="#e3e9df"/></linearGradient>
+<linearGradient id="fog" x2="0" y2="1"><stop stop-color="#faf9f1" stop-opacity="0"/><stop offset="1" stop-color="#f6f4ea"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#f1f1e7"/><stop offset=".25" stop-color="#e9eadd"/><stop offset=".98" stop-color="#dfe5d8"/></linearGradient>
+<g id="birds" fill="none" stroke="#647d72" stroke-linecap="round" stroke-width="2.4"><path d="M2 12Q14 10 22 18Q25 6 36 3M48 12Q56 12 62 16Q64 9 73 6M66 38Q73 37 79 43Q83 35 89 35"/></g>
+<path id="ridge" d="M-30 210L64 143L84 163L105 157L198 228L224 204L264 249L285 236L364 302L479 363L556 326L610 356L669 341L749 383L795 420L870 448V545H-30Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H1600V690H0Z"/>
+<circle cx="800" cy="174" r="113" fill="#e4a977" opacity=".22"/>
+<path d="M0 341L79 283L96 293L212 223L242 242L273 220L349 275L420 266L480 321L539 306L630 255L689 179L719 191L766 141L782 147L817 118L874 201L897 192L976 288L1018 277L1107 319L1239 239L1302 277L1418 186L1454 207L1561 157L1600 176V481H0Z" fill="url(#ink)" opacity=".22"/>
+<use href="#ridge" fill="url(#ink)" opacity=".31"/><use href="#ridge" transform="translate(1600 80) scale(-.98 .9)" fill="url(#ink)" opacity=".36"/>
+<path d="M0 370L109 319L123 333L184 306L250 395L286 376L367 417L473 431L572 413L690 441L754 423L793 394L855 411L922 344L962 359L1049 425L1125 408L1195 440L1265 415L1390 361L1423 371L1514 330L1600 326V540H0Z" fill="url(#ink)" opacity=".29"/>
+<path d="M0 372Q120 399 198 377T424 400Q500 417 625 395T911 381Q1000 361 1165 397T1600 387V515H0Z" fill="#faf8ed" opacity=".44"/>
+<path fill="url(#fog)" d="M0 319H1600V520H0Z"/>
+<use href="#birds" transform="translate(548 117) scale(.84)" opacity=".50"/><use href="#birds" transform="translate(1088 175) scale(-.62 .62)" opacity=".42"/>
+<g stroke="#fdfbf2" stroke-width="7" stroke-linecap="round" opacity=".52"><path d="M54 270H203M134 283H287M1000 284H1177M1264 306H1437M701 240H854M827 251H896"/></g>
+<path fill="url(#floor)" d="M0 480H1600V690H0Z"/>
+<g fill="none" stroke="#719087" stroke-width="1.2" opacity=".18">
+<path d="M0 477H1600M0 490H1600M0 513H1600M0 555H1600M0 644H1600M0 652H1600"/>
+<path d="M-30 610L440 478M136 690L555 478M412 690L657 478M680 690L752 478M920 690L848 478M1188 690L943 478M1464 690L1045 478M1630 610L1160 478"/></g></svg>
+<figure id="pane0"><figcaption id="look0"><b>A</b><span id="label0"></span></figcaption><canvas id="art0" width="1400" height="1100"></canvas><div id="meta0" class="under"></div></figure>
+<figure id="pane1"><figcaption id="look1"><b>B</b><span id="label1"></span></figcaption><canvas id="art1" width="1400" height="1100"></canvas><div id="meta1" class="under"></div></figure>
+<div id="loading">正在装配动作…</div></div>
+<div class="console"><section class="transport"><nav id="actions" aria-label="选择动作"></nav><span class="spacer"></span>
+<div class="box"><button id="prev" aria-label="上一个时刻">◀</button><button id="play" class="primary">暂停</button><button id="next" aria-label="下一个时刻">▶</button>
+<select id="speed" aria-label="速度"><option value=".25">¼ 倍</option><option value=".5">½ 倍</option><option value="1" selected>原速</option><option value="1.5">1.5 倍</option></select>
+<label><input id="repeat" type="checkbox">循环本段</label></div></section>
+<div class="line"><strong id="action"></strong><span id="frame">—</span><div class="rail"><input type="range" aria-label="进度" min="0" max="1" value="0" id="bar"><div id="hits"></div></div>
+<span id="clock">—</span></div>
+<section><div class="marks" id="events"></div><span class="faint" id="status" role="status">正在读取本地动作资源</span></section></div>
+<footer><span class="keys">数字键切动作　·　C 切外观　·　空格暂停　·　← → 逐拍　·　</span>切换外观保留当前姿势和节奏。非循环动作结束后回到首个动作。</footer></main>
+<script type="application/json" id="config">{"name":__NAME__,"base":__BASE__,"alt":__ALT__,"clips":__CLIPS__}</script>
+<script>const boots=__FACTORIES__;</script><script>__PLAY__</script></body></html>

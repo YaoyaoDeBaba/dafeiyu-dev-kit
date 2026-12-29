@@ -5,6 +5,7 @@ import {json,sha,ensure,inventory,local,nameSafe,round,stats,writeJson,sum,hashF
 import {read,cell,alphaSummary} from './lib/pixels.mjs';
 import {alpha,bounds,edgeContact} from './lib/masks.mjs';
 import {buildLayout,sampler,frameName,nativeName,limitRinging} from './export.mjs';
+import {decisionTrace} from './timeline.mjs';
 
 const check=(condition,message)=>ensure(condition,message,'VERIFY');
 const same=(a,b,msg)=>check(JSON.stringify(a)===JSON.stringify(b),msg);
@@ -50,6 +51,8 @@ export function validateMap(map,plan,source){
   });
   check(map[0].source===plan.range.first&&map.at(-1).source===plan.range.last,'Incomplete chosen interval');
   check(plan.explicitEvents.every(i=>s.source.includes(i)),'Missing requested event');
+  check((plan.excluded??[]).every(i=>!s.source.includes(i)),'Excluded input in output');
+  check((plan.avoided??[]).every(i=>!s.source.includes(i)&&plan.motion.some(m=>m.index===i)),'Avoided image selected or lost its time');
   if(plan.loop?.valid)check(map.at(-1).source<plan.loop.excludedReturn,'Repeated loop endpoint');
 }
 function verifyAnchor(layout,cal,meta){
@@ -82,6 +85,11 @@ export async function verifyRun(folder,{sealed=true,deep=false}={}){
   const stem='sheet/'+name+'_6x'+(plan.selected.count/6),meta=get(stem+'.meta.json');
   const sheet=await read(f(stem+'.png'));
   validateContract(meta,sheet,plan);validateMap(map,plan,source);
+  same(job.exclude??[],plan.excluded??[],'Excluded inputs differ from job');
+  same(job.avoid??[],plan.avoided??[],'Avoided inputs differ from job');
+  same(job.events??[],plan.explicitEvents,'Locked inputs differ from job');
+  check(!!job.review===!!plan.reviewed,'Review flag mismatch');
+  if(job.review)same(get('trace.json'),decisionTrace(job,plan,source),'Source or decision trace mismatch');
   check(meta.name===job.name&&source.sha256===job.sourceSHA256&&plan.mode===job.mode,'Unrelated run data');
   check(meta.scale===cal.target.percent&&meta.sourceName===source.name&&meta.sourceKind==='video','Source/scale mismatch');
   check(reports.length===map.length,'Missing segmentation measurements');

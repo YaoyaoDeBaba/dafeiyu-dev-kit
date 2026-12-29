@@ -80,6 +80,23 @@ async function card(root,opt,sharp){
   if(action==='walk')cells.push(data);
  }
  const countReview=reviewCard({meta,summary:s,plan,map,verification:v,budget,reason:opt.reason});
+ let trace=null,examples=null;
+ if(job.review){
+  trace=json(verified('trace.json'));
+  requireThat(trace.schema==='dafeiyu/trace-1'&&trace.sourceSHA256===job.sourceSHA256&&
+    trace.inputs?.length===frames.length&&trace.inputs.every((q,g)=>q.g===g&&q.i===frames[g]&&q.pts===map[g].pts&&
+      q.f===(job.review.originalByInput?.[q.i]??null)&&q.editedPts===(plan.selected.editedPts?.[g]??q.pts)&&
+      q.decision===(job.review.hits.includes(q.i)?'hit':job.events.includes(q.i)?'keep':'sampled')),'TRACE: inconsistent input decisions');
+ }
+ if(opt.thumbnails){
+  const table=json(fs.readFileSync(within(root,opt.thumbnails)));
+  requireThat(table.sourceSHA256===job.sourceSHA256&&Array.isArray(table.thumbnails),'THUMBNAILS: wrong input');
+  examples=frames.map(i=>{
+   const s=table.thumbnails[i];
+   requireThat(typeof s==='string'&&s.length<=2e6&&/^data:image\/webp;base64,[A-Za-z0-9+/]+=*$/.test(s),'THUMBNAILS: expected a local WebP preview');
+   return s;
+  });
+ }
  let originalByInput=opt.originalByInput;
  requireThat(originalByInput==null||typeof originalByInput==='object','ORIGINAL_MAP: expected an input-to-original map');
  if(originalByInput==null&&Array.isArray(opt.originalFrames)){
@@ -90,16 +107,19 @@ async function card(root,opt,sharp){
    if(Number.isSafeInteger(f)&&f>=0)originalByInput[item.source]=f;
   });
  }
+ if(trace&&originalByInput!=null)requireThat(trace.inputs.every(q=>q.f===null||originalByInput[q.i]===q.f),'TRACE: conflicting original frame map');
+ originalByInput??=job.review?.originalByInput;
  const positions=map.map((_,g)=>position(map,g,originalByInput));
  const file=part=>key+'/'+part;
  const files={sheet:file(s.sheet),meta:file(s.meta),csv:file('map.csv'),frames:file('frames'),proof:file('verification.json')};
+ if(trace)files.trace=file('trace.json');
  const proof=type=>{
   const rel=opt[type]??('核验/'+key+'/'+type+'.json');
   const where=within(root,rel,opt[type]===undefined);
   if(where){files[type]=rel;return json(fs.readFileSync(where))}
  };
  const deep=proof('deep'),repeat=proof('repeat'),checks=matchProof(deep,repeat,{...s,treeSHA256:tree});
- const marks=(opt.hits??[]).map(f=>{
+ const marks=(opt.hits??job.review?.hits??[]).map(f=>{
   const ix=frames.indexOf(f);requireThat(ix>=0,'EVENT: requested source F'+f+' was not exported');
   return ix;
  });
@@ -113,7 +133,8 @@ async function card(root,opt,sharp){
  for(const code of countReview.review)if(!issues.includes(code))issues.push(code);
  if(masks[0].h!==job.height)issues.push('FIRST_POSE');
  return {action,name:opt.name??key,meta,files,frames,masks,budget,prior,reason:opt.reason??'',marks,
-  countReview,positions,
+  countReview,positions,trace,examples,contacts:map.flatMap((r,i)=>r.inputContact?.length?[i]:[]),
+  gaps:trace?trace.inputs.flatMap((q,i)=>i&&q.editedPts-trace.inputs[i-1].editedPts+1e-6>=5/24?[i]:[]):[],
   target:job.height,height:v.anchor.height,anchorError:v.anchor.error,checks,green:v.green,clear:v.clearBorder,
   warnings:issues,review:s.review??[],speed:plan.selected.speed,excluded:plan.loop?.excludedReturn,
   seam:plan.loop?.exportSeam?.ratio,duplicates:plan.selected.nearDuplicates,

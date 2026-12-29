@@ -31,6 +31,12 @@ export function command(op: Exclude<Operation, 'guide'>, args: Params): string[]
   const source = inputFile('source', args.source)
   const task = one(TASKS, args.task, 'run')
   const spec = /\.json$/i.test(source)
+  if (task === 'intent') {
+    if (!spec || Object.keys(args).some(k => !['source', 'task'].includes(k))) {
+      throw new Error('动作复核只收 source 和 task，请把 input 和预期命中写入 JSON')
+    }
+    return ['intent', '--job=' + source, out]
+  }
   if (task === 'batch' || task === 'batchAnalyze') {
     if (!spec || Object.keys(args).some(k => !['source', 'task'].includes(k))) {
       throw new Error('批量任务只收 source 和 task，所有参数请写入批量 JSON')

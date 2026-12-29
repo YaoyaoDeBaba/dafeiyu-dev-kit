@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>逐式 · 选帧复核</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#203232;font:14px/1.55 "Microsoft YaHei",sans-serif}
+header{background:#152e2e;color:#fff}header .wrap{display:flex;align-items:center;gap:16px;min-height:58px}header b{letter-spacing:3px;font:700 20px serif}
+.wrap{max-width:1380px;margin:auto;padding:0 3.5%}h1{font-size:24px;margin:16px 0 8px}h2{font-size:16px;margin:0}
+p,small{font-size:12px;color:#5d716d;margin:5px 0}button,input,select{font:inherit;color:inherit}
+button,select,input[type=number]{padding:6px 10px;border:1px solid #d2dad3;border-radius:6px;background:#fffdfa;cursor:pointer}
+button:hover{border-color:#226859}button:disabled{opacity:.45;cursor:default}
+button.on,.solid{color:#fff;background:#176b5e;border-color:#176b5e}
+button.warn,.urgent{color:#983719;background:#fce8d9;border-color:#e5bea5}
+button.warn.on{background:#a4381c;color:white}button:focus-visible{outline:3px solid #ecaa76}
+.row,.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.chips{padding:6px 0}.space{flex:1}
+main .wrap{padding-bottom:20px}.box,aside{background:#fffefa;border:1px solid #d6dcd6;border-radius:11px;padding:14px;margin-top:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr);gap:12px}
+#views{display:flex;gap:6px}#views figure{margin:0;min-width:0;flex:1}#views figcaption{font-size:12px;text-align:center;padding-top:4px;color:#47685e}
+#views img{width:100%;height:clamp(220px,36vh,422px);display:block;object-fit:contain;background:#192d2c;border-radius:7px}
+#views.paired img{height:clamp(140px,20vw,340px)}[hidden]{display:none!important}#joins{font-size:12px}
+#idx{font:700 20px Consolas,monospace;color:#af4325}#seek{display:block;width:100%;margin:6px 0;accent-color:#14685d}
+#chart{width:100%;height:80px;display:block;cursor:pointer}input[type=number]{width:70px}
+#strip{display:flex;gap:7px;overflow-x:auto;padding:6px 3px}
+#strip button{padding:3px;flex:0 0 106px;font-size:12px}#strip img{display:block;width:100%;height:74px;object-fit:contain;background:#21322e}
+#issue{font-size:13px;margin:5px 0;color:#973f26}#tip{color:#af4325;font-weight:600}
+aside .row{margin-top:10px}hr{border:0;border-top:1px solid #d6dcd6;margin:14px 0}.mono{font-family:Consolas,monospace}
+@media(max-width:820px){.grid{display:block}h1{font-size:19px}.box,aside{padding:10px}button,select{font-size:12px}.wrap{padding:0 12px}#screen{height:32vh}.chips{gap:4px}header .wrap{gap:8px}}
+</style></head><body><header><div class="wrap"><b>逐式</b> 选帧复核<div class="space"></div> T0143　/　待人工确认</div></header>
+<main><div class="wrap"><h1 id="name"></h1><div id="summary"></div><p id="explain"></p>
+<div class="grid"><section class="box">
+<div id="views"><figure id="opposite" hidden><img id="preceding" alt="前一次的对应帧"><figcaption id="pairI"></figcaption></figure>
+<figure><img id="screen" alt="当前输入帧"><figcaption id="currentI" hidden></figcaption></figure></div>
+<input id="seek" aria-label="输入帧号" type="range" min="0" value="0" step="1">
+<div class="row"><button id="play" class="solid">播放</button><button id="prev">◀</button><button id="next">▶</button><select id="speed" aria-label="倍速"><option value=".25">¼ 倍</option><option value=".5">½ 倍</option><option value="1" selected>原速</option></select>
+<label><input type="checkbox" id="repeat">仅循环窗口</label><div class="space"></div><b id="idx"></b><span id="pts" class="mono"></span></div>
+<canvas id="chart" width="1240" height="155" aria-label="运动峰值"></canvas>
+<p>柱高为动作线索强度，橙色表示复核区域，竖线为当前输入。点击柱形跳转。</p></section>
+<aside><h2>复核窗口</h2><div class="chips" id="cases"></div><div id="issue"></div>
+<p id="detail"></p>
+<details id="edgePass" hidden><summary id="edgeTitle"></summary><div id="edges" class="chips"></div><p>根据原尺寸抠图检查四边。刀光或残留像素也会触发提示。点区间先看两侧，核实后再禁用画面。</p>
+<button id="avoidEdges">禁用未排除的触边画面</button></details><hr>
+<h2>人工决定</h2><div class="row"><button id="hit">标记命中</button><button id="keep">保留此帧</button><button id="clear">取消此帧标记</button></div>
+<div class="row">I <input id="from" type="number" min="0" aria-label="排除起点"> 至 I <input id="to" type="number" min="0" aria-label="排除终点">
+<button id="reject" class="warn">排除区间</button><button id="avoid">禁用画面</button><button id="restore">恢复</button></div>
+<p>排除区间会剪掉这段时间。禁用画面只影响选图，时间保留。两者均含首尾，不能覆盖锁定项。恢复会清除区间内的排除和禁用。</p>
+<p id="decisions"></p><p id="tip" role="status"></p><hr>
+<div id="edited" hidden><div class="row"><label><input type="checkbox" id="trim">播放和步进跳过已排除帧</label><button id="previewEdit">试播保留片段</button></div>
+<div id="joins" class="chips"></div><p>点击接缝可循环检查切点两边。拖动或点击缩略图仍可原样查看被排除的画面。</p><hr></div>
+<div class="row"><label>成品格数 <input id="budget" type="number" min="6" step="6"></label>
+<button id="export" class="solid">导出选帧任务</button><button id="profile">保存样片记录</button></div>
+<p>所有标记只在当前页生效。任务可交给 T0143 分析，正式出图另需提供站姿标定。样片记录只保存运动量和人工命中，可供下一段动作对齐。</p>
+</aside></div>
+<section class="box"><div class="row"><h2 id="stripTitle"></h2><div class="space"></div><button id="all">查看全片</button><button id="setFrom">以当前为起点</button><button id="setTo">以当前为终点</button></div><div id="strip"></div>
+<p>缩略图用于核对时间与动作。I 表示本次输入序号，F 表示有记录的原片序号。原始文件始终保留。未标记的帧仍由原选帧算法处理。</p></section></div></main>
+<script type="application/json" id="payload">__INTENT_DATA__</script>
+<script>
+const $=k=>document.getElementById(k),show=(k,t)=>$(k).textContent=t;
+const {source,thumbnails,recipe,original,review:r,motion,label}=JSON.parse($('payload').textContent);
+const {scores,windows,expectedHits:n,alignment:a}=r,N=scores.length,locked=new Set(),hits=new Set(),exclude=new Set(),avoid=new Set();
+const contacts=new Map(r.edgeContacts?.map(q=>[q.i,q.edge]));
+let at=0,region=null,start=0,end=N-1,playing=false,last=0,clock=0,req=0;
+const sorted=s=>[...s].sort((x,y)=>x-y),marked=i=>hits.has(i)?'命中':locked.has(i)?'保留':exclude.has(i)?'排除':avoid.has(i)?'禁用':'';
+function save(name,v){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)}
+show('name',label);document.title=label+' · 选帧复核';
+const mode={profile:'样片对齐',count:'按次数筛查',template:'动作表对齐'}[r.mode];
+show('summary',mode+'　/　预期 '+n+' 个命中时刻　/　共 '+N+' 帧　/　窗口覆盖 '+r.windowFrames+' 帧　/　'+(r.fullReview?'需全片复看':'建议先看 '+windows.length+' 处'));
+show('explain',(a&&!a.reliable?'样片差异过大，已回退到候选筛查。':'')+(r.signal==='pixels'?'依据画面变化和暖色区域移动。':'已结合高置信度武器轨迹。')+'运动峰值可能来自蓄力、特效或回摆。候选没有自动锁定或删除。'+(r.mode!=='profile'&&r.missing.length?'缺少 '+r.missing.length+' 个匹配，请复核。':''));
+$('seek').max=$('from').max=$('to').max=N-1;$('budget').value=recipe.count;
+const types={candidate:'候选',weak:'偏弱',extra:'额外峰',missing:'缺失',gap:'间隔',inserted:'多出',omitted:'缺少',aligned:'映射',repeat:'似重复'};
+function select(w){
+  stop();region=w;start=w?.from??0;end=w?.to??N-1;
+  $('from').value=w?start:at;$('to').value=w?end:at;
+  $('repeat').checked=!!w;
+  show('stripTitle',w?'当前窗口　I'+start+' – I'+end:'全部输入帧');
+  show('issue',w?w.reason:'当前查看全片');
+  [...$('cases').children].forEach((b,i)=>b.classList.toggle('on',windows[i]===w));
+  $('strip').replaceChildren();
+  for(let i=start;i<=end;i++){
+    const b=document.createElement('button'),im=new Image(),s=document.createElement('span');
+    im.src=thumbnails[i];im.loading='lazy';im.alt='输入 '+i;b.append(im,s);b.onclick=()=>{stop();go(i)};$('strip').append(b);
+  }
+  go(w?.i??at);refresh();
+}
+windows.forEach(w=>{
+  const b=document.createElement('button');b.textContent=types[w.kind]+' I'+w.i;
+  if(!['aligned','candidate'].includes(w.kind))b.className='warn';
+  b.title=w.reason;b.onclick=()=>select(w);$('cases').append(b);
+});
+if(r.edgeContacts){
+  $('edgePass').hidden=false;$('edgePass').open=contacts.size>0;
+  show('edgeTitle','原片触边 · '+contacts.size+' 帧');
+  $('avoidEdges').hidden=!contacts.size;
+  for(const lo of contacts.keys()){
+    if(contacts.has(lo-1))continue;
+    let hi=lo;while(contacts.has(hi+1))hi++;
+    const btn=document.createElement('button');btn.textContent='I'+lo+(hi===lo?'':'–'+hi);btn.className='warn';
+    btn.onclick=()=>{
+      select({i:lo,from:Math.max(0,lo-3),to:Math.min(N-1,hi+3),reason:btn.textContent+' 有前景触边，正在对照前后各三帧'});
+      $('from').value=lo;$('to').value=hi;
+    };$('edges').append(btn);
+  }
+}
+function draw(){
+  const c=$('chart'),g=c.getContext('2d'),W=c.width,H=c.height,dx=W/N,max=Math.max(1,...scores.map(p=>p.score));
+  g.clearRect(0,0,W,H);
+  for(const p of scores){
+    const i=p.i,h=6+(H-14)*p.score/max;
+    g.fillStyle=exclude.has(i)?'#b3a39c':avoid.has(i)?'#975175':locked.has(i)?'#04534b':windows.some(w=>i>=w.from&&i<=w.to)?'#de8258':'#9cbeb3';
+    g.fillRect(i*dx,H-h,Math.max(1,dx-2),h);
+    if(contacts.has(i)){g.fillStyle='#932d19';g.fillRect(i*dx,1,Math.max(1,dx-2),6)}
+  }
+  g.fillStyle='#152e2e';g.fillRect(at*dx+dx*.5-2,0,4,H);
+}
+function go(i){
+  at=Math.max(0,Math.min(N-1,i));$('seek').value=at;$('screen').src=thumbnails[at];
+  const paired=region?.repeatOf!=null&&at>=start&&at<=end;
+  $('opposite').hidden=$('currentI').hidden=!paired;
+  $('views').classList.toggle('paired',paired);
+  if(paired){
+    const before=region.repeatOf+at-start;
+    $('preceding').src=thumbnails[before];show('pairI','前一段　I'+before);show('currentI','当前段　I'+at);
+  }
+  show('idx','I'+at);show('pts',scores[at].pts.toFixed(3)+' s');
+  const ix=r.selectedBeforeReview.indexOf(at);
+  show('detail',(original?.[at]!=null?'原片 F'+original[at]:'原片帧未知')+'　·　'+(ix<0?'原算法未选':'原算法 G'+ix)+'　·　线索 '+scores[at].score.toFixed(1)+'　'+marked(at));
+  if(contacts.has(at)){
+    const sides={top:'上',bottom:'下',left:'左',right:'右'};
+    $('detail').append('　触边 '+Object.entries(contacts.get(at)).map(([s,o])=>sides[s]+' '+o.count+' px').join('、'));
+  }
+  $('hit').classList.toggle('on',hits.has(at));$('keep').classList.toggle('on',locked.has(at)&&!hits.has(at));
+  const list=$('strip');for(const item of list.querySelectorAll('.on'))item.classList.remove('on');
+  const b=list.children[at-start];
+  if(b){b.classList.add('on');if(b.offsetLeft-list.offsetLeft<list.scrollLeft||b.offsetLeft-list.offsetLeft+b.offsetWidth>list.scrollLeft+list.clientWidth)list.scrollLeft=b.offsetLeft-list.offsetLeft-list.clientWidth/2}
+  draw();
+}
+function refresh(){
+  $('edited').hidden=!exclude.size;
+  if(!exclude.size)$('trim').checked=false;
+  $('joins').replaceChildren();
+  for(const lo of sorted(exclude)){
+    if(lo===0||exclude.has(lo-1))continue;
+    let hi=lo;while(exclude.has(hi))hi++;
+    if(hi>=N)continue;
+    const b=document.createElement('button');b.textContent='接缝 I'+(lo-1)+' → I'+hi;
+    b.onclick=()=>{
+      $('trim').checked=true;
+      const left=Math.max(0,lo-5),right=Math.min(N-1,hi+4);
+      select({from:left,to:right,i:left,reason:'跳过 I'+lo+'–'+(hi-1)+'，循环检查两侧'});
+      $('from').value=lo;$('to').value=hi-1;$('play').click();
+    };
+    $('joins').append(b);
+  }
+  for(const [i,b] of [...$('strip').children].entries())b.lastChild.textContent='I'+(i+start)+' '+marked(i+start);
+  show('decisions','命中 '+(sorted(hits).map(i=>'I'+i).join('、')||'未标记')+'　/　锁定 '+locked.size+'　/　排除 '+exclude.size+'　/　禁用 '+avoid.size);
+  go(at);
+}
+function stop(){playing=false;cancelAnimationFrame(req);show('play','播放')}
+let queue=[],lengthSec=0;
+function buildQueue(){
+  queue=[];lengthSec=0;
+  const a=$('repeat').checked?start:0,b=$('repeat').checked?end:N-1;
+  for(let i=a;i<=b;i++){
+    if($('trim').checked&&exclude.has(i))continue;
+    queue.push({i,time:lengthSec});
+    lengthSec+=(scores[i+1]?.pts??source.duration)-scores[i].pts;
+  }
+  if(!queue.length||!(lengthSec>0)){show('tip','当前区间已全部排除，可试播保留片段。');return false}
+  const row=queue.find(q=>q.i>=at)??queue[0];clock=row.time;go(row.i);return true;
+}
+function loop(now){
+  if(!playing)return;
+  // The first RAF timestamp can precede the click handler within one paint.
+  clock+=Math.max(0,now-last)*.001*Number($('speed').value);last=Math.max(now,last);
+  clock%=lengthSec;
+  const i=(queue.findLast(q=>q.time<=clock)??queue[0]).i;
+  if(i!==at)go(i);req=requestAnimationFrame(loop);
+}
+$('play').onclick=()=>{
+  if(playing)return stop();
+  if(!buildQueue())return;
+  last=performance.now();playing=true;show('play','暂停');req=requestAnimationFrame(loop);
+};
+$('repeat').onchange=$('trim').onchange=stop;
+$('previewEdit').onclick=()=>{select(null);$('trim').checked=true;go(0);$('play').click()};
+function jump(i){stop();if(i<start||i>end)select(null);go(i)}
+$('all').onclick=()=>select(null);$('seek').oninput=()=>jump(Number($('seek').value));
+$('chart').onclick=e=>jump(Math.floor(e.offsetX/$('chart').clientWidth*N));
+function step(direction){
+  let i=at+direction;
+  while($('trim').checked&&exclude.has(i))i+=direction;
+  if(i>=0&&i<N)jump(i);else stop();
+}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+for(const kind of ['hit','keep','clear'])$(kind).onclick=()=>{
+  stop();show('tip','');locked.delete(at);hits.delete(at);exclude.delete(at);avoid.delete(at);
+  if(kind!=='clear')locked.add(at);if(kind==='hit')hits.add(at);refresh();
+};
+$('setFrom').onclick=()=>{stop();$('from').value=at};$('setTo').onclick=()=>{stop();$('to').value=at};
+$('avoidEdges').onclick=()=>{
+  stop();
+  const toBan=[...contacts.keys()].filter(i=>!exclude.has(i));
+  const conflict=toBan.filter(i=>locked.has(i));
+  if(conflict.length)return show('tip','触边画面 I'+conflict.join('、I')+' 已锁定。请先确认命中画面，未改变任何标记。');
+  for(const i of toBan)avoid.add(i);
+  show('tip','禁用了 '+toBan.length+' 张触边画面，保留其时间。请检查姿势缺口。');refresh();
+};
+for(const id of ['reject','restore','avoid'])$(id).onclick=()=>{
+  stop();const i=$('from').valueAsNumber,j=$('to').valueAsNumber;
+  if(!Number.isInteger(i)||!Number.isInteger(j)||i<0||j>=N||i>j)return show('tip','请核对起止帧。');
+  if(id!=='restore'&&[...locked].some(k=>k>=i&&k<=j))return show('tip','区间内已有锁定，请先取消相应标记。');
+  if(id==='avoid'&&[...exclude].some(k=>k>=i&&k<=j))return show('tip','区间包含已剪时段。若要保留其时长，请先恢复。');
+  for(let k=i;k<=j;k++){
+    if(id==='reject')exclude.add(k);else exclude.delete(k);
+    if(id==='avoid')avoid.add(k);else avoid.delete(k);
+  }
+  show('tip','已更新 I'+i+' – I'+j);refresh();
+};
+$('export').onclick=()=>{
+  stop();const count=$('budget').valueAsNumber,allowed=scores.filter(p=>!exclude.has(p.i));
+  if(!Number.isInteger(count)||count<6||count%6||count>allowed.length-avoid.size)return show('tip','请输入不超过可用画面数的正六倍数。');
+  if(avoid.has(allowed[0].i)||avoid.has(allowed.at(-1).i))return show('tip','首尾画面受保护。请恢复，或明确排除相应时段。');
+  if(count<new Set([allowed[0].i,allowed.at(-1).i,...locked]).size)return show('tip','成品预算不足以容纳锁定和首尾帧。');
+  const review={expectedHits:n,hits:sorted(hits),originalByInput:original};
+  const job={...recipe,count,events:sorted(locked),exclude:sorted(exclude),...(avoid.size?{avoid:sorted(avoid)}:{}),review};
+  save('attack-job.json',job);show('tip','已导出人工决定。命中和保留都锁定，类型分别记录。'+(hits.size===n?'':'标注命中数量与预期不同，请复查。'));
+};
+$('profile').onclick=()=>{
+  stop();
+  if(hits.size!==n||exclude.size||avoid.size)return show('tip','作为样片前请标齐预期命中，且不要包含排除或禁用画面。');
+  save('profile.json',{schema:'dafeiyu/profile-1',sourceSHA256:source.sha256,hits:sorted(hits),motion});show('tip','已保存人工标记的运动记录。');
+};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select')||e.ctrlKey||e.metaKey||e.altKey)return;const id={Space:'play',ArrowLeft:'prev',ArrowRight:'next'}[e.code];if(id){e.preventDefault();$(id).click()}});
+select(windows.find(w=>['inserted','omitted','missing','repeat'].includes(w.kind))??windows.find(w=>['aligned','candidate'].includes(w.kind))??null);
+</script></body></html>

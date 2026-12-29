@@ -1,10 +1,10 @@
-export const TOPICS = ['skill', 'commands', 'production', 'measurement', 'viewer', 'cases', 'idle', 'wardrobe', 'film', 'film-player', 'film-strands', 'film-contacts'] as const
+export const TOPICS = ['skill', 'commands', 'production', 'measurement', 'viewer', 'cases', 'idle', 'wardrobe', 'film', 'film-player', 'film-strands', 'film-contacts', 'take'] as const
 export type Topic = (typeof TOPICS)[number]
 
 export const COMMANDS = [
   'help', 'doctor', 'inventory', 'baseline', 'manifest', 'check', 'survey', 'sample', 'preflight',
   'build', 'export', 'measure', 'inspect', 'regions', 'review', 'viewer', 'viewer-check',
-  'optimize', 'restore', 'replay', 'bench', 'verify', 'deliver', 'audit', 'skin', 'film',
+  'optimize', 'restore', 'replay', 'bench', 'verify', 'deliver', 'audit', 'skin', 'film', 'take',
 ] as const
 export type Command = (typeof COMMANDS)[number]
 
@@ -25,6 +25,7 @@ export const TOPIC_FILES: Record<Topic, string> = {
   cases: 'references/cases.md',
   idle: 'references/idle.md',
   wardrobe: 'references/wardrobe.md',
+  take: 'references/take.md',
   film: 'references/film.md',
   'film-player': 'references/film-player.md',
   'film-strands': 'references/film-strands.md',

@@ -10412,7 +10412,7 @@ import { readFile } from "node:fs/promises";
 import path6 from "node:path";
 
 // src/sprite-t0143/types.ts
-var TASKS = ["run", "analyze", "batch", "batchAnalyze"];
+var TASKS = ["run", "analyze", "batch", "batchAnalyze", "intent"];
 var MODES = ["attack", "once", "loop"];
 var CHECKS = ["check", "deep", "repeat"];
 var TOPICS = ["workflow", "params"];
@@ -10460,6 +10460,12 @@ function command(op, args) {
   const source = inputFile("source", args.source);
   const task = one(TASKS, args.task, "run");
   const spec = /\.json$/i.test(source);
+  if (task === "intent") {
+    if (!spec || Object.keys(args).some((k) => !["source", "task"].includes(k))) {
+      throw new Error("\u52A8\u4F5C\u590D\u6838\u53EA\u6536 source \u548C task\uFF0C\u8BF7\u628A input \u548C\u9884\u671F\u547D\u4E2D\u5199\u5165 JSON");
+    }
+    return ["intent", "--job=" + source, out];
+  }
   if (task === "batch" || task === "batchAnalyze") {
     if (!spec || Object.keys(args).some((k) => !["source", "task"].includes(k))) {
       throw new Error("\u6279\u91CF\u4EFB\u52A1\u53EA\u6536 source \u548C task\uFF0C\u6240\u6709\u53C2\u6570\u8BF7\u5199\u5165\u6279\u91CF JSON");
@@ -10602,7 +10608,7 @@ function buildT0143Tools(service) {
   return [
     tool("guide", "\u6309\u9700\u8BFB\u5E8F\u5217\u5E27\u6D41\u6C34\u7EBF\u7528\u6CD5\uFF0Cparams \u67E5\u4EFB\u52A1\u5B57\u6BB5\u548C\u6392\u9519\u3002"),
     tool("doctor", "\u68C0\u67E5 Node\u3001sharp\u3001FFmpeg\u3001ffprobe \u548C\u8F93\u51FA\u6839\u76EE\u5F55\u3002"),
-    tool("run", "\u7EFF\u5E55\u81EA\u52A8\u9009\u5E27\u3001\u62A0\u56FE\u3001\u6807\u5B9A\u5E76\u51FA 24 fps \u7CBE\u7075\u56FE\u3002\u9ED8\u8BA4 run\uFF0C\u5206\u6790\u7528 analyze\uFF0C\u6279\u91CF\u89C1 sprite_t0143_guide\u3002", ["source"]),
+    tool("run", "\u7EFF\u5E55\u81EA\u52A8\u9009\u5E27\u3001\u62A0\u56FE\u3001\u6807\u5B9A\u5E76\u51FA 24 fps \u7CBE\u7075\u56FE\u3002\u65E5\u5E38\u9ED8\u8BA4 run\uFF0C\u5206\u6790\u7528 analyze\u3002\u4EC5\u9700\u8F85\u52A9\u590D\u6838\u65F6\u7528 task=intent \u548C\u4EFB\u52A1 JSON\u3002\u5019\u9009\u4E0D\u81EA\u52A8\u5220\u5E27\uFF0C\u8BE6\u89C1 sprite_t0143_guide\u3002", ["source"]),
     tool("verify", "\u6838\u9A8C\u6563\u5E27\u4E0E\u56FE\u96C6\u3002\u9ED8\u8BA4 check\uFF0Cdeep \u91CD\u91C7\u6837\uFF0Crepeat \u53E6\u5B58\u590D\u8DD1\u5E76\u6BD4\u5BF9\u3002", ["run"])
   ];
 }
@@ -10705,7 +10711,7 @@ import { copyFileSync, existsSync as existsSync6, linkSync, mkdirSync as mkdirSy
 import path8 from "node:path";
 
 // src/jyc-motion/types.ts
-var TOPICS2 = ["skill", "commands", "production", "measurement", "viewer", "cases", "idle", "wardrobe", "film", "film-player", "film-strands", "film-contacts"];
+var TOPICS2 = ["skill", "commands", "production", "measurement", "viewer", "cases", "idle", "wardrobe", "film", "film-player", "film-strands", "film-contacts", "take"];
 var COMMANDS = [
   "help",
   "doctor",
@@ -10732,7 +10738,8 @@ var COMMANDS = [
   "deliver",
   "audit",
   "skin",
-  "film"
+  "film",
+  "take"
 ];
 var TOPIC_FILES = {
   skill: "SKILL.md",
@@ -10743,6 +10750,7 @@ var TOPIC_FILES = {
   cases: "references/cases.md",
   idle: "references/idle.md",
   wardrobe: "references/wardrobe.md",
+  take: "references/take.md",
   film: "references/film.md",
   "film-player": "references/film-player.md",
   "film-strands": "references/film-strands.md",
@@ -10929,8 +10937,8 @@ function buildJycMotionTools(service) {
     execute: (args = {}, exec) => service.execute(op, args, exec)
   });
   return [
-    tool("guide", "\u6309\u9700\u8BFB\u9AA8\u9ABC\u52A8\u753B jyc-motion \u6280\u80FD\u4E0E\u53C2\u8003\uFF08agent \u901A\u9053\uFF09\uFF1Atopic=skill(\u9ED8\u8BA4)|commands|production|measurement|viewer|cases|idle|wardrobe|film|film-player|film-strands|film-contacts\u3002"),
-    tool("run", "\u8FD0\u884C jyc-motion \u9AA8\u9ABC\u52A8\u753B CLI\uFF08agent \u901A\u9053\uFF0C\u65E0\u4EBA\u7C7B\u754C\u9762\uFF09\u3002command \u53D6 help/doctor/check/sample/build/verify/viewer/skin/film \u7B49\uFF1Bargs \u6309 guide \u53C2\u8003\u4F20\u3002\u4E0D\u5E26 project \u65F6\u81EA\u52A8\u5728 DSH_HOME \u4E0B\u51C6\u5907\u6309\u7248\u672C\u9694\u79BB\u7684\u53EF\u5199\u5DE5\u4F5C\u526F\u672C\u3002", ["command"])
+    tool("guide", "\u6309\u9700\u8BFB jyc-motion \u6280\u80FD\u4E0E\u53C2\u8003\u3002\u65E5\u5E38\u751F\u4EA7\u9ED8\u8BA4\u8D70\u539F\u89C6\u9891\u62A0\u56FE\u3001\u8865\u56FE\u4E0E\u9AA8\u9ABC\u6D41\u7A0B\uFF0C\u89C1 skill\u3001production \u548C film\u3002\u660E\u786E\u8981\u6C42\u4F4E\u6210\u672C\u515C\u5E95\u6216\u6A21\u677F\u8BD5\u88C5\u65F6\u4F7F\u7528 topic=take\u3002"),
+    tool("run", "\u8FD0\u884C jyc-motion \u9AA8\u9ABC\u52A8\u753B CLI\u3002\u65E5\u5E38\u4F7F\u7528 sample/build/verify/viewer\uFF0C\u9F99\u94E0\u89C6\u9891\u7528 film\u3002take \u4EC5\u4F9B\u660E\u786E\u8981\u6C42\u7684\u4F4E\u6210\u672C\u515C\u5E95\u3001\u52A8\u4F5C\u8868\u4E0E\u8BD5\u88C5\u3002args \u6309 guide \u4F20\u3002\u4E0D\u5E26 project \u65F6\u81EA\u52A8\u5728 DSH_HOME \u4E0B\u51C6\u5907\u6309\u7248\u672C\u9694\u79BB\u7684\u53EF\u5199\u5DE5\u4F5C\u526F\u672C\u3002", ["command"])
   ];
 }
 
