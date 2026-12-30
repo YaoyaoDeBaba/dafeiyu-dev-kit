@@ -13,6 +13,7 @@ import { installBundledSkills } from '../src/sprite/skill.js'
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 // The suite imports the published JS/CJS assets directly, not TS stubs.
 await import(new URL('../../tests/take-intent.test.mjs', import.meta.url).href)
+await import(new URL('../../tests/refine.test.mjs', import.meta.url).href)
 const assets = path.join(project, 'assets', 'sprite-t0143')
 const fake = () => mkdtempSync(path.join(os.tmpdir(), 'sprite-t0143-test-'))
 function cleanup(dir: string) {
@@ -159,6 +160,22 @@ test('T0143 实际制作、批量分析、复跑、验证和越界拒绝', {skip
     assert.doesNotMatch(readFileSync(review.page,'utf8'),/fetch\(|<script src=/)
     writeFileSync(spec,JSON.stringify(job))
     const prod=await run({source:spec})
+    const analyze = async (refine:unknown) => {
+      writeFileSync(spec,JSON.stringify({...job,refine}))
+      return run({source:spec,task:'analyze'})
+    }
+    await assert.rejects(run({source:spec,task:'analyze',refine:{diff:[0]}}),/未知参数/)
+    await assert.rejects(analyze({diff:[n]}), /REFINE|outside trim/)
+    const diag=await analyze({diff:[1]})
+    assert.equal(diag.audit.cached,0)
+    assert.doesNotMatch(readFileSync(diag.audit.page,'utf8'),/fetch\(|<script src=|__AUDIT__/)
+    const again=await analyze({diff:[1,4],reuse:diag.out,sole:[{box:[110,225,90,60]}]})
+    assert.equal(again.audit.cached,1)
+    await assert.rejects(analyze({diff:[1],reuse:home}),/PATH|outside/)
+    writeFileSync(spec,JSON.stringify({...job,refine:{diff:[2,3]}}))
+    const diagnosticOnly=await run({source:spec})
+    assert.equal(diagnosticOnly.pixelSHA256,prod.pixelSHA256)
+    writeFileSync(spec,JSON.stringify(job))
     assert.equal(prod.status,'READY')
     assert.equal(prod.count,12)
     assert.ok(existsSync(prod.sheet)&&existsSync(prod.meta))

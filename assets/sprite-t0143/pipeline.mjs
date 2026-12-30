@@ -10,9 +10,11 @@ import {calibrate,readReference} from './calibrate.mjs';
 import {sketch,schedule,decisionTrace} from './timeline.mjs';
 import {writeSheet,nativeName} from './export.mjs';
 import {verifyRun,seal} from './verify.mjs';
+import {validateRefine,checkWindow,recover} from './refine.mjs';
+import {writeAudit} from './refine-audit.mjs';
 
 const schema=['input','name','mode','count','start','end','fps','events','reference','landmarks','edge','watermark','ground','height',
-  'heightFrom','padding','cellHeight','sourceSHA256','exclude','avoid','review'];
+  'heightFrom','padding','cellHeight','sourceSHA256','exclude','avoid','review','refine'];
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 function keys(x,list,field){
   ensure(object(x),'Expected an object for '+field);
@@ -78,6 +80,7 @@ export function normalize(raw,base=process.cwd()){
     ensure(!v.reference&&v.heightFrom==='auto','Use either a reference or manual landmarks');
     v.landmarks={...raw.landmarks};
   }
+  if(raw.refine!==undefined)v.refine=validateRefine(raw.refine);
   return v;
 }
 
@@ -92,7 +95,7 @@ export function doctor(){
 }
 
 function signature(j){
-  return [j.input,j.start,j.end,j.edge,j.watermark,j.ground].join('\x1f');
+  return JSON.stringify([j.input,j.start,j.end,j.edge,j.watermark,j.ground,j.refine]);
 }
 export async function openSource(job){
   const source=probe(job.input);
@@ -102,6 +105,7 @@ export async function openSource(job){
   const raw=await allFrames(job.input,source),sketches=raw.map(sketch);
   const part=raw.filter(x=>x.pts>=job.start&&(job.end==null||x.pts<job.end));
   ensure(part.length>=6,'At least six frames required in the requested window','COUNT');
+  if(job.refine)checkWindow(job.refine,part);
   const cache=new Map(),limit=Math.max(4,Math.floor(240*1024*1024/(source.width*source.height*4)));
   let matte,cleanup;
   function prepare(){
@@ -109,19 +113,25 @@ export async function openSource(job){
     cleanup??=prepareCleanup(part,matte,job);
     return {matte,cleanup};
   }
+  function baseline(i){
+    prepare();
+    const pos=i-part[0].index,f=part[pos];
+    ensure(f&&f.index===i,'Source index outside the selected trim');
+    const keyed=keyFrame(f,matte);
+    const clean=cleanFrame(keyed,f,cleanup,matte,[part[pos-1],part[pos+1]].filter(Boolean));
+    return {f,keyed,clean};
+  }
   function pick(i){
     if(!cache.has(i)){
-      prepare();
-      const pos=i-part[0].index,f=part[pos];
-      ensure(f&&f.index===i,'Source index outside the selected trim');
-      const clean=cleanFrame(keyFrame(f,matte),f,cleanup,matte,[part[pos-1],part[pos+1]].filter(Boolean));
+      const {f,keyed,clean:original}=baseline(i);
+      const clean=job.refine?recover(f,keyed,original,matte,cleanup,job.refine):original;
       delete clean.kind;
       if(cache.size>=limit)cache.delete(cache.keys().next().value);
       cache.set(i,clean);
     }
     return cache.get(i);
   }
-  return {source,sketches,part,prepare,pick,signature:signature(job)};
+  return {source,sketches,part,prepare,pick,baseline,signature:signature(job)};
 }
 
 export const warningsText={
@@ -221,6 +231,7 @@ export async function produce(raw,dest,{analysis=false,opened=null,log=()=>{}}={
     const {matte,cleanup}=prepare();
     const scene={matte:matte.info,cleanup:cleanup.info};
     dump('scene',scene);
+    const audit=job.refine?.diff?await writeAudit(out,job,shot,analysis):null;
     stage='calibration';
     const reference=cfg.reference?await readReference(cfg.reference):null;
     let cal=null;
@@ -252,7 +263,7 @@ export async function produce(raw,dest,{analysis=false,opened=null,log=()=>{}}={
       const summary={status:'ANALYSIS',name:cfg.name,source:source.sha256,selection:plan.selected.source,
         recommended:plan.preferred,choice:plan.selected.count,loop:plan.loop?.valid??null,confidence:cal?.confidence??null,
         canRender:!!cal&&plan.loop?.valid!==false,warnings};
-      dump('summary',summary);const sealed=seal(out,'analysis');return {out,...summary,treeSHA256:sealed.treeSHA256};
+      dump('summary',summary);const sealed=seal(out,'analysis');return {out,...summary,treeSHA256:sealed.treeSHA256,...(audit?{audit}:{})};
     }
     stage='cleanup';
     const rows=[];
@@ -282,7 +293,7 @@ export async function produce(raw,dest,{analysis=false,opened=null,log=()=>{}}={
     dump('summary',summary);
     write(out+'/README.md',report(summary,plan,product.layout,cal,scene,reports));
     const manifest=seal(out);
-    return {out,...summary,treeSHA256:manifest.treeSHA256};
+    return {out,...summary,treeSHA256:manifest.treeSHA256,...(audit?{audit}:{})};
   }catch(e){
     const error={status:'BLOCKED',stage,code:e.code??'ERROR',message:e.message,evidence:e.evidence};
     dump('failure',error);

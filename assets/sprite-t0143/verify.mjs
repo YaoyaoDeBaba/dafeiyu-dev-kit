@@ -82,6 +82,13 @@ export async function verifyRun(folder,{sealed=true,deep=false}={}){
   if(manifest)check(manifest.kind==='run','Expected run folder, found '+manifest.kind);
   const job=get('job.json'),source=get('source.json'),plan=get('plan.json'),cal=get('calibration.json'),layout=get('layout.json');
   const reports=get('clean.json'),map=get('map.json'),name=nameSafe(job.name);
+  let audit;
+  if(job.refine?.diff){
+    const a=get('matte/audit.json');
+    check(a.schema==='sprite-matte-1'&&a.width===source.width&&a.height===source.height&&a.sourceSHA256===source.sha256,'Wrong matte audit source');
+    same(a.frames.map(r=>r.i),job.refine.diff,'Wrong matte audit frames');
+    audit=new Map(a.frames.map(r=>[r.i,r]));
+  }
   const stem='sheet/'+name+'_6x'+(plan.selected.count/6),meta=get(stem+'.meta.json');
   const sheet=await read(f(stem+'.png'));
   validateContract(meta,sheet,plan);validateMap(map,plan,source);
@@ -99,9 +106,20 @@ export async function verifyRun(folder,{sealed=true,deep=false}={}){
   const alphaScale=[],pixels=[],inputContact=[],inspect=[],energy=[];
   for(let i=0;i<map.length;i++){
     const m=map[i],r=reports[i];
+    const reviewed=audit?.get(m.source);
+    if(reviewed)check(reviewed.after===m.nativeRGBA&&reviewed.restoredAlpha===(r.refine?.added??0)&&
+      reviewed.restored===(r.refine?.pixels??0),'Matte preview differs from native '+i);
     check(m.file==='frames/'+frameName(name,i)&&m.native==='native/'+nativeName(m.source),'Unexpected filename '+i);
     check(m.source===r.index&&m.pts===r.pts,'Wrong cleanup record '+i);
-    check(r.pre-r.post===sum(r.log.map(x=>x.removedAlpha)),'Removed alpha not accounted for '+i);
+    let cleanPost=r.post;
+    if(r.refine){
+      const {added,pixels,cleanPost:before}=r.refine;
+      check(job.refine&&[added,pixels,before].every(n=>Number.isSafeInteger(n)&&n>=0)&&
+        pixels<=source.width*source.height&&pixels<=added&&added<=pixels*255&&before+added===r.post,
+        'Invalid protected alpha accounting '+i);
+      cleanPost=before;
+    }
+    check(r.pre-cleanPost===sum(r.log.map(x=>x.removedAlpha)),'Removed alpha not accounted for '+i);
     check(!r.leak,'Visible green in native '+i);
     const img=cell(sheet,meta,i),raw=await read(f(m.file));
     check(raw.width===img.width&&raw.height===img.height&&sha(raw.rgba)===m.rgba&&sha(img.rgba)===m.rgba,'Cell differs from loose PNG '+i);

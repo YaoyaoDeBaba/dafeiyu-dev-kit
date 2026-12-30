@@ -14,7 +14,7 @@ export const fields = {
   guide: { topic: { type: 'string', enum: TOPICS } },
   doctor: {},
   run: {
-    source: { type: 'string', description: '本地视频或任务 JSON 绝对路径，批量用 JSON' },
+    source: { type: 'string', description: '本地视频或任务 JSON 绝对路径。批量与局部抠图保护用 JSON，refine 写在文件内' },
     task: { type: 'string', enum: TASKS },
     mode: { type: 'string', enum: MODES },
     reference: { type: 'string', description: '标定用同角色站姿 meta 绝对路径' },
